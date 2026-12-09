@@ -5,7 +5,8 @@ window.PROJECTS = [
     name: "Geo Magic Wand",
     category: "qgis",
     year: 2026,
-    version: "0.7.0",
+    version: "0.7.2",
+    githubRelease: true,
     license: "GPL-3.0-only",
     featured: true,
     authors: "Ivan Pereira Marques",
@@ -17,7 +18,6 @@ window.PROJECTS = [
     repository: "https://github.com/ivanpereiramarques/geo-magic-wand",
     download: "https://github.com/ivanpereiramarques/geo-magic-wand/releases/latest",
     doi: "10.5281/zenodo.24991643",
-    versionDoi: "10.5281/zenodo.24991644",
     video: "assets/geo-magic-wand.mp4",
     poster: "assets/geo-magic-wand.jpg"
   },

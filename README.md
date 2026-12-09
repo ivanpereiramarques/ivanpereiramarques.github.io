@@ -11,6 +11,8 @@ Site estático, sem dependências externas e sem processo de compilação. Abra 
 
 ## Atualizar o catálogo
 
-Edite apenas `projects.js`: copie um objeto existente, troque os campos e mantenha a sintaxe JavaScript. Categorias: `qgis`, `qgis-resources`, `gee`, `other`. Os campos `download`, `doi`, `versionDoi`, `license`, `video`, `poster` e `featured` são opcionais. Para vídeos, coloque o MP4 e a imagem de capa em `assets` e indique seus caminhos relativos. O arquivo `script.js` monta os cartões e traduz a interface; `style.css` controla o visual.
+Para incluir outro software, copie um objeto da lista em `projects.js` e atribua um `id` único. Preencha nome, categoria, ano, versão e autoria, e inclua a descrição e as etiquetas em `en` e `pt-BR`. Categorias: `qgis`, `qgis-resources`, `gee`, `other`. Os campos `download`, `doi`, `versionDoi`, `license`, `video`, `poster` e `featured` são opcionais. Para vídeos, coloque o MP4 e a imagem de capa em `assets` e indique seus caminhos relativos. O arquivo `script.js` monta os cartões e traduz a interface; `style.css` controla o visual.
 
-Cada projeto conserva sua própria licença. O vídeo de demonstração fornecido pelo autor é incluído como material de apresentação. Confira se todos os dados visíveis no vídeo podem ser divulgados publicamente. O site não depende de APIs nem consulta métricas automaticamente. O catálogo inicial contém apenas os dois projetos publicados.
+Para acompanhar as releases de um repositório público do GitHub, defina `githubRelease: true`, informe a URL do repositório em `repository` e use o link permanente terminado em `/releases/latest` em `download`. O cartão exibe `version` imediatamente e consulta a API pública uma vez por carregamento. Se a consulta falhar, inclusive sem internet, a versão configurada continua visível. Projetos sem essa opção usam a versão cadastrada. Em `doi`, informe o identificador geral do software, sem o prefixo `https://doi.org/`.
+
+Cada projeto conserva sua própria licença. O vídeo de demonstração fornecido pelo autor é incluído como material de apresentação. Confira se todos os dados visíveis no vídeo podem ser divulgados publicamente.

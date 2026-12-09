@@ -7,5 +7,33 @@ let lang='en';
 try{const saved=localStorage.getItem('geoscience-language');if(strings[saved])lang=saved;}catch(e){}
 function el(tag, cls, text){const node=document.createElement(tag);if(cls)node.className=cls;if(text!==undefined)node.textContent=text;return node;}
 function link(text,href,cls){const a=el('a',cls,text);a.href=href;return a;}
-function render(){const t=strings[lang];document.documentElement.lang=lang;document.title=lang==='en'?'Ivan Pereira Marques — Geoscience tools':'Ivan Pereira Marques — Ferramentas para geociências';document.querySelectorAll('[data-t]').forEach(n=>{const v=t[n.dataset.t];if(v!==undefined){n.textContent=v;if(n.tagName==='H1')n.style.whiteSpace='pre-line';}});document.querySelectorAll('[data-lang]').forEach(n=>n.setAttribute('aria-pressed',String(n.dataset.lang===lang)));const list=document.getElementById('project-list');list.replaceChildren();for(const p of window.PROJECTS){const article=el('article','project'+(p.featured&&p.video?' featured':''));article.id=p.id;const body=el('div','project-body');const meta=el('div','project-meta');meta.append(el('span','category',t[p.category]||p.category),el('span','',String(p.year)),el('span','','· v'+p.version));if(p.license)meta.append(el('span','','· '+p.license));body.append(meta,el('h3','',p.name),el('p','authors',p.authors),el('p','description',p.description[lang]||p.description.en));const tags=el('div','tags');for(const tag of p.tags?.[lang]||[])tags.append(el('span','tag',tag));body.append(tags);const actions=el('div','actions');if(p.download)actions.append(link(t.download+' ↗',p.download,'action main'));if(p.repository)actions.append(link(t.repository+' ↗',p.repository,'action'));if(p.doi)actions.append(link(t.publication+' ↗','https://doi.org/'+p.doi,'action'));body.append(actions);if(p.versionDoi){const doi=el('p','doi',t.versionDoi+': ');doi.append(link(p.versionDoi,'https://doi.org/'+p.versionDoi));body.append(doi);}article.append(body);if(p.video){const media=el('div','media');const video=document.createElement('video');video.controls=true;video.preload='none';video.playsInline=true;video.poster=p.poster||'';video.setAttribute('aria-label',p.name+' — '+t.demo);const source=document.createElement('source');source.src=p.video;source.type='video/mp4';video.append(source,link(t.demo,p.video));media.append(video,el('p','',t.demo));article.append(media);}list.append(article);}}
+const latestVersions = new Map();
+const versionLabels = new Map();
+
+async function refreshVersion(project) {
+  try {
+    const repository = new URL(project.repository);
+    const path = repository.pathname.replace(/\/$/, '');
+    if (repository.origin !== 'https://github.com' || !/^\/[^/]+\/[^/]+$/.test(path)) return;
+    const response = await fetch('https://api.github.com/repos' + path + '/releases/latest');
+    if (!response.ok) return;
+    const {tag_name: tag} = await response.json();
+    if (typeof tag !== 'string' || !tag.trim()) return;
+    const version = tag.trim().replace(/^v(?=\d)/i, '');
+    latestVersions.set(project.id, version);
+    versionLabels.get(project.id).textContent = '· v' + version;
+  } catch {
+    // The catalogue already displays the configured version when GitHub is unavailable.
+  }
+}
+
+function render(){const t=strings[lang];document.documentElement.lang=lang;document.title=lang==='en'?'Ivan Pereira Marques — Geoscience tools':'Ivan Pereira Marques — Ferramentas para geociências';document.querySelectorAll('[data-t]').forEach(n=>{const v=t[n.dataset.t];if(v!==undefined){n.textContent=v;if(n.tagName==='H1')n.style.whiteSpace='pre-line';}});document.querySelectorAll('[data-lang]').forEach(n=>n.setAttribute('aria-pressed',String(n.dataset.lang===lang)));const list=document.getElementById('project-list');list.replaceChildren();for(const p of window.PROJECTS){const article=el('article','project'+(p.featured&&p.video?' featured':''));article.id=p.id;const body=el('div','project-body');const meta=el('div','project-meta');
+  const versionLabel = el('span', '', '· v' + (latestVersions.get(p.id) || p.version));
+  versionLabels.set(p.id, versionLabel);
+  meta.append(el('span','category',t[p.category]||p.category),el('span','',String(p.year)),versionLabel);
+  if(p.license)meta.append(el('span','','· '+p.license));body.append(meta,el('h3','',p.name),el('p','authors',p.authors),el('p','description',p.description[lang]||p.description.en));const tags=el('div','tags');for(const tag of p.tags?.[lang]||[])tags.append(el('span','tag',tag));body.append(tags);const actions=el('div','actions');if(p.download)actions.append(link(t.download+' ↗',p.download,'action main'));if(p.repository)actions.append(link(t.repository+' ↗',p.repository,'action'));if(p.doi)actions.append(link(t.publication+' ↗','https://doi.org/'+p.doi,'action'));body.append(actions);if(p.versionDoi){const doi=el('p','doi',t.versionDoi+': ');doi.append(link(p.versionDoi,'https://doi.org/'+p.versionDoi));body.append(doi);}article.append(body);if(p.video){const media=el('div','media');const video=document.createElement('video');video.controls=true;video.preload='none';video.playsInline=true;video.poster=p.poster||'';video.setAttribute('aria-label',p.name+' — '+t.demo);const source=document.createElement('source');source.src=p.video;source.type='video/mp4';video.append(source,link(t.demo,p.video));media.append(video,el('p','',t.demo));article.append(media);}list.append(article);}}
 document.querySelectorAll('[data-lang]').forEach(n=>n.addEventListener('click',()=>{lang=n.dataset.lang;try{localStorage.setItem('geoscience-language',lang);}catch(e){}render();}));render();
+
+for (const project of window.PROJECTS) {
+  if (project.githubRelease) refreshVersion(project);
+}
