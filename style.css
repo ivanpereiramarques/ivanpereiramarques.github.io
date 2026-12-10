@@ -2,3 +2,5 @@
 
 /* Compact, typography-led introduction; project media is the only visual focus. */
 .hero{background:var(--paper);padding:44px 0 36px}.hero-grid{display:block}.hero-grid>div{max-width:850px}.hero h1{font-size:clamp(34px,4.2vw,53px);letter-spacing:-.045em;margin-bottom:15px}.hero .eyebrow{margin-bottom:10px}.hero .lead{font-size:17px;max-width:700px;margin-bottom:20px}.projects{padding-top:34px}.section-head{margin-bottom:20px}.header .nav{min-height:70px}@media(max-width:780px){.hero{padding:30px 0 28px}.hero h1{font-size:36px}.projects{padding-top:28px}}
+
+.project-status{font-size:14px;color:var(--muted);margin:0 0 16px}.project-icon{align-items:center}.project-icon img{width:96px;height:96px}

@@ -22,6 +22,30 @@ window.PROJECTS = [
     poster: "assets/geo-magic-wand.jpg"
   },
   {
+    id: "irregular-grid-planner",
+    name: "Irregular Grid Planner",
+    category: "qgis",
+    year: 2026,
+    version: "0.2.2",
+    githubRelease: true,
+    license: "GPL-3.0-only",
+    featured: true,
+    authors: "Ivan Pereira Marques",
+    description: {
+      en: "Plan sampling stations along roads, tracks and other linear features for gravity surveys, geochemical sampling and environmental monitoring. Compare five methods using existing stations, survey boundaries and minimum spacing. Coverage curves show how much area each additional station covers and help you choose how many stations to keep.",
+      "pt-BR": "Planeje estações de amostragem ao longo de estradas, trilhas e outras feições lineares para levantamentos gravimétricos, amostragem geoquímica e monitoramento ambiental. Compare cinco métodos considerando estações existentes, limites da área e espaçamentos mínimos. As curvas de cobertura mostram quanta área cada estação acrescenta e ajudam a escolher quantas manter."
+    },
+    status: {
+      en: "Submitted to the official QGIS Plugin Repository. Awaiting approval (Plugin ID 7422).",
+      "pt-BR": "Submetido ao repositório oficial de plugins do QGIS. Aguarda aprovação (Plugin ID 7422)."
+    },
+    tags: {en: ["Survey planning", "Spatial sampling", "Gravimetry"], "pt-BR": ["Planejamento de levantamentos", "Amostragem espacial", "Gravimetria"]},
+    repository: "https://github.com/ivanpereiramarques/irregular-grid-planner",
+    download: "https://github.com/ivanpereiramarques/irregular-grid-planner/releases/latest",
+    doi: "10.5281/zenodo.25071984",
+    icon: "assets/irregular-grid-planner.svg"
+  },
+  {
     id: "brgeo-qgis",
     name: "BRGeo QGIS",
     category: "qgis-resources",
