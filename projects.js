@@ -16,6 +16,7 @@ window.PROJECTS = [
     },
     tags: {en: ["Geological mapping", "Raster segmentation", "Geophysics"], "pt-BR": ["Mapeamento geológico", "Segmentação raster", "Geofísica"]},
     repository: "https://github.com/ivanpereiramarques/geo-magic-wand",
+    qgisUrl: "https://plugins.qgis.org/plugins/geo_magic_wand/",
     download: "https://github.com/ivanpereiramarques/geo-magic-wand/releases/latest",
     doi: "10.5281/zenodo.24991643",
     video: "assets/geo-magic-wand.mp4",
@@ -32,8 +33,8 @@ window.PROJECTS = [
     featured: true,
     authors: "Ivan Pereira Marques",
     description: {
-      en: "Plan sampling stations along roads, tracks and other linear features for gravity surveys, geochemical sampling and environmental monitoring. Compare five methods using existing stations, survey boundaries and minimum spacing. Coverage curves show how much area each additional station covers and help you choose how many stations to keep.",
-      "pt-BR": "Planeje estações de amostragem ao longo de estradas, trilhas e outras feições lineares para levantamentos gravimétricos, amostragem geoquímica e monitoramento ambiental. Compare cinco métodos considerando estações existentes, limites da área e espaçamentos mínimos. As curvas de cobertura mostram quanta área cada estação acrescenta e ajudam a escolher quantas manter."
+      en: "Plan stations along roads and tracks for ground gravity surveys, regional soil geochemistry, mineral exploration and environmental monitoring. Compare five sampling methods that account for existing stations, survey boundaries and minimum spacing. Use coverage curves to see whether fewer stations can still meet your spatial coverage target.",
+      "pt-BR": "Planeje estações ao longo de estradas e trilhas para levantamentos gravimétricos terrestres, geoquímica regional de solos, exploração mineral e monitoramento ambiental. Compare cinco métodos de amostragem considerando as estações existentes, os limites da área e o espaçamento mínimo. Use as curvas de cobertura para avaliar se é possível reduzir o número de estações e preservar a cobertura espacial desejada."
     },
     status: {
       en: "Submitted to the official QGIS Plugin Repository. Awaiting approval (Plugin ID 7422).",
@@ -41,8 +42,11 @@ window.PROJECTS = [
     },
     tags: {en: ["Survey planning", "Spatial sampling", "Gravimetry"], "pt-BR": ["Planejamento de levantamentos", "Amostragem espacial", "Gravimetria"]},
     repository: "https://github.com/ivanpereiramarques/irregular-grid-planner",
+    qgisUrl: "https://plugins.qgis.org/plugins/irregular_grid_planner/",
     download: "https://github.com/ivanpereiramarques/irregular-grid-planner/releases/latest",
     doi: "10.5281/zenodo.25071984",
+    video: "assets/irregular-grid-planner.mp4",
+    poster: "assets/irregular-grid-planner.jpg",
     icon: "assets/irregular-grid-planner.svg"
   },
   {
