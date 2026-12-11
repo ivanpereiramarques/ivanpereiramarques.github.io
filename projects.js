@@ -76,6 +76,28 @@ window.PROJECTS = [
     }
   },
   {
+    id: "mineral-prospectivity",
+    name: "Mineral Prospectivity",
+    category: "gee",
+    year: 2026,
+    version: "0.1.0",
+    license: "GPL-3.0-only",
+    authors: "Ivan Pereira Marques",
+    description: {
+      en: "Map relative mineral favourability with Random Forest. Train on your own data or use the public Mato Grosso do Sul example with geophysical rasters and iron occurrences.",
+      "pt-BR": "Mapeie a favorabilidade mineral relativa com Random Forest. Treine com seus dados ou use o exemplo público de Mato Grosso do Sul, com dados geofísicos e ocorrências de ferro."
+    },
+    image: "assets/mineral-prospectivity.png",
+    imageAlt: {
+      en: "Mineral favourability map of Mato Grosso do Sul, with narrow red and yellow zones against a dark blue background.",
+      "pt-BR": "Mapa de favorabilidade mineral em Mato Grosso do Sul, com faixas estreitas em vermelho e amarelo sobre um fundo azul-escuro."
+    },
+    earthEngineUrl: "https://code.earthengine.google.com/90b63c44c2b2f01a89cf5fc5a568d937",
+    repository: "https://github.com/ivanpereiramarques/mineral-prospectivity",
+    doi: "10.5281/zenodo.25077982",
+    versionDoi: "10.5281/zenodo.25077983"
+  },
+  {
     id: "spectral-lab",
     name: "Spectral Lab",
     category: "gee",
@@ -86,6 +108,11 @@ window.PROJECTS = [
     description: {
       en: "Explore Landsat 8/9 and Sentinel-2 imagery with band combinations, spectral ratios and principal component analysis. Export calculated values and component scores as GeoTIFFs.",
       "pt-BR": "Explore imagens Landsat 8/9 e Sentinel-2 com composições de bandas, razões espectrais e análise de componentes principais. Exporte valores calculados e escores dos componentes em GeoTIFF."
+    },
+    image: "assets/spectral-lab.png",
+    imageAlt: {
+      en: "False-colour satellite image with a blue and magenta basin surrounded by bright green terrain.",
+      "pt-BR": "Imagem de satélite em falsa cor, com uma bacia em azul e magenta cercada por terrenos em verde vivo."
     },
     earthEngineUrl: "https://code.earthengine.google.com/a780cb10d1ffde8b6745c6f8c513b907",
     repository: "https://github.com/ivanpereiramarques/spectral-lab",
@@ -104,43 +131,36 @@ window.PROJECTS = [
       en: "Classify Landsat or Sentinel-2 imagery with K-means clustering or train a Random Forest with labelled samples. Inspect validation metrics and export the class map.",
       "pt-BR": "Classifique imagens Landsat ou Sentinel-2 com agrupamento K-means ou treine um Random Forest com amostras rotuladas. Confira as métricas de validação e exporte o mapa de classes."
     },
+    image: "assets/image-classifier.png",
+    imageAlt: {
+      en: "Coastal land-cover classification with green, blue and red classes and coloured sampling markers.",
+      "pt-BR": "Classificação de cobertura do solo no litoral, com classes em verde, azul e vermelho e marcadores coloridos das amostras."
+    },
     earthEngineUrl: "https://code.earthengine.google.com/ca5a279a8fc005b9adf06affec2fc923",
     repository: "https://github.com/ivanpereiramarques/image-classifier",
     doi: "10.5281/zenodo.25077978",
     versionDoi: "10.5281/zenodo.25077979"
   },
   {
-    id: "mineral-prospectivity",
-    name: "Mineral Prospectivity",
-    category: "gee",
-    year: 2026,
-    version: "0.1.0",
-    license: "GPL-3.0-only",
-    authors: "Ivan Pereira Marques",
-    description: {
-      en: "Map relative mineral favourability with Random Forest. Train on your own data or use the public Mato Grosso do Sul example with geophysical rasters and iron occurrences.",
-      "pt-BR": "Mapeie a favorabilidade mineral relativa com Random Forest. Treine com seus dados ou use o exemplo público de Mato Grosso do Sul, com dados geofísicos e ocorrências de ferro."
-    },
-    earthEngineUrl: "https://code.earthengine.google.com/90b63c44c2b2f01a89cf5fc5a568d937",
-    repository: "https://github.com/ivanpereiramarques/mineral-prospectivity",
-    doi: "10.5281/zenodo.25077982",
-    versionDoi: "10.5281/zenodo.25077983"
-  },
-  {
     id: "dem-explorer",
     name: "DEM Explorer",
     category: "gee",
     year: 2026,
-    version: "0.1.0",
+    version: "0.1.1",
     license: "GPL-3.0-only",
     authors: "Ivan Pereira Marques",
     description: {
       en: "Explore elevation, slope and hillshade from SRTM, NASADEM and Copernicus GLO-30. Choose the resolution and projection and download aligned GeoTIFF tiles.",
       "pt-BR": "Explore elevação, declividade e relevo sombreado com SRTM, NASADEM e Copernicus GLO-30. Escolha a resolução e a projeção e baixe os blocos GeoTIFF na mesma grade."
     },
-    earthEngineUrl: "https://code.earthengine.google.com/b36642bfbc912e4c932d28b76be8e9e0",
+    image: "assets/dem-explorer.png",
+    imageAlt: {
+      en: "Elevation map with green valleys, brown slopes and pale high ground over satellite imagery.",
+      "pt-BR": "Mapa de elevação com vales verdes, encostas marrons e terrenos altos claros sobre uma imagem de satélite."
+    },
+    earthEngineUrl: "https://code.earthengine.google.com/a94b7329ee469312b8ab1215c5379d52",
     repository: "https://github.com/ivanpereiramarques/dem-explorer",
     doi: "10.5281/zenodo.25077984",
-    versionDoi: "10.5281/zenodo.25077985"
+    versionDoi: "10.5281/zenodo.25078511"
   }
 ];

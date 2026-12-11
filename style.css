@@ -7,7 +7,16 @@
 
 .heading-icon{width:32px;height:32px;vertical-align:middle;margin-right:8px}
 
-.project-image{margin:0;min-width:0}.project-image img{display:block;width:100%;height:auto;border-radius:5px}
+.project-image { margin: 0; min-width: 0; }
+.project-image img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 1364 / 720;
+  object-fit: contain;
+  border-radius: 5px;
+}
+.app-grid .project { grid-template-rows: 1fr auto; }
+.app-grid .project-image { border-left: 0; border-top: 1px solid var(--line); }
 
 .category-nav {
   display: flex;
