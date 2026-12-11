@@ -86,8 +86,8 @@ window.PROJECTS = [
     license: "GPL-3.0-only",
     authors: "Ivan Pereira Marques",
     description: {
-      en: "Map relative mineral favourability with Random Forest. Train on your own data or use the public Mato Grosso do Sul example with geophysical rasters and iron occurrences.",
-      "pt-BR": "Mapeie a favorabilidade mineral relativa com Random Forest. Treine com seus dados ou use o exemplo público de Mato Grosso do Sul, com dados geofísicos e ocorrências de ferro."
+      en: "Map relative mineral favourability with Random Forest, a supervised machine learning algorithm. Train the model on your own data or explore the included example, which combines geophysical rasters with mapped iron occurrences in Mato Grosso do Sul, Brazil.",
+      "pt-BR": "Mapeie a favorabilidade mineral relativa com Random Forest, um algoritmo de aprendizado de máquina supervisionado. Treine o modelo com seus próprios dados ou explore o exemplo incluído no aplicativo, que combina dados geofísicos em formato raster com ocorrências de ferro mapeadas em Mato Grosso do Sul."
     },
     image: "assets/mineral-prospectivity.png",
     imageAlt: {
