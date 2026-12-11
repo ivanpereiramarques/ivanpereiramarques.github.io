@@ -37,8 +37,8 @@ window.PROJECTS = [
       "pt-BR": "Planeje estações ao longo de estradas e trilhas para levantamentos gravimétricos terrestres, geoquímica regional de solos, exploração mineral e monitoramento ambiental. Compare cinco métodos de amostragem considerando as estações existentes, os limites da área e o espaçamento mínimo. Use as curvas de cobertura para avaliar se é possível reduzir o número de estações e preservar a cobertura espacial desejada."
     },
     status: {
-      en: "Submitted to the official QGIS Plugin Repository. Awaiting approval (Plugin ID 7422).",
-      "pt-BR": "Submetido ao repositório oficial de plugins do QGIS. Aguarda aprovação (Plugin ID 7422)."
+      en: "Awaiting approval",
+      "pt-BR": "Aguardando aprovação"
     },
     tags: {en: ["Survey planning", "Spatial sampling", "Gravimetry"], "pt-BR": ["Planejamento de levantamentos", "Amostragem espacial", "Gravimetria"]},
     repository: "https://github.com/ivanpereiramarques/irregular-grid-planner",
@@ -63,6 +63,16 @@ window.PROJECTS = [
     tags: {en: ["Geological cartography", "QGIS", "Symbology"], "pt-BR": ["Cartografia geológica", "QGIS", "Simbologia"]},
     repository: "https://github.com/endarthur/brgeo_qgis",
     doi: "10.5281/zenodo.836093",
-    versionDoi: "10.5281/zenodo.836094"
+    versionDoi: "10.5281/zenodo.836094",
+    featured: true,
+    image: "assets/brgeo-qgis.png",
+    imageAlt: {
+      en: "Map of Brazil in QGIS with lithological units outlined in black and distinguished by colour over a satellite basemap.",
+      "pt-BR": "Mapa do Brasil no QGIS com unidades litológicas delimitadas em preto e diferenciadas por cores sobre uma base de satélite."
+    },
+    imageCaption: {
+      en: "Lithology of Brazil styled with the BRGeo QML files in QGIS.",
+      "pt-BR": "Litologia do Brasil com a simbologia QML do BRGeo aplicada no QGIS."
+    }
   }
 ];
