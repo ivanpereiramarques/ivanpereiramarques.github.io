@@ -74,5 +74,73 @@ window.PROJECTS = [
       en: "Lithology of Brazil styled with the BRGeo QML files in QGIS.",
       "pt-BR": "Litologia do Brasil com a simbologia QML do BRGeo aplicada no QGIS."
     }
+  },
+  {
+    id: "spectral-lab",
+    name: "Spectral Lab",
+    category: "gee",
+    year: 2026,
+    version: "0.1.0",
+    license: "GPL-3.0-only",
+    authors: "Ivan Pereira Marques",
+    description: {
+      en: "Explore Landsat 8/9 and Sentinel-2 imagery with band combinations, spectral ratios and principal component analysis. Export calculated values and component scores as GeoTIFFs.",
+      "pt-BR": "Explore imagens Landsat 8/9 e Sentinel-2 com composições de bandas, razões espectrais e análise de componentes principais. Exporte valores calculados e escores dos componentes em GeoTIFF."
+    },
+    earthEngineUrl: "https://code.earthengine.google.com/a780cb10d1ffde8b6745c6f8c513b907",
+    repository: "https://github.com/ivanpereiramarques/spectral-lab",
+    doi: "10.5281/zenodo.25077973",
+    versionDoi: "10.5281/zenodo.25077974"
+  },
+  {
+    id: "image-classifier",
+    name: "Image Classifier",
+    category: "gee",
+    year: 2026,
+    version: "0.1.0",
+    license: "GPL-3.0-only",
+    authors: "Ivan Pereira Marques",
+    description: {
+      en: "Classify Landsat or Sentinel-2 imagery with K-means clustering or train a Random Forest with labelled samples. Inspect validation metrics and export the class map.",
+      "pt-BR": "Classifique imagens Landsat ou Sentinel-2 com agrupamento K-means ou treine um Random Forest com amostras rotuladas. Confira as métricas de validação e exporte o mapa de classes."
+    },
+    earthEngineUrl: "https://code.earthengine.google.com/ca5a279a8fc005b9adf06affec2fc923",
+    repository: "https://github.com/ivanpereiramarques/image-classifier",
+    doi: "10.5281/zenodo.25077978",
+    versionDoi: "10.5281/zenodo.25077979"
+  },
+  {
+    id: "mineral-prospectivity",
+    name: "Mineral Prospectivity",
+    category: "gee",
+    year: 2026,
+    version: "0.1.0",
+    license: "GPL-3.0-only",
+    authors: "Ivan Pereira Marques",
+    description: {
+      en: "Map relative mineral favourability with Random Forest. Train on your own data or use the public Mato Grosso do Sul example with geophysical rasters and iron occurrences.",
+      "pt-BR": "Mapeie a favorabilidade mineral relativa com Random Forest. Treine com seus dados ou use o exemplo público de Mato Grosso do Sul, com dados geofísicos e ocorrências de ferro."
+    },
+    earthEngineUrl: "https://code.earthengine.google.com/90b63c44c2b2f01a89cf5fc5a568d937",
+    repository: "https://github.com/ivanpereiramarques/mineral-prospectivity",
+    doi: "10.5281/zenodo.25077982",
+    versionDoi: "10.5281/zenodo.25077983"
+  },
+  {
+    id: "dem-explorer",
+    name: "DEM Explorer",
+    category: "gee",
+    year: 2026,
+    version: "0.1.0",
+    license: "GPL-3.0-only",
+    authors: "Ivan Pereira Marques",
+    description: {
+      en: "Explore elevation, slope and hillshade from SRTM, NASADEM and Copernicus GLO-30. Choose the resolution and projection and download aligned GeoTIFF tiles.",
+      "pt-BR": "Explore elevação, declividade e relevo sombreado com SRTM, NASADEM e Copernicus GLO-30. Escolha a resolução e a projeção e baixe os blocos GeoTIFF na mesma grade."
+    },
+    earthEngineUrl: "https://code.earthengine.google.com/b36642bfbc912e4c932d28b76be8e9e0",
+    repository: "https://github.com/ivanpereiramarques/dem-explorer",
+    doi: "10.5281/zenodo.25077984",
+    versionDoi: "10.5281/zenodo.25077985"
   }
 ];

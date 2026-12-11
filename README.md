@@ -15,4 +15,8 @@ Para incluir outro software, copie um objeto da lista em `projects.js` e atribua
 
 Para acompanhar as releases de um repositório público do GitHub, defina `githubRelease: true`, informe a URL do repositório em `repository` e use o link permanente terminado em `/releases/latest` em `download`. O cartão exibe `version` imediatamente e consulta a API pública uma vez por carregamento. Se a consulta falhar, inclusive sem internet, a versão configurada continua visível. Projetos sem essa opção usam a versão cadastrada. Em `doi`, informe o identificador geral do software, sem o prefixo `https://doi.org/`.
 
+O catálogo exibe QGIS (plugins e recursos), Google Earth Engine e Outros, nessa ordem. Use a categoria `other` para incluir o futuro projeto do SEI. A mensagem de seção vazia desaparece quando o primeiro projeto é adicionado.
+
+Para um app `gee`, defina `earthEngineUrl` com o link gerado por **Get Link** no Code Editor a partir de `src/app.js` da tag publicada. Use a conta pessoal do autor para gerar o link. Mantenha `version`, `versionDoi` e o link do editor associados à mesma versão. Atualize os três ao divulgar uma nova release do app. O campo `doi` identifica o projeto ao longo das versões.
+
 Cada projeto conserva sua própria licença. O vídeo de demonstração fornecido pelo autor é incluído como material de apresentação. Confira se todos os dados visíveis no vídeo podem ser divulgados publicamente.

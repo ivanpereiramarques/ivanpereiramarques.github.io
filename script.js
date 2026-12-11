@@ -1,7 +1,7 @@
 'use strict';
 const strings = {
- en:{skip:'Skip to projects',brand:'Personal projects',navProjects:'Projects',navAbout:'About',eyebrow:'GEOLOGY · GEOPHYSICS · GIS',heading:'Open-source tools for geosciences.',intro:'Personal software projects for geological mapping, mineral exploration and spatial analysis. Built to support practical work and reproducible research.',explore:'Explore projects ↓',illustration:'Conceptual illustration · not a geological dataset',projects:'Software & projects',aboutLabel:'ABOUT',aboutText:'Geologist (PhD) interested in mineral exploration, geological mapping and open-source tools for geosciences. This site brings together personal software projects and collaborative scientific work.',disclaimer:'This is a personal website. It is not an official institutional website, and the projects are not presented as institutional products.',footer:'Personal projects · Individual software licences apply.',qgis:'QGIS plugin','qgis-resources':'QGIS resources',gee:'Earth Engine app',other:'Other software',download:'Download',repository:'Code on GitHub',qgisRepo:'QGIS plugin page',publication:'Cite (DOI)',demo:'Video demonstration · 1 min',versionDoi:'Version DOI'},
- 'pt-BR':{skip:'Ir para projetos',brand:'Projetos pessoais',navProjects:'Projetos',navAbout:'Sobre',eyebrow:'GEOLOGIA · GEOFÍSICA · SIG',heading:'Ferramentas abertas para geociências.',intro:'Projetos pessoais de software para mapeamento geológico, exploração mineral e análise espacial, voltados ao trabalho prático e à pesquisa reprodutível.',explore:'Explorar projetos ↓',illustration:'Ilustração conceitual · não representa dados geológicos',projects:'Softwares e projetos',aboutLabel:'SOBRE',aboutText:'Geólogo (PhD), interessado em exploração mineral, mapeamento geológico e ferramentas de código aberto para geociências. Esta página reúne projetos pessoais de software e trabalhos científicos colaborativos.',disclaimer:'Esta é uma página pessoal. Não é um site institucional oficial, e os projetos não são apresentados como produtos institucionais.',footer:'Projetos pessoais · Cada software segue sua própria licença.',qgis:'Plugin QGIS','qgis-resources':'Recursos QGIS',gee:'Aplicativo Earth Engine',other:'Outros softwares',download:'Baixar',repository:'Código no GitHub',qgisRepo:'Página no QGIS',publication:'Citar (DOI)',demo:'Vídeo demonstrativo · 1 min',versionDoi:'DOI da versão'}
+ en:{skip:'Skip to projects',brand:'Personal projects',navProjects:'Projects',navAbout:'About',eyebrow:'GEOLOGY · GEOPHYSICS · GIS',heading:'Open-source tools for geosciences.',intro:'Personal software projects for geological mapping, mineral exploration and spatial analysis. Built to support practical work and reproducible research.',explore:'Explore projects ↓',illustration:'Conceptual illustration · not a geological dataset',projects:'Software & projects',aboutLabel:'ABOUT',aboutText:'Geologist (PhD) interested in mineral exploration, geological mapping and open-source tools for geosciences. This site brings together personal software projects and collaborative scientific work.',disclaimer:'This is a personal website. It is not an official institutional website, and the projects are not presented as institutional products.',footer:'Personal projects · Individual software licences apply.',qgis:'QGIS plugin','qgis-resources':'QGIS resources',gee:'Earth Engine app',other:'Other software',download:'Download',repository:'Code on GitHub',qgisRepo:'QGIS plugin page',publication:'Cite (DOI)',demo:'Video demonstration · 1 min',versionDoi:'Version DOI',otherGroup:'Other projects',emptyGroup:'No projects published in this category yet.',openApp:'Open in Earth Engine',geeInstructions:'Open an app in the Code Editor, sign in, select your own registered Earth Engine project and click Run.'},
+ 'pt-BR':{skip:'Ir para projetos',brand:'Projetos pessoais',navProjects:'Projetos',navAbout:'Sobre',eyebrow:'GEOLOGIA · GEOFÍSICA · SIG',heading:'Ferramentas abertas para geociências.',intro:'Projetos pessoais de software para mapeamento geológico, exploração mineral e análise espacial, voltados ao trabalho prático e à pesquisa reprodutível.',explore:'Explorar projetos ↓',illustration:'Ilustração conceitual · não representa dados geológicos',projects:'Softwares e projetos',aboutLabel:'SOBRE',aboutText:'Geólogo (PhD), interessado em exploração mineral, mapeamento geológico e ferramentas de código aberto para geociências. Esta página reúne projetos pessoais de software e trabalhos científicos colaborativos.',disclaimer:'Esta é uma página pessoal. Não é um site institucional oficial, e os projetos não são apresentados como produtos institucionais.',footer:'Projetos pessoais · Cada software segue sua própria licença.',qgis:'Plugin QGIS','qgis-resources':'Recursos QGIS',gee:'Aplicativo Earth Engine',other:'Outros softwares',download:'Baixar',repository:'Código no GitHub',qgisRepo:'Página no QGIS',publication:'Citar (DOI)',demo:'Vídeo demonstrativo · 1 min',versionDoi:'DOI da versão',otherGroup:'Outros',emptyGroup:'Nenhum projeto publicado nesta categoria por enquanto.',openApp:'Abrir no Earth Engine',geeInstructions:'Abra um aplicativo no Code Editor, entre na sua conta, selecione seu próprio projeto registrado no Earth Engine e clique em Run.'}
 };
 let lang='en';
 try{const saved=localStorage.getItem('geoscience-language');if(strings[saved])lang=saved;}catch(e){}
@@ -27,11 +27,40 @@ async function refreshVersion(project) {
   }
 }
 
-function render(){const t=strings[lang];document.documentElement.lang=lang;document.title=lang==='en'?'Ivan Pereira Marques — Geoscience tools':'Ivan Pereira Marques — Ferramentas para geociências';document.querySelectorAll('[data-t]').forEach(n=>{const v=t[n.dataset.t];if(v!==undefined){n.textContent=v;if(n.tagName==='H1')n.style.whiteSpace='pre-line';}});document.querySelectorAll('[data-lang]').forEach(n=>n.setAttribute('aria-pressed',String(n.dataset.lang===lang)));const list=document.getElementById('project-list');list.replaceChildren();for(const p of window.PROJECTS){const article=el('article','project'+(p.featured&&(p.video||p.image||p.icon)?' featured':''));article.id=p.id;const body=el('div','project-body');const meta=el('div','project-meta');
+function render() {
+  const t = strings[lang];
+  document.documentElement.lang = lang;
+  document.title = lang === 'en' ? 'Ivan Pereira Marques — Geoscience tools' : 'Ivan Pereira Marques — Ferramentas para geociências';
+  document.querySelectorAll('[data-t]').forEach(node => {
+    const value = t[node.dataset.t];
+    if (value !== undefined) node.textContent = value;
+  });
+  document.querySelectorAll('[data-lang]').forEach(button => {
+    button.setAttribute('aria-pressed', String(button.dataset.lang === lang));
+  });
+
+  const qgis = document.getElementById('qgis-list');
+  const gee = document.getElementById('gee-list');
+  const other = document.getElementById('other-list');
+  for (const list of [qgis, gee, other]) list.replaceChildren();
+  const groups = new Map([['qgis', qgis], ['qgis-resources', qgis], ['gee', gee]]);
+  for (const project of window.PROJECTS) {
+    const list = groups.get(project.category) || other;
+    list.append(createProjectCard(project, t));
+  }
+  document.getElementById('other-empty').hidden = other.childElementCount > 0;
+}
+
+function createProjectCard(p, t) {
+  const featured = p.featured && (p.video || p.image || p.icon);
+  const article = el('article', featured ? 'project featured' : 'project');
+  article.id = p.id;
+  const body = el('div', 'project-body');
+  const meta = el('div', 'project-meta');
   const versionLabel = el('span', '', '· v' + (latestVersions.get(p.id) || p.version));
   versionLabels.set(p.id, versionLabel);
   meta.append(el('span','category',t[p.category]||p.category),el('span','',String(p.year)),versionLabel);
-  if(p.license)meta.append(el('span','','· '+p.license));const heading=el('h3','',p.name);
+  if(p.license)meta.append(el('span','','· '+p.license));const heading=el('h4','',p.name);
   if(p.video && p.icon){
     const icon=el('img','heading-icon');
     icon.src=p.icon;
@@ -43,6 +72,7 @@ function render(){const t=strings[lang];document.documentElement.lang=lang;docum
   if (topics?.length) body.append(el('p', 'topics', topics.join(' · ')));
 
   const actions = el('div', 'actions');
+  if (p.earthEngineUrl) actions.append(link(t.openApp, p.earthEngineUrl, 'action main'));
   if (p.download) actions.append(link(t.download, p.download, 'action main'));
   if (p.repository) actions.append(link(t.repository, p.repository, 'action'));
   if (p.qgisUrl) {
@@ -76,7 +106,9 @@ function render(){const t=strings[lang];document.documentElement.lang=lang;docum
     icon.alt='';
     media.append(icon);
     article.append(media);
-  }list.append(article);}}
+  }
+  return article;
+}
 document.querySelectorAll('[data-lang]').forEach(n=>n.addEventListener('click',()=>{lang=n.dataset.lang;try{localStorage.setItem('geoscience-language',lang);}catch(e){}render();}));render();
 
 for (const project of window.PROJECTS) {
