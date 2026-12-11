@@ -15,8 +15,6 @@
   object-fit: contain;
   border-radius: 5px;
 }
-.app-grid .project { grid-template-rows: 1fr auto; }
-.app-grid .project-image { border-left: 0; border-top: 1px solid var(--line); }
 
 .category-nav {
   display: flex;
@@ -39,10 +37,6 @@
 }
 .group-note { margin: 0 0 18px; color: var(--muted); }
 .group-note:last-child { margin-bottom: 0; }
-.app-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-.app-grid .project-body { display: flex; flex-direction: column; }
-.app-grid .actions { margin-top: auto; }
 @media (max-width: 780px) {
-  .app-grid { grid-template-columns: 1fr; }
   .project-group + .project-group { margin-top: 32px; }
 }
