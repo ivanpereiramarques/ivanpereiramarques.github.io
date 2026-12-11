@@ -62,6 +62,7 @@ window.PROJECTS = [
     },
     tags: {en: ["Geological cartography", "QGIS", "Symbology"], "pt-BR": ["Cartografia geológica", "QGIS", "Simbologia"]},
     repository: "https://github.com/endarthur/brgeo_qgis",
+    download: "https://github.com/endarthur/brgeo_qgis/archive/refs/tags/v1.0.0.zip",
     doi: "10.5281/zenodo.836093",
     versionDoi: "10.5281/zenodo.836094",
     featured: true,
