@@ -1,7 +1,7 @@
 'use strict';
 const strings = {
  en:{skip:'Skip to projects',brand:'Personal projects',navProjects:'Projects',navAbout:'About',eyebrow:'GEOLOGY · GEOPHYSICS · GIS',heading:'Open-source tools for geosciences.',intro:'Personal software projects for geological mapping, mineral exploration and spatial analysis. Built to support practical work and reproducible research.',explore:'Explore projects ↓',illustration:'Conceptual illustration · not a geological dataset',projects:'Software & projects',aboutLabel:'ABOUT',aboutText:'Geologist (PhD) interested in mineral exploration, geological mapping and open-source tools for geosciences. This site brings together personal software projects and collaborative scientific work.',disclaimer:'This is a personal website. It is not an official institutional website, and the projects are not presented as institutional products.',footer:'Personal projects · Individual software licences apply.',qgis:'QGIS plugin','qgis-resources':'QGIS resources',gee:'Earth Engine app',other:'Other software',download:'Download',repository:'Code on GitHub',qgisRepo:'QGIS plugin page',publication:'Cite (DOI)',demo:'Video demonstration · 1 min',versionDoi:'Version DOI',otherGroup:'Other projects',emptyGroup:'No projects published in this category yet.',openApp:'Open in Code Editor',runHint:'In the editor, click Run.',geeInstructions:'In the Code Editor, sign in with your Google account and select your own registered Earth Engine project. Click Run to start the app.'},
- 'pt-BR':{skip:'Ir para projetos',brand:'Projetos pessoais',navProjects:'Projetos',navAbout:'Sobre',eyebrow:'GEOLOGIA · GEOFÍSICA · SIG',heading:'Ferramentas abertas para geociências.',intro:'Projetos pessoais de software para mapeamento geológico, exploração mineral e análise espacial, voltados ao trabalho prático e à pesquisa reprodutível.',explore:'Explorar projetos ↓',illustration:'Ilustração conceitual · não representa dados geológicos',projects:'Softwares e projetos',aboutLabel:'SOBRE',aboutText:'Geólogo (PhD), interessado em exploração mineral, mapeamento geológico e ferramentas de código aberto para geociências. Esta página reúne projetos pessoais de software e trabalhos científicos colaborativos.',disclaimer:'Esta é uma página pessoal. Não é um site institucional oficial, e os projetos não são apresentados como produtos institucionais.',footer:'Projetos pessoais · Cada software segue sua própria licença.',qgis:'Plugin QGIS','qgis-resources':'Recursos QGIS',gee:'Aplicativo Earth Engine',other:'Outros softwares',download:'Baixar',repository:'Código no GitHub',qgisRepo:'Página no QGIS',publication:'Citar (DOI)',demo:'Vídeo demonstrativo · 1 min',versionDoi:'DOI da versão',otherGroup:'Outros',emptyGroup:'Nenhum projeto publicado nesta categoria por enquanto.',openApp:'Abrir no Code Editor',runHint:'No editor, clique em Run.',geeInstructions:'No Code Editor, entre com sua conta Google e selecione seu próprio projeto registrado no Earth Engine. Clique em Run para iniciar o aplicativo.'}
+ 'pt-BR':{skip:'Ir para projetos',brand:'Projetos pessoais',navProjects:'Projetos',navAbout:'Sobre',eyebrow:'GEOLOGIA · GEOFÍSICA · SIG',heading:'Ferramentas abertas para geociências.',intro:'Projetos pessoais de software para mapeamento geológico, exploração mineral e análise espacial, voltados ao trabalho prático e à pesquisa reprodutível.',explore:'Explorar projetos ↓',illustration:'Ilustração conceitual · não representa dados geológicos',projects:'Softwares e projetos',aboutLabel:'SOBRE',aboutText:'Geólogo (PhD), interessado em exploração mineral, mapeamento geológico e ferramentas de código aberto para geociências. Esta página reúne projetos pessoais de software e trabalhos científicos colaborativos.',disclaimer:'Esta é uma página pessoal. Não é um site institucional oficial, e os projetos não são apresentados como produtos institucionais.',footer:'Projetos pessoais · Cada software segue sua própria licença.',qgis:'Plugin QGIS','qgis-resources':'Recursos QGIS',gee:'Aplicativo Earth Engine',other:'Outros softwares',download:'Baixar',repository:'Código no GitHub',qgisRepo:'Página no QGIS',publication:'Citar (DOI)',demo:'Vídeo demonstrativo · 1 min',versionDoi:'DOI da versão',otherGroup:'Outros projetos',emptyGroup:'Nenhum projeto publicado nesta categoria por enquanto.',openApp:'Abrir no Code Editor',runHint:'No editor, clique em Run.',geeInstructions:'No Code Editor, entre com sua conta Google e selecione seu próprio projeto registrado no Earth Engine. Clique em Run para iniciar o aplicativo.'}
 };
 let lang='en';
 try{const saved=localStorage.getItem('geoscience-language');if(strings[saved])lang=saved;}catch(e){}
@@ -98,7 +98,39 @@ function createProjectCard(p, t) {
   }
   if (p.doi) actions.append(link(t.publication, 'https://doi.org/' + p.doi, 'action'));
   body.append(actions);
-  if(p.versionDoi){const doi=el('p','doi',t.versionDoi+': ');doi.append(link(p.versionDoi,'https://doi.org/'+p.versionDoi));body.append(doi);}article.append(body);if(p.video){const media=el('div','media');const video=document.createElement('video');video.controls=true;video.preload='none';video.playsInline=true;video.poster=p.poster||'';video.setAttribute('aria-label',p.name+' — '+t.demo);const source=document.createElement('source');source.src=p.video;source.type='video/mp4';video.append(source,link(t.demo,p.video));media.append(video,el('p','',t.demo));article.append(media);} else if (p.image) {
+  if (p.versionDoi) {
+    const doi = el('p', 'doi', t.versionDoi + ': ');
+    doi.append(link(p.versionDoi, 'https://doi.org/' + p.versionDoi));
+    body.append(doi);
+  }
+  article.append(body);
+  if (p.video) {
+    const caption = p.videoCaption?.[lang] || p.videoCaption?.en || t.demo;
+    const media = el('div', 'media');
+    const video = el('video');
+    video.controls = true;
+    video.preload = 'none';
+    video.playsInline = true;
+    video.poster = p.poster || '';
+    video.setAttribute('aria-label', p.name + ' — ' + caption);
+    const source = el('source');
+    source.src = p.video;
+    source.type = 'video/mp4';
+    if (p.videoAspectRatio) video.style.aspectRatio = p.videoAspectRatio;
+    video.append(source);
+    for (const sub of p.subtitles || []) {
+      const track = el('track');
+      track.kind = 'subtitles';
+      track.srclang = sub.lang;
+      track.label = sub.label;
+      track.default = sub.lang === lang;
+      track.src = sub.src;
+      video.append(track);
+    }
+    video.append(link(caption, p.video));
+    media.append(video, el('p', '', caption));
+    article.append(media);
+  } else if (p.image) {
     const figure = el('figure', 'media project-image');
     const image = el('img');
     image.src = p.image;

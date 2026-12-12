@@ -167,5 +167,36 @@ window.PROJECTS = [
     repository: "https://github.com/ivanpereiramarques/dem-explorer",
     doi: "10.5281/zenodo.25077984",
     versionDoi: "10.5281/zenodo.25078511"
+  },
+  {
+    id: "sei-batch",
+    name: "SEI Batch",
+    category: "other",
+    featured: true,
+    year: 2026,
+    version: "0.3.1",
+    githubRelease: true,
+    license: "GPL-3.0-only",
+    authors: "Ivan Pereira Marques",
+    description: {
+      en: "Brazilian public agencies use SEI (Sistema Eletrônico de Informações, or Electronic Information System) to manage administrative case files and share documents between departments. SEI Batch is an independent browser extension for the Geological Survey of Brazil’s SEI site. After a field trip, for example, you can review several invoices together. The extension adds each PDF to the same case as a separate document.",
+      "pt-BR": "Órgãos públicos brasileiros usam o Sistema Eletrônico de Informações (SEI) para gerir processos administrativos, assinar documentos e encaminhá-los entre unidades. O SEI Batch é uma extensão independente para o SEI do Serviço Geológico do Brasil (SGB). Na prestação de contas de uma viagem de campo, por exemplo, você revisa várias notas fiscais de uma só vez e inclui cada PDF como um documento separado no mesmo processo."
+    },
+    tags: {en: ["Browser extension", "Batch PDF upload"], "pt-BR": ["Extensão de navegador", "Inclusão de PDFs em lote"]},
+    repository: "https://github.com/ivanpereiramarques/sei-batch",
+    download: "https://github.com/ivanpereiramarques/sei-batch/releases/latest",
+    doi: "10.5281/zenodo.25109813",
+    versionDoi: "10.5281/zenodo.25109814",
+    video: "assets/sei-batch.mp4",
+    poster: "assets/sei-batch.svg",
+    videoAspectRatio: "16 / 9",
+    subtitles: [
+      {lang: "en", label: "English", src: "assets/sei-batch.en.vtt"},
+      {lang: "pt-BR", label: "Português", src: "assets/sei-batch.pt-BR.vtt"}
+    ],
+    videoCaption: {
+      en: "Four invoices in one batch · 1 min 22 s · Subtitles in English and Portuguese",
+      "pt-BR": "Quatro notas fiscais em um lote · 1 min 22 s · Legendas em português e inglês"
+    }
   }
 ];
