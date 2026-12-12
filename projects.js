@@ -27,7 +27,7 @@ window.PROJECTS = [
     name: "Irregular Grid Planner",
     category: "qgis",
     year: 2026,
-    version: "0.2.2",
+    version: "0.2.3",
     githubRelease: true,
     license: "GPL-3.0-only",
     featured: true,
