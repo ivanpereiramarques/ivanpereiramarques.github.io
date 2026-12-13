@@ -40,3 +40,5 @@
 @media (max-width: 780px) {
   .project-group + .project-group { margin-top: 32px; }
 }
+
+@media (min-width: 781px) { .category-nav .statistics-link { margin-left: auto; } }

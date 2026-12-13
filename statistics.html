@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Project statistics — Ivan Pereira Marques</title>
+  <link rel="icon" type="image/svg+xml" href="assets/mark.svg">
+  <link rel="stylesheet" href="style.css?v=8f54d5dd">
+  <link rel="stylesheet" href="statistics.css?v=d313792e">
+  <script src="projects.js?v=36158e7e" defer></script>
+  <script src="statistics.js?v=e69d48eb" defer></script>
+</head>
+<body>
+  <header class="header">
+    <div class="wrap nav">
+      <a class="brand" href="./">
+        <img src="assets/mark.svg" alt="" width="34" height="34">
+        <span>Ivan Pereira Marques<small data-label="brand">Personal projects</small></span>
+      </a>
+      <div class="language" role="group" aria-label="Language">
+        <button type="button" data-lang="en" aria-pressed="true">EN</button>
+        <button type="button" data-lang="pt-BR" aria-pressed="false">PT</button>
+      </div>
+    </div>
+  </header>
+  <main class="wrap">
+    <a class="back" href="./#projects" data-label="back">← Back to projects</a>
+    <h1 data-label="heading">Project statistics</h1>
+    <p class="dateline" role="status" id="updated">Loading…</p>
+    <div id="reports" hidden>
+      <section aria-labelledby="zenodo">
+        <h2 id="zenodo">Zenodo</h2>
+        <p data-label="zenodoNote"></p>
+        <table aria-labelledby="zenodo">
+          <thead><tr>
+            <th scope="col" data-label="project"></th>
+            <th scope="col" data-label="views"></th>
+            <th scope="col" data-label="downloads"></th>
+          </tr></thead>
+          <tbody id="records"></tbody>
+        </table>
+      </section>
+      <div class="sources">
+        <section aria-labelledby="qgis">
+          <h2 id="qgis">QGIS</h2>
+          <p data-label="qgisNote"></p>
+          <table aria-labelledby="qgis">
+            <thead><tr><th scope="col" data-label="project"></th><th scope="col" data-label="downloads"></th></tr></thead>
+            <tbody id="plugins"></tbody>
+          </table>
+          <a class="detail" href="https://plugins-analytics.qgis.org/" data-label="qgisLink"></a>
+        </section>
+        <section aria-labelledby="github">
+          <h2 id="github">GitHub</h2>
+          <p data-label="githubNote"></p>
+          <table aria-labelledby="github">
+            <thead><tr><th scope="col" data-label="project"></th><th scope="col" data-label="downloads"></th></tr></thead>
+            <tbody id="releases"></tbody>
+          </table>
+        </section>
+      </div>
+    </div>
+    <p id="missing" hidden data-label="missing"></p>
+    <noscript>Enable JavaScript to view statistics. Ative o JavaScript para consultar as estatísticas.</noscript>
+  </main>
+  <footer><div class="wrap footer">© 2026 Ivan Pereira Marques</div></footer>
+</body>
+</html>
