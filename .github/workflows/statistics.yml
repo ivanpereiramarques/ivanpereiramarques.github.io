@@ -1,0 +1,47 @@
+name: Project statistics
+
+on:
+  schedule:
+    - cron: '23 8 * * *'
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - projects.js
+      - .github/collect-statistics.mjs
+      - .github/workflows/statistics.yml
+
+permissions:
+  contents: write
+
+concurrency: project-statistics
+
+jobs:
+  collect:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          sparse-checkout: |
+            .github
+            projects.js
+            statistics.json
+          sparse-checkout-cone-mode: false
+      - name: Collect public repository totals
+        run: node .github/collect-statistics.mjs > "$RUNNER_TEMP/statistics.json"
+      - name: Publish the completed snapshot on the data branch
+        run: |
+          if git ls-remote --exit-code --heads origin refs/heads/codex/statistics-data; then
+            git fetch --depth=1 origin refs/heads/codex/statistics-data
+            git switch -c codex/statistics-data FETCH_HEAD
+          else
+            git switch --orphan codex/statistics-data
+          fi
+          cp "$RUNNER_TEMP/statistics.json" statistics.json
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add --sparse statistics.json
+          git commit -m "Update aggregate project statistics"
+          git push origin HEAD:refs/heads/codex/statistics-data
