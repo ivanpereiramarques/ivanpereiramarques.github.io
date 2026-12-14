@@ -36,10 +36,6 @@ window.PROJECTS = [
       en: "Plan stations along roads and tracks for ground gravity surveys, regional soil geochemistry, mineral exploration and environmental monitoring. Compare five sampling methods that account for existing stations, survey boundaries and minimum spacing. Use coverage curves to see whether fewer stations can still meet your spatial coverage target.",
       "pt-BR": "Planeje estações ao longo de estradas e trilhas para levantamentos gravimétricos terrestres, geoquímica regional de solos, exploração mineral e monitoramento ambiental. Compare cinco métodos de amostragem considerando as estações existentes, os limites da área e o espaçamento mínimo. Use as curvas de cobertura para avaliar se é possível reduzir o número de estações e preservar a cobertura espacial desejada."
     },
-    status: {
-      en: "Available in the QGIS catalog",
-      "pt-BR": "Disponível no catálogo do QGIS"
-    },
     tags: {en: ["Survey planning", "Spatial sampling", "Gravimetry"], "pt-BR": ["Planejamento de levantamentos", "Amostragem espacial", "Gravimetria"]},
     repository: "https://github.com/ivanpereiramarques/irregular-grid-planner",
     qgisUrl: "https://plugins.qgis.org/plugins/irregular_grid_planner/",
