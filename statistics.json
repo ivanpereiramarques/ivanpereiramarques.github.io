@@ -1,10 +1,10 @@
 {
-  "updated": "2026-12-13T20:35:40.900Z",
+  "updated": "2026-12-14T10:33:19.148Z",
   "projects": {
     "geo-magic-wand": {
       "views": 7,
       "downloads": 4,
-      "qgis": 56,
+      "qgis": 60,
       "github": 7
     },
     "irregular-grid-planner": {
@@ -35,7 +35,7 @@
     },
     "sei-batch": {
       "views": 5,
-      "downloads": 0,
+      "downloads": 1,
       "github": 2
     }
   }
