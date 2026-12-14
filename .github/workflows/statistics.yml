@@ -30,6 +30,8 @@ jobs:
             statistics.json
           sparse-checkout-cone-mode: false
       - name: Collect public repository totals
+        env:
+          STATISTICS_GITHUB_TOKEN: ${{ secrets.STATISTICS_READ_TOKEN || github.token }}
         run: node .github/collect-statistics.mjs > "$RUNNER_TEMP/statistics.json"
       - name: Publish the completed snapshot on the data branch
         run: |
