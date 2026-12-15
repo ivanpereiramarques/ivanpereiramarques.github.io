@@ -4,22 +4,24 @@ const labels = {
   en: {
     heading: 'Project statistics', brand: 'Personal projects', back: '← Back to projects',
     project: 'Project', views: 'Views', downloads: 'Downloads',
+    total: 'Total downloads', all: 'All projects',
     updated: 'All versions · Updated ', loading: 'Loading statistics…',
     error: 'Statistics are temporarily unavailable. Please try again later.',
-    zenodoNote: 'Unique views of each record and unique downloads of its files.',
-    qgisNote: 'Plugin downloads from the official QGIS repository.',
-    githubNote: 'Downloads of ZIP files attached to GitHub releases.',
-    qgisLink: 'Explore QGIS metrics', missing: 'A dash means the source has no published count.'
+    counts: 'Zenodo counts unique views and downloads. QGIS counts plugin downloads and GitHub counts ZIP downloads from releases.',
+    totalsNote: 'Totals include all reported downloads. The same person may download from several platforms.',
+    missing: 'A dash (—) means no count is available.',
+    qgisLink: 'Explore QGIS metrics'
   },
   'pt-BR': {
     heading: 'Estatísticas dos projetos', brand: 'Projetos pessoais', back: '← Voltar aos projetos',
     project: 'Projeto', views: 'Visualizações', downloads: 'Downloads',
+    total: 'Downloads totais', all: 'Todos os projetos',
     updated: 'Todas as versões · Atualizado em ', loading: 'Carregando estatísticas…',
     error: 'Estatísticas indisponíveis no momento. Tente novamente mais tarde.',
-    zenodoNote: 'Visualizações únicas de cada registro e downloads únicos dos arquivos.',
-    qgisNote: 'Downloads de plugins no repositório oficial do QGIS.',
-    githubNote: 'Downloads de arquivos ZIP anexados às versões publicadas no GitHub.',
-    qgisLink: 'Ver métricas do QGIS', missing: 'O traço indica que a fonte ainda não publicou uma contagem.'
+    counts: 'O Zenodo conta visualizações e downloads únicos. O QGIS conta downloads de plugins e o GitHub, de arquivos ZIP anexados às versões publicadas.',
+    totalsNote: 'Os totais somam os downloads informados. Uma pessoa pode baixar o mesmo projeto em várias plataformas.',
+    missing: 'O traço (—) indica que não há contagem disponível.',
+    qgisLink: 'Ver métricas do QGIS'
   }
 };
 
@@ -43,39 +45,74 @@ async function loadSnapshot() {
   return null;
 }
 
-function appendRow(table, project, url, counts, maximum) {
-  const row = document.getElementById(table).insertRow();
-  const header = document.createElement('th');
-  header.scope = 'row';
+const columns = [
+  {key: 'views', source: 'Zenodo', metric: 'views'},
+  {key: 'downloads', source: 'Zenodo', metric: 'downloads'},
+  {key: 'qgis', source: 'QGIS', metric: 'downloads'},
+  {key: 'github', source: 'GitHub', metric: 'downloads'}
+];
+
+function sumCounts(values) {
+  const counts = values.filter(value => value !== null);
+  return counts.length ? counts.reduce((sum, value) => sum + value, 0) : null;
+}
+
+function totalDownloads(values) {
+  return sumCounts(values.filter((_, i) => columns[i].metric === 'downloads'));
+}
+
+function projectStats(project) {
+  const data = snapshot.projects[project.id] || {};
+  const urls = {
+    Zenodo: project.doi?.startsWith('10.5281/zenodo.') ? 'https://doi.org/' + project.doi : null,
+    QGIS: project.qgisUrl,
+    GitHub: project.githubRelease ? project.repository + '/releases' : null
+  };
+  if (!Object.values(urls).some(Boolean)) return null;
+  const values = columns.map(({key, source}) => {
+    const value = data[key];
+    return urls[source] && Number.isSafeInteger(value) && value >= 0 ? value : null;
+  });
+  return {project, urls, values, total: totalDownloads(values)};
+}
+
+function makeLink(url, text) {
   const link = document.createElement('a');
   link.href = url;
-  link.textContent = project.name;
-  header.append(link);
-  row.append(header);
-  for (const value of counts) {
+  link.textContent = text;
+  return link;
+}
+
+function appendCounts(row, {project, urls, values, total}, maximum) {
+  const t = labels[language];
+  values.forEach((value, i) => {
     const cell = row.insertCell();
-    if (!Number.isSafeInteger(value) || value < 0) {
+    const {source, metric} = columns[i];
+    cell.dataset.labelText = source + '\n' + t[metric];
+    if (value === null) {
       cell.textContent = '—';
+      cell.className = 'unavailable';
       document.getElementById('missing').hidden = false;
-      continue;
+    } else if (project) {
+      const number = value.toLocaleString(language);
+      const link = makeLink(urls[source], number);
+      link.setAttribute('aria-label', `${number} · ${t[metric]} · ${source} · ${project.name}`);
+      cell.append(link);
+    } else {
+      cell.textContent = value.toLocaleString(language);
     }
-    const number = value.toLocaleString(language);
-    if (!maximum) {
-      cell.textContent = number;
-      continue;
-    }
-    const metric = document.createElement('div');
-    metric.className = 'bar';
-    const track = document.createElement('span');
-    track.setAttribute('aria-hidden', 'true');
-    const bar = document.createElement('i');
-    bar.style.width = (100 * value / maximum) + '%';
-    track.append(bar);
-    const label = document.createElement('b');
-    label.textContent = number;
-    metric.append(track, label);
-    cell.append(metric);
+  });
+  const cell = row.insertCell();
+  cell.className = 'total';
+  cell.dataset.labelText = t.total;
+  if (project && total !== null) {
+    const bar = document.createElement('span');
+    bar.className = 'bar';
+    bar.setAttribute('aria-hidden', 'true');
+    bar.style.setProperty('--share', 100 * total / maximum + '%');
+    cell.append(bar);
   }
+  cell.append(total === null ? '—' : total.toLocaleString(language));
 }
 
 function renderStatistics() {
@@ -95,18 +132,23 @@ function renderStatistics() {
   }
   const date = new Date(snapshot.updated);
   updated.textContent = t.updated + date.toLocaleDateString(language, {dateStyle: 'long'});
-  const projects = snapshot.projects;
-  const maximum = Math.max(1, ...Object.values(projects).flatMap(row => [row.views || 0, row.downloads || 0]));
-  document.querySelectorAll('#reports tbody').forEach(table => table.replaceChildren());
+  const projects = window.PROJECTS.map(projectStats).filter(Boolean);
+  const maximum = Math.max(1, ...projects.map(entry => entry.total ?? 0));
+  const body = document.getElementById('records');
+  body.replaceChildren();
   document.getElementById('missing').hidden = true;
-  for (const project of window.PROJECTS) {
-    const row = projects[project.id] || {};
-    if (project.doi?.startsWith('10.5281/zenodo.')) {
-      appendRow('records', project, 'https://doi.org/' + project.doi, [row.views, row.downloads], maximum);
-    }
-    if (project.qgisUrl) appendRow('plugins', project, project.qgisUrl, [row.qgis]);
-    if (project.githubRelease) appendRow('releases', project, project.repository + '/releases', [row.github]);
+  for (const entry of projects) {
+    const row = body.insertRow();
+    const header = document.createElement('th');
+    header.scope = 'row';
+    header.append(makeLink('./#' + entry.project.id, entry.project.name));
+    row.append(header);
+    appendCounts(row, entry, maximum);
   }
+  const totals = document.getElementById('totals');
+  totals.replaceChildren(totals.firstElementChild);
+  const values = columns.map((_, i) => sumCounts(projects.map(entry => entry.values[i])));
+  appendCounts(totals, {values, total: totalDownloads(values)});
   document.getElementById('reports').hidden = false;
 }
 

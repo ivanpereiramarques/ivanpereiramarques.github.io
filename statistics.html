@@ -6,9 +6,9 @@
   <title>Project statistics — Ivan Pereira Marques</title>
   <link rel="icon" type="image/svg+xml" href="assets/mark.svg">
   <link rel="stylesheet" href="style.css?v=8f54d5dd">
-  <link rel="stylesheet" href="statistics.css?v=d313792e">
+  <link rel="stylesheet" href="statistics.css?v=3a1af935">
   <script src="projects.js?v=36158e7e" defer></script>
-  <script src="statistics.js?v=e69d48eb" defer></script>
+  <script src="statistics.js?v=6e9f66e6" defer></script>
 </head>
 <body>
   <header class="header">
@@ -25,42 +25,37 @@
   </header>
   <main class="wrap">
     <a class="back" href="./#projects" data-label="back">← Back to projects</a>
-    <h1 data-label="heading">Project statistics</h1>
+    <h1 id="heading" data-label="heading">Project statistics</h1>
     <p class="dateline" role="status" id="updated">Loading…</p>
     <div id="reports" hidden>
-      <section aria-labelledby="zenodo">
-        <h2 id="zenodo">Zenodo</h2>
-        <p data-label="zenodoNote"></p>
-        <table aria-labelledby="zenodo">
-          <thead><tr>
-            <th scope="col" data-label="project"></th>
-            <th scope="col" data-label="views"></th>
-            <th scope="col" data-label="downloads"></th>
-          </tr></thead>
+      <div class="table-wrap">
+        <table aria-labelledby="heading" aria-describedby="counts totals-note">
+          <colgroup></colgroup>
+          <colgroup span="2"></colgroup>
+          <colgroup span="3"></colgroup>
+          <thead>
+            <tr>
+              <th scope="col" rowspan="2" data-label="project"></th>
+              <th scope="colgroup" colspan="2">Zenodo</th>
+              <th scope="col">QGIS</th>
+              <th scope="col">GitHub</th>
+              <th scope="col" rowspan="2" data-label="total"></th>
+            </tr>
+            <tr>
+              <th scope="col" data-label="views"></th>
+              <th scope="col" data-label="downloads"></th>
+              <th scope="col" data-label="downloads"></th>
+              <th scope="col" data-label="downloads"></th>
+            </tr>
+          </thead>
           <tbody id="records"></tbody>
+          <tfoot><tr id="totals"><th scope="row" data-label="all"></th></tr></tfoot>
         </table>
-      </section>
-      <div class="sources">
-        <section aria-labelledby="qgis">
-          <h2 id="qgis">QGIS</h2>
-          <p data-label="qgisNote"></p>
-          <table aria-labelledby="qgis">
-            <thead><tr><th scope="col" data-label="project"></th><th scope="col" data-label="downloads"></th></tr></thead>
-            <tbody id="plugins"></tbody>
-          </table>
-          <a class="detail" href="https://plugins-analytics.qgis.org/" data-label="qgisLink"></a>
-        </section>
-        <section aria-labelledby="github">
-          <h2 id="github">GitHub</h2>
-          <p data-label="githubNote"></p>
-          <table aria-labelledby="github">
-            <thead><tr><th scope="col" data-label="project"></th><th scope="col" data-label="downloads"></th></tr></thead>
-            <tbody id="releases"></tbody>
-          </table>
-        </section>
       </div>
+      <p id="counts" data-label="counts"></p>
+      <p id="totals-note"><span data-label="totalsNote"></span> <span id="missing" hidden data-label="missing"></span></p>
+      <a class="detail" href="https://plugins-analytics.qgis.org/" data-label="qgisLink"></a>
     </div>
-    <p id="missing" hidden data-label="missing"></p>
     <noscript>Enable JavaScript to view statistics. Ative o JavaScript para consultar as estatísticas.</noscript>
   </main>
   <footer><div class="wrap footer">© 2026 Ivan Pereira Marques</div></footer>
