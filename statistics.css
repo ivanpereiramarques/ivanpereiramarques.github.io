@@ -15,7 +15,9 @@ thead th { font-weight: 650; padding-block: 16px 3px; }
 thead th[rowspan] { padding-block: 16px; }
 thead tr + tr th { padding-block: 3px 14px; font-size: 12px; font-weight: 500; color: var(--muted); }
 @media (min-width: 681px) {
-  thead tr:first-child th + th, td:not(:nth-child(3)) { border-left: 1px solid var(--line); }
+  thead tr:first-child th + th,
+  thead tr + tr th:not(:nth-child(2)),
+  td:not(:nth-child(3)) { border-left: 1px solid var(--line); }
 }
 tbody th { font-weight: 550; }
 tbody tr, tfoot tr { border-top: 1px solid var(--line); }
