@@ -17,66 +17,171 @@
 @media(max-width:840px){.guide{grid-template-columns:1fr}.focus{display:grid;grid-template-columns:1fr 1fr;align-items:center}.focus .btn{align-self:center}.focus svg{display:none}.intro{align-items:flex-start;flex-direction:column;gap:12px}.meta{display:flex;gap:12px;flex-wrap:wrap;text-align:left}.meta strong{margin:0}.table th:nth-child(5),.table td:nth-child(5){display:none}.bar{gap:12px}.head .tools{width:100%}.head label{flex:1;min-width:0}header nav{gap:13px}.brand{font-size:16px}.brand b{font-size:20px}}
 @media(max-width:700px){.wrap{width:92%}header .bar{padding:12px 0;flex-wrap:wrap;gap:11px}nav{order:3;width:100%;justify-content:space-between;border-top:1px solid var(--line);padding:10px 0 0}nav a{font-size:14px}.brand{gap:7px}.brand svg{width:28px;height:31px}.intro{margin:25px 0 18px}.intro p{font-size:15px}.meta{gap:6px;font-size:13px}.stats{grid-template-columns:1fr 1fr;gap:15px 0;margin:0 0 18px;padding:16px 0}.stat{font-size:14px;gap:1px}.stat strong{font-size:26px}.stat:nth-child(odd){padding:0;border:0}.box{padding:17px;border-radius:13px}.head{gap:12px}h2{font-size:21px}.guide{margin-top:20px;gap:15px}.band,.axis{grid-template-columns:82px 1fr 50px;gap:7px;padding-left:6px;padding-right:6px}.axis{font-size:12px}.band,.band .num{font-size:13px}.scale{font-size:11px}.track{height:43px}.key{margin:4px 0 0;gap:14px;font-size:12px}.focus{grid-template-columns:1fr;gap:11px;padding:18px}.focus svg{display:block;width:129px;height:129px}.focus h3{font-size:27px}.rule{margin-top:16px;padding-top:14px}.ledger,.methods{margin-top:18px}.table,.table tbody{display:block}.table thead{display:none}.table tr{display:grid;grid-template-columns:1fr auto;gap:9px;border-bottom:1px solid var(--line);padding:15px 0;align-items:center}.table td{border:0;padding:0}.table td:first-child{grid-column:1}.table td:nth-child(2){grid-column:2;grid-row:1}.table td:nth-child(3){grid-column:1;grid-row:2;text-align:left}.table td:nth-child(4){grid-column:2;grid-row:2}.table td:nth-child(6){grid-column:1/-1;grid-row:3}.table td:nth-child(6) small{display:inline;margin-left:9px}.table td:first-child small{overflow-wrap:anywhere}.table td[data-label]:before{content:attr(data-label);color:var(--muted);font-size:12px;display:block}.page,.foot{flex-direction:column;gap:12px}.page .row{width:100%}.page button{flex:1}.tools{gap:9px}select,input{font-size:16px;padding:8px 28px 8px 9px;background-position:right 9px center}label, .ledger label{min-width:0}.foot{text-align:center}.btn{padding:8px 11px}.note{font-size:14px}.tools label{font-size:13px}.methods p{font-size:15px}dialog{padding:20px}}
 @media(max-width:440px){.head .tools{display:grid;grid-template-columns:1fr}.ledger .tools{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.ledger label:first-child,.ledger label:last-child{grid-column:1/-1}.box{padding:15px}.brand i{display:none}.brand{gap:5px}.btn{font-size:13px}.meta{flex-direction:column}.meta strong{justify-content:flex-start}.key{font-size:12px}.track .dot{width:7px;height:7px}.axis,.band{grid-template-columns:74px 1fr 49px;gap:6px}.scale{font-size:10px}.band{font-size:12px}#copy span{font-size:0}#copy span:after{content:"Link";font-size:14px}.focus svg{width:105px;height:110px}.focus{padding:16px}.intro h1{font-size:36px}.stat{font-size:13px}.head .tools label{width:100%}}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}#guia{margin-top:22px}.estimate .over{font-size:11px;margin-bottom:8px}.estimate h2{font:normal 30px/1.14 var(--serif)}.lead{margin:6px 0 18px}
+#sentence{display:flex;gap:10px;padding:5px 5px 5px 12px;border:1px solid #aacbc2;border-radius:11px;background:#f6fbf9}#sentence input{background:none;font-size:17px;border:0;padding:6px}#sentence input:focus-visible{outline:0}#sentence:focus-within{box-shadow:0 0 0 2px #3c8c7d}.dark,.dark:hover:not(:disabled){background:var(--sea);border-color:transparent;color:white;flex-shrink:0;padding-inline:22px}.dark:hover:not(:disabled){background:#104b46}.dark span{font-size:18px}.examples{display:flex;flex-wrap:wrap;align-items:center;gap:5px 16px;margin:11px 0 20px}.examples button{font-size:13px;color:var(--sea);border-bottom:1px dotted #6ba89d}.examples small{font-size:13px}
+.estGrid{display:grid;grid-template-columns:minmax(0,1fr) 33%;gap:28px}.tools.fields{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:15px 12px}.fields label,.fields label:first-child,.fields label:last-child{min-width:0;grid-column:auto}.fields select{text-overflow:ellipsis}.ledger .ledgerfields,.tools.guidefields{grid-template-columns:repeat(5,minmax(0,1fr));margin-top:20px}.ledger .ledgerfields .search{grid-column:span 2}#advanced{margin-top:16px;color:var(--sea);font-size:14px;font-weight:600}#advanced[open] summary{margin-bottom:12px}#criteria{margin-top:13px;font-size:13px}#parseInfo:empty{display:none}#parseInfo,#pin,#warning,.advice{margin:12px 0;background:#eff7f5;border-radius:7px;padding:10px 14px;color:#235851;font-size:14px}#pin{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}#warning{color:#734501;background:#fff3dc}#valuation .big{margin:7px 0}#valuation p{margin-top:5px}.focus .caution{color:#ffdfab}.result{min-height:207px;justify-content:center}.result .btn{margin-top:auto}#valuation h3{font-size:25px}.focus .tag{letter-spacing:.02em}.focus .note{color:#d1eee7}.stat{padding-left:8%}.stat strong{font-size:clamp(24px,2.25vw,32px)}.stats{padding:17px 0}.intro{margin:27px 0 20px}.focus .big{overflow-wrap:anywhere}.local{color:#304f84;background:#e8effc}.table small{overflow-wrap:anywhere}.table td:first-child{max-width:295px}.ranked{font-size:12px;color:#175652;font-weight:700;background:#e2f1ec;border-radius:4px;padding:2px 6px;margin-left:5px}.table td{font-size:14px}nav{gap:22px}#valuation .big{font-size:clamp(27px,2.4vw,36px)}.scale b{white-space:nowrap}.estGrid>*{min-width:0}.table td{overflow-wrap:anywhere}
+@media(max-width:1060px){.ledger .ledgerfields,.tools.guidefields{grid-template-columns:repeat(3,minmax(0,1fr))}.estGrid{gap:16px;grid-template-columns:minmax(0,1fr) 34%}.tools.fields{gap:11px}.fields select,.fields input{font-size:14px;padding-left:9px}nav{gap:14px}#copy span{display:none}}
+@media(max-width:840px){.estGrid{grid-template-columns:1fr}.focus.result{display:flex;align-items:stretch;min-height:0}.guide .focus{grid-template-columns:1fr 1fr}#copy{width:42px}.table td:first-child{max-width:230px}.stat{font-size:13px}}
+@media(max-width:700px){.ledger .ledgerfields,.tools.guidefields,.fields.tools,.guide .focus{grid-template-columns:1fr}.ledger .ledgerfields,.tools.guidefields,.fields.tools{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.fields select,.fields input{font-size:16px}.ledger .fields .search,.guidefields label:first-child,#advanced .fields label:nth-child(3){grid-column:1/-1}.ledger .fields label:nth-child(11){grid-column:1/-1}#sentence{display:grid;grid-template-columns:minmax(0,1fr);padding:6px;gap:6px}#sentence input{font-size:16px}.examples{gap:6px 12px;margin-bottom:14px}.examples small{display:none}.estimate h2{font-size:26px}.estimate .head{align-items:flex-start;gap:6px}.estGrid{gap:13px}.table td:first-child{max-width:none;min-width:0}.table tr{grid-template-columns:minmax(0,1fr) auto}.table td{font-size:14px}header nav{gap:6px}header nav a{font-size:13px}.intro{margin:18px 0 12px}.stat strong{font-size:25px}.stat{font-size:13px}.stats{padding:13px 0;margin-bottom:15px}.focus h3{font-size:25px}.guidefields label{font-size:13px}.scale b:nth-child(even){opacity:0}#advanced .fields label:nth-child(4){grid-column:1/-1}.intro p{font-size:14px}.meta{font-size:12px}.meta strong{font-size:13px}.examples button{font-size:12px}#criteria{font-size:12px}}
+#byGrade{margin-top:16px;padding-top:12px;border-top:1px solid var(--line)}#byGrade h3{font-size:14px;font-weight:600;letter-spacing:0}#byGrade .levels{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(116px,100%),1fr));gap:9px;margin-top:10px}#byGrade button{border:1px solid var(--line);border-radius:9px;text-align:left;padding:9px 12px;display:flex;flex-direction:column;gap:2px;font-size:14px}#byGrade button:hover,#byGrade button[aria-pressed=true]{color:#074a44;background:#edf8f4;border-color:#93c8b7}#byGrade small{font-size:12px}#byGrade b{font-size:13px;color:var(--sea)}#byGrade .levels span{font-weight:650}#byGrade h3 small{font-size:12px;font-weight:400}.estimate .result{min-height:240px}.result:has(button:disabled){justify-content:center}.result button:disabled{display:none}.fields label{max-width:100%}
+@media(max-width:700px){.estimate .result{min-height:0}#byGrade .levels{grid-template-columns:repeat(2,minmax(0,1fr))}#byGrade h3 small{display:block;margin-top:4px}.estimate .fields label{align-self:end}}
 </style>
 </head>
 <body>
 <header><div class="wrap bar"><a class="brand" href="#inicio"><svg viewBox="0 0 40 42" aria-hidden="true"><path fill="currentColor" d="M11 1H29L39 11V31L29 41H11L1 31V11Z"/><path fill="none" stroke="#c0e8dc" stroke-width="1.4" d="M14 9H26L31 14V28L26 33H14L9 28V14Z M1 11L9 14M31 28L39 31M1 31L9 28M39 11L31 14 M11 1L14 9 M26 9L29 1 M29 41L26 33 M11 41L14 33"/><path fill="#a5e0ce" d="M14 13H26V17H18V25H22V22H20V19H26V29H14Z"/></svg><b>IGCM</b><i></i>Gem Market</a>
-<nav aria-label="Seções"><a href="#guia">Guia de preços</a><a href="#anuncios">Anúncios</a><a href="#metodo" id="how">Metodologia</a></nav>
+<nav aria-label="Seções"><a href="#estimar">Estimar</a><a href="#guia">Guia</a><a href="#anuncios">Anúncios</a><a href="#metodo" id="how">Método</a></nav>
 <button class="btn" id="copy" aria-label="Copiar link do painel"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.5.5l3-3a5 5 0 0 0-7-7l-1.7 1.7M14 11a5 5 0 0 0-7.5-.5l-3 3a5 5 0 0 0 7 7l1.7-1.7"/></svg><span>Copiar link</span></button></div></header>
 <main class="wrap" id="inicio">
-<div class="intro"><div><div class="over">Painel experimental</div><h1>Preços de gemas</h1><p>Compare os preços pedidos por quilate em lojas especializadas.</p></div>
+<div class="intro"><div><div class="over">Painel experimental</div><h1>Preços de gemas</h1><p>Consulte preços de varejo por quilate e compare pedras de peso e qualidade semelhantes.</p></div>
 <div class="meta" id="meta"></div></div>
 <p id="loading" role="status">Carregando os anúncios…</p><noscript>Ative o JavaScript para consultar o painel.</noscript>
 <div id="main" hidden>
-<div class="stats" id="stats"></div>
+
+<div class="stats" id="stats"></div><div id="warning" role="status" hidden></div>
+<section id="estimar" class="box estimate" aria-labelledby="estTitle">
+<div class="head"><div><div class="over">Comparador de preços</div><h2 id="estTitle">Quanto pode valer a sua gema?</h2></div><button type="button" class="link" id="clearEst">Limpar descrição</button></div>
+<p class="note lead">Descreva a pedra ou preencha os campos. A consulta fica no seu navegador.</p>
+<form id="sentence" autocomplete="off"><label for="query" class="sr">Descrição da gema</label><input id="query" maxlength="240" placeholder="Ex. turmalina verde de 8 ct, AA, oval"><button class="btn dark" type="submit">Interpretar descrição <span aria-hidden="true">↵</span></button></form>
+<div class="examples"><small>Experimente</small><button>Turmalina verde 8 ct AA</button><button>Safira azul 1,5 ct aquecida</button><button>Água-marinha 3 ct</button></div>
+<p class="note" id="parseInfo" role="status"></p>
+<div class="estGrid">
+<div>
+<div class="tools fields">
+<label>Gema<select id="eGem"></select></label><label>Peso (ct)<input id="eWeight" inputmode="decimal" placeholder="Ex. 2,50" maxlength="12"></label><label>Base de preços<select id="eBase"></select></label>
+<label>Qualidade da loja<select id="eGrade"></select></label><label>Cor<select id="eColor"></select></label><label>Tratamento<select id="eTreat"></select></label>
+</div>
+<details id="advanced"><summary>Formato, pureza, origem e margem de peso</summary>
+<div class="tools fields">
+<label>Formato<select id="eShape"></select></label><label>Pureza declarada<select id="eClarity"></select></label><label>Origem declarada<select id="eOrigin"></select></label>
+<label>Margem de peso<select id="tolerance"><option value="10">± 10%</option><option value="25" selected>± 25%</option><option value="40">± 40%</option></select></label></div></details>
+<p class="note" id="criteria"></p><div id="byGrade" hidden></div>
+</div>
+<div class="focus result" aria-live="polite"><div id="valuation"></div><button class="btn" id="matches" disabled>Ver comparáveis</button></div>
+</div></section>
 <section class="box" id="guia" aria-labelledby="titulo">
-<div class="head"><div><h2 id="titulo">Preço por faixa de peso</h2><p class="note">Valores em US$/ct. Selecione uma faixa para ver os detalhes.</p></div>
-<div class="tools"><label>Gema<select id="gem"></select></label><label>Tratamento declarado<select id="treatment"></select></label></div></div>
+<div class="head"><div><h2 id="titulo">Preço por faixa de peso</h2><p class="note">Selecione uma faixa para ver os anúncios e a distribuição por quilate.</p></div></div>
+<div class="tools fields guidefields">
+<label>Base de preços<select id="base"></select></label><label>Gema<select id="gem"></select></label><label>Qualidade da loja<select id="grade"></select></label><label>Tratamento declarado<select id="treatment"></select></label><label>Cor<select id="gColor"></select></label>
+</div>
 <div class="guide">
 <div class="graph"><div id="plot"></div><div class="key" id="key"><span><i class="dot"></i>Anúncio único</span><span><i class="diamond"></i>Mediana</span></div></div>
 <div class="focus"><svg viewBox="0 0 150 150" aria-hidden="true"><path d="M44 5H106L145 44V106L106 145H44L5 106V44Z M48 17H102L133 48V102L102 133H48L17 102V48Z M53 30H97L120 53V97L97 120H53L30 97V53Z M57 42H93L108 57V93L93 108H57L42 93V57Z M44 5L57 42 M106 5L93 42 M145 44L108 57M145 106L108 93M106 145L93 108M44 145L57 108M5 106L42 93M5 44L42 57 M44 5L102 17L106 5M145 44L133 102L145 106M106 145L48 133L44 145M5 106L17 48L5 44"/></svg><div id="chosen"></div><div id="summary" aria-live="polite"></div><p id="coverage"></p><button class="btn" id="show">Ver anúncios da faixa</button></div></div>
-<p class="note rule">A mediana exige pelo menos 5 anúncios de 3 lojas para a mesma gema, tratamento e faixa de peso. Cada anúncio conta uma única vez em 12 meses.</p>
+
+<p class="note rule">O guia de mercado exige 5 anúncios de pelo menos 3 lojas na mesma faixa, gema e tratamento. Com 3 anúncios, mostramos uma mediana exploratória separada. Os quartis delimitam a metade central dos preços.</p>
 </section>
-<section class="box ledger" id="anuncios" aria-labelledby="atitle"><div class="head"><div><h2 id="atitle">Anúncios</h2><p class="note">Abra uma oferta para consultar a fonte, o identificador e a variação do preço.</p></div><button id="reset" class="link">Limpar filtros</button></div>
-<div class="tools"><label>Gema<select id="kind"></select></label><label>Peso<select id="weight"></select></label><label>Seleção<select id="state"></select></label><label>Buscar por loja ou ID<input type="search" id="search" placeholder="Loja ou código"></label></div>
-<div class="head"><div class="note" id="found" aria-live="polite"></div><button class="link" id="order">Ordenar por US$/ct</button></div>
-<div style="margin-top:12px"><table class="table" aria-label="Anúncios coletados"><thead><tr><th>Gema e loja</th><th class="right">Peso (ct)</th><th class="right">Preço pedido</th><th class="right">US$/ct</th><th>Consulta</th><th>Situação</th></tr></thead><tbody id="list"></tbody></table></div>
+<section class="box ledger" id="anuncios" aria-labelledby="atitle"><div class="head"><div><h2 id="atitle">Anúncios</h2><p class="note">Selecione a gema na tabela para ver o código, a variação e o link da oferta.</p></div><button id="reset" class="link">Limpar filtros</button></div>
+<div id="pin" hidden></div>
+<div class="tools fields ledgerfields">
+<label>Gema<select id="kind"></select></label><label>Qualidade da loja<select id="quality"></select></label><label>Cor<select id="color"></select></label><label>Peso<select id="weight"></select></label><label>Seleção<select id="state"></select></label>
+<label>Loja<select id="shop"></select></label><label>Apresentação<select id="form"></select></label><label>Tratamento<select id="treat"></select></label><label>Formato<select id="shape"></select></label><label>Pureza declarada<select id="clarity"></select></label>
+<label>Origem declarada<select id="place"></select></label><label>Mínimo (ct)<input inputmode="decimal" id="least" placeholder="0,00"></label><label>Máximo (ct)<input inputmode="decimal" id="most" placeholder="Sem limite"></label><label class="search">Busca por gema, loja ou ID<input type="search" id="search" placeholder="Ex. sapphire ou código"></label></div>
+<div class="head"><div class="note" id="found" aria-live="polite"></div><button class="link" id="order">Ordenar por preço/ct</button></div>
+<div style="margin-top:12px"><table class="table" aria-label="Anúncios coletados"><thead><tr><th>Gema e loja</th><th class="right">Peso (ct)</th><th class="right">Preço pedido</th><th class="right">Preço/ct</th><th>Consulta</th><th>Situação</th></tr></thead><tbody id="list"></tbody></table></div>
 <p class="empty" id="empty" hidden>Nenhum anúncio encontrado. Experimente limpar os filtros.</p>
 <div class="page"><span class="note" id="position"></span><div class="row"><button id="prev" class="btn">Anterior</button><button id="next" class="btn">Próxima</button></div></div>
 </section>
 <details id="metodo" class="box methods"><summary>Metodologia e limites da amostra</summary>
 <p><b>O que os preços representam.</b> São valores pedidos pelas lojas. O painel não comprova vendas, autenticidade ou valor de avaliação. A amostra depende dos fornecedores consultados e pode concentrar ofertas de uma única loja.</p>
+
 <p id="window"></p>
-<p><b>Origem dos dados.</b> A leitura direta vem da página do produto. A amostra inicial inclui ofertas encontradas em resultados indexados, que podem estar desatualizadas. A data indica quando consultamos esses resultados. Uma leitura direta do mesmo anúncio substitui a referência inicial.</p>
-<p><b>Seleção.</b> O guia usa ofertas individuais de gemas naturais lapidadas, com peso, disponibilidade indicada e preço em dólares americanos. Separamos os tratamentos declarados. A revisão mantém visíveis os casos de moeda incerta, dados incompletos ou divergências. Lotes e itens identificados como vendidos ficam fora dos cálculos.</p>
-<p><b>Preço por quilate.</b> Dividimos o preço pedido pela massa em quilates (ct). A mediana é o ponto central dos preços ordenados. O intervalo entre o primeiro e o terceiro quartil mostra a metade central da amostra. Cor, pureza, corte e origem podem explicar diferenças de preço mesmo dentro de uma faixa.</p>
-<p><b>Variação.</b> Comparamos a primeira e a última leitura compatíveis do mesmo anúncio na janela, na mesma moeda. O traço indica que faltam informações para calcular ou comparar o valor.</p></details>
+<p><b>Catálogos separados.</b> A amostra internacional usa o último estado de cada ID na janela de 12 meses. A leitura direta substitui a amostra inicial de resultados indexados. Os preços em revisão, vendidos e lotes ficam fora do guia. A Ene2Ese mostra o último catálogo completo em reais, inclusive pares e conjuntos. Só peças individuais disponíveis com preço e peso confirmados, sem alertas, entram nas comparações em reais. Os valores em reais e em dólares são calculados separadamente.</p>
+<p><b>Qualidade e nomes.</b> A, AA e AAA são classes do vendedor. A pureza aparece à parte. Ausência de classificação não indica qualidade baixa. O filtro de cor reúne famílias de tonalidades e considera as designações da loja. “Sapphire” e “Blue sapphire” aparecem em Safira, mantendo a cor disponível. As variações multicoloridas podem aparecer em mais de uma busca.</p>
+<p><b>Estimativa por descrição.</b> O navegador reconhece termos e preenche os campos. Confira a seleção antes de usar o resultado. Para uma gema avulsa, consideramos os preços por quilate dentro da margem de peso selecionada, com os filtros informados. Os filtros em aberto podem reunir qualidades, cores e tratamentos diferentes. Em buscas por cor única, turmalinas identificadas como bicolores ficam de fora. Não aplicamos adicionais automáticos por tamanho ou raridade.</p>
+<p><b>Como ler o preço.</b> Multiplicamos a mediana por quilate pelo peso informado. Com pelo menos 5 ofertas, indicamos também o intervalo do primeiro ao terceiro quartil. Essa faixa contém a metade central dos preços e não mede a precisão da estimativa. Com 3 ou 4, mostramos os extremos. Com menos de 3, só exibimos os anúncios. O resultado exploratório pode depender de uma única loja. A mediana de mercado em dólares segue a triagem do guia. Os anúncios de uma loja podem ter produtos em comum com os de outra.</p>
+<p><b>Histórico.</b> Cada identificador conta uma vez na seleção. A variação compara leituras compatíveis da mesma oferta e moeda. No catálogo brasileiro, o histórico automático começa na primeira coleta semanal e considera os últimos 365 dias. O traço indica falta de dados comparáveis.</p></details>
 </div></main>
 <footer class="wrap foot"><span>IGCM Gem Market · Instituto de Gemologia e Ciências Minerais</span><a href="#inicio">Voltar ao início</a></footer>
 <dialog id="sheet" aria-labelledby="sheetName"><div class="bar"><h2 id="sheetName"></h2><button id="close" aria-label="Fechar detalhes">×</button></div><div id="facts"></div></dialog><div id="feedback" role="status" hidden></div>
+
 <script>
 'use strict';
 const $=id=>document.getElementById(id);
-const names={'Amethyst':'Ametista','Aquamarine':'Água-marinha','Blue sapphire':'Safira azul','Citrine':'Citrino','Emerald':'Esmeralda','Imperial topaz':'Topázio imperial','Morganite':'Morganita','Paraíba tourmaline':'Turmalina Paraíba','Ruby':'Rubi'};
-const treatment={untreated:'Sem tratamento',heated:'Aquecida',unspecified:'Não informado',filled:'Preenchida','oil / oiled':'Com óleo','other / none unheated untreated':'Sem tratamento declarado',irradiated:'Irradiada'};
-const states={ok:'No guia',review:'Em revisão',out:'Excluído'};
+const names={'Amethyst':'Ametista','Aquamarine':'Água-marinha','Água Marinha':'Água-marinha','Blue sapphire':'Safira','Sapphire':'Safira','Citrine':'Citrino','Emerald':'Esmeralda','Imperial topaz':'Topázio imperial','Topázio Imperial':'Topázio imperial','Morganite':'Morganita','Paraíba tourmaline':'Turmalina Paraíba','Ruby':'Rubi'};
+const treatment={untreated:'Sem tratamento',unheated:'Sem aquecimento',heated:'Aquecida',unspecified:'Não informado',filled:'Preenchida','oil / oiled':'Com óleo','other / none unheated untreated':'Sem tratamento declarado',irradiated:'Irradiada','oil / minor oil':'Pouco óleo','other / be heated':'Difusão com berílio','other / not determined':'Indeterminado'};
+const brTreat={'Nenhum':'untreated','Heat (Aquecimento)':'heated','Óleo Natural':'oil / oiled','Unheated (Não Aquecida)':'unheated','Irradiação':'irradiated'};
+const states={ok:'Guia em US$',local:'Avulsa em R$',review:'Em revisão',out:'Fora do cálculo'};
+const titleBase={USD:'US$ · Internacional',BRL:'R$ · Ene2Ese'};
 const reasons={sold:'Indisponível ou vendido',lot:'Mais de uma pedra',lab:'Requer confirmação em laudo',stock:'Confirmar disponibilidade',currency:'Verificar moeda ou conversão',cut:'Confirmar lapidação',treatment:'Verificar tratamento',check:'Conferir informações da oferta'};
 const ranges=['< 1 ct','1 a < 2 ct','2 a < 5 ct','5 a < 10 ct','≥ 10 ct'];
 const size=n=>!Number.isFinite(n)||n<=0?-1:n<1?0:n<2?1:n<5?2:n<10?3:4;
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const fmt=(x,d=2)=>Number(x).toLocaleString('pt-BR',{minimumFractionDigits:d,maximumFractionDigits:d});
+const nf=[0,1,2,3,4,5].map(d=>new Intl.NumberFormat('pt-BR',{minimumFractionDigits:d,maximumFractionDigits:d}));
+const fmt=(x,d=2)=>nf[d].format(+x);
 const short=s=>s.split('-').reverse().join('/');
-const full=s=>new Date(s+'T12:00:00Z').toLocaleDateString('pt-BR',{day:'2-digit',month:'short',year:'numeric',timeZone:'UTC'});
 const uniq=a=>Array.from(new Set(a));
-const gemName=v=>names[v]||v, trName=v=>treatment[v]||v;
+const trName=v=>treatment[v]||v, gemName=v=>names[v]||v;
 const label=(n,one,many)=>fmt(n,0)+' '+(n===1?one:many);
-const unit=r=>r.active&&Number(r.usd_per_ct)>0?fmt(r.usd_per_ct):'—';
-const total=r=>Number(r.price)>0?(r.currency==='USD'?'US$':r.currency||'Moeda incerta ·')+' '+fmt(r.price):'—';
-const origin=r=>r.initial?'Amostra inicial':'Leitura direta';
+const unit=r=>r.active&&r.rate>0?fmt(r.rate):'—',symbol=code=>code==='BRL'?'R$':'US$';
+const total=r=>Number(r.price)>0?(['BRL','USD'].includes(r.currency)?symbol(r.currency):r.currency||'Moeda incerta ·')+' '+fmt(r.price):'—';
+const origin=r=>r.local?'Catálogo da loja':r.initial?'Amostra inicial':'Leitura direta';
 const badge=r=>'<span class="badge '+esc(r.state)+'">'+esc(states[r.state])+'</span>';
-const choices=(id,values,display,empty)=>{const field=$(id);field.replaceChildren();if(empty)field.add(new Option(empty,''));for(const x of values)field.add(new Option(display(x),String(x)))};
-let rows=[],guide=[],band=1,group='',items=[],page=0,sort=0,filterGroup='',feedbackTimer;
-const PER_PAGE=10;
+const choices=(id,values,display=x=>x,empty)=>{const field=$(id);field.replaceChildren();if(empty)field.add(new Option(empty,''));for(const x of values)field.add(new Option(display(x),String(x)))};
+const fold=x=>String(x||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().trim();
+const split=x=>x?x.split(' | '):[];
+const alpha=(a,b)=>a.localeCompare(b,'pt-BR');
+const ordered=xs=>uniq(xs.filter(Boolean)).sort(alpha);
+const parse=x=>/^\d+(?:[,.]\d+)?$/.test(x.trim())?Number(x.replace(',','.')):NaN;
+const colorTerms={'Bicolor':'bicolor|melancia|multicolor|watermelon','Azul':'azul|azuis|blue','Verde':'verde|green','Rosa':'rosa|rosada|pink','Amarela':'amarel[ao]|yellow','Laranja':'laranja|alaranjad[ao]|orange','Vermelha':'vermelh[ao]|red','Roxa':'rox[ao]|violeta|purple','Cinza':'cinza|gray|grey','Marrom':'marrom|castanh[ao]|brown','Incolor':'incolor|colourless|colorless','Branca':'branc[ao]|white','Preta':'pret[ao]|black','Azul-esverdeada':'teal|azul esverdead[ao]|verde azulad[ao]','Salmão':'salmao|salmon','Champagne':'champagne|champanhe','Dourada':'dourad[ao]|golden','Lilás':'lilas','Pêssego':'pessego|peach'};
+const cutTerms={'Oval':'oval','Gota':'pear|pera|gota|lagrima','Almofada':'almofada|cushion|antique','Retangular':'retangular|rectangle|rectangular|baguete|baguette','Esmeralda':'emerald ?cut|corte esmeralda|lapidacao esmeralda','Redonda':'redond[ao]|round','Brilhante':'brilhante|brilliant','Quadrada':'quadrad[ao]|square|princess|carre','Octogonal':'octagon(?:al)?|octogonal','Coração':'heart|coracao','Navete':'marquise|navete','Triangular':'triangular|trillion|trilliant','Asscher':'asscher','Livre':'livre|fancy','Cabochão':'cabochao|cabochon'};
+const patternMap=o=>Object.entries(o).map(([k,v])=>[k,new RegExp('\\b(?:'+v+')\\b')]);
+const paint=patternMap(colorTerms),cuts=patternMap(cutTerms);
+const matching=(tbl,s)=>tbl.filter(([,pat])=>pat.test(s)).map(([k])=>k);
+const terms=s=>fold(s).replace(/[-_/|]+/g,' ');
+const counted=a=>label(a.length,'anúncio','anúncios')+' · '+label(uniq(a.map(r=>r.source)).length,'loja','lojas');
+const ct=x=>Number(x).toLocaleString('pt-BR',{maximumFractionDigits:5,minimumFractionDigits:2});
+const fits=(r,k,v)=>!v||(v==='?'?!r[k]?.length:Array.isArray(r[k])?r[k].includes(v):r[k]===v);
+let rows=[],guide=[],band=1,items=[],page=0,sort=0,pinned=null,feedbackTimer,available=[],pool=[],usable=[],gems=[];
+const PER_PAGE=15;
+function enrich(r){
+ r.gem=r.variety.includes('|')?'Várias gemas':gemName(r.variety);
+ r.colors=matching(paint,terms(r.color));
+ if(r.local&&/bicolor|melancia/.test(r.url)&&!r.colors.includes('Bicolor'))r.colors.push('Bicolor');
+ if(!r.colors.length&&r.color)r.colors.push(r.color.split(' | ')[0]);
+ r.cuts=matching(cuts,terms(r.shape));
+ if(!r.cuts.length&&r.shape)r.cuts.push(r.shape==='Emerald'?'Esmeralda':'Outros');
+ r.qualities=split(r.grade).filter(x=>['A','AA','AAA'].includes(x));r.purities=split(r.clarity);r.places=split(r.place);
+ r.search=fold([r.listing_id,r.source,r.gem,r.variety,r.color,r.shape,r.grade,r.place,r.form,r.treatment,r.gem==='Safira'?'sapphire':'',r.gem==='Turmalina'&&r.colors.includes('Verde')?'verdelita':''].join(' '));
+ return r
+}
+const dateOK=d=>/^\d{4}-\d\d-\d\d$/.test(d)&&!isNaN(Date.parse(d));
+function international(data){
+ if(data.schema!=='igcm/public/v1'||!data.rows.length||![data.date,data.window_start,data.coverage_start].every(dateOK))throw Error('Dados inválidos');
+ const arr=data.rows.map(row=>{
+ const r=Object.fromEntries(data.fields.map((k,i)=>[k,row[i]])),u=new URL(r.url);
+ if(u.protocol!=='https:'||u.hostname.replace(/^www\./,'')!==r.source||u.username||u.password||u.port||u.search||u.hash||!dateOK(r.observed_on)||!['ok','review','out'].includes(r.state)||r.active!==(r.state==='ok')||r.active&&(!(r.usd_per_ct>0)||r.currency!=='USD'||r.bin!==size(+r.carats)))throw Error('Oferta inválida');
+ r.rate=r.active?+r.usd_per_ct:null;r.base='USD';r.local=false;
+ r.form=r.active?'Individual':r.cause==='lot'?'Conjunto ou lote':'A confirmar';
+ r.color=r.variety==='Blue sapphire'?'Azul':r.variety==='Sapphire'?(/-teal-sapphire/.test(r.url)?'Azul-esverdeada':/-blue-sapphire/.test(r.url)?'Azul':''):'';
+ r.useGroup=treatment[r.group]?r.group:r.group.startsWith('oil /')?'Verificar óleo':'A confirmar';
+ return enrich(r)
+ });
+ if(uniq(arr.map(r=>r.listing_id)).length!==arr.length)throw Error('IDs duplicados');
+ guide=data.guide;
+ return arr
+}
+function brazil(doc,other){
+ const keys='id prefix tail ct cents variety presentation grade clarity color shape treatment origin_declared checks status readings change'.split(' ');
+ if(doc.schema!=='igcm/ene2ese/v1'||!dateOK(doc.date)||doc.currency!=='BRL'||doc.source!=='ene2ese.com.br'||!doc.unique||doc.unique!==doc.rows.length||keys.join()!==doc.fields.join())throw Error('Catálogo inválido');
+ const ids=new Set(other.map(r=>r.listing_id)),links=new Set();
+ const arr=doc.rows.map(row=>{
+ const [id,p,s,w,c,,,,,,,,,,,n,ch]=row;
+ const val=(k,i=row[keys.indexOf(k)])=>{const a=doc.labels[k];if(!Number.isInteger(i)||typeof a[i]!=='string'||a[i].length>220||/[<>\u0000-\u001f]/.test(a[i]))throw Error('Atributo inválido');return a[i]};
+ const slug=val('prefix',p)+s, listing_id='IGCM-'+id;
+ if(row.length!==keys.length||!/^([A-F0-9]{16})$/.test(id)||!/^[a-z0-9-]{1,145}$/.test(slug)||links.has(slug)||ids.has(listing_id)||!Number.isSafeInteger(c)||c<=0||(w!==null&&(!Number.isFinite(w)||w<=0))||!Number.isSafeInteger(n)||n<1||ch!==null&&!Number.isFinite(ch))throw Error('Oferta local inválida');
+ ids.add(listing_id);links.add(slug);
+ const form=val('presentation'),cause=val('checks'),stock=val('status'),active=!!(form==='Individual'&&stock==='Disponível'&&w&&!cause),t=val('treatment'),group=brTreat[t]||'A confirmar';
+ return enrich({listing_id,local:true,source:doc.source,url:'https://www.ene2ese.com.br/'+slug+'/p',base:'BRL',currency:'BRL',price:c/100,carats:w,rate:active?c/(100*w):null,bin:size(w),variety:val('variety'),form,grade:val('grade'),clarity:val('clarity'),color:val('color'),shape:val('shape'),treatment:t,group,useGroup:group,place:val('origin_declared'),active,cause,stock,state:active?'local':stock==='Indisponível'?'out':cause?'review':'out',observed_on:doc.date,initial:false,readings_12m:n,change_12m_pct:ch??''})
+ });
+ if(arr.filter(r=>r.active).length!==doc.rated)throw Error('Contagem inválida');return arr
+}
+const byNum=(a,b)=>a-b;
+function stats(a){
+ const sorted=a.map(r=>r.rate).sort(byNum),n=sorted.length;
+ const q=p=>{let pos=(n-1)*p,i=Math.floor(pos);return sorted[i]+(pos-i)*((sorted[i+1]??sorted[i])-sorted[i])};
+ return n<3?null:{p50:q(.5),p25:q(n>=5?.25:0),p75:q(n>=5?.75:1),n}
+}
+const prettyRange=(s,cur)=> (s.n>=5?'Metade central':'Mínimo e máximo')+' de '+cur+' '+fmt(s.p25)+' a '+cur+' '+fmt(s.p75);
+
 $('copy').onclick=async()=>{
   let address=location.origin+location.pathname;
   try{await navigator.clipboard.writeText(address);$('feedback').textContent='Link copiado'}catch{$('feedback').textContent=address}
@@ -86,93 +191,255 @@ $('how').onclick=()=>$('metodo').open=true;
 $('close').onclick=()=>$('sheet').close();
 $('sheet').addEventListener('click',e=>{
  if(e.target===$('sheet')){let b=e.target.getBoundingClientRect();if(e.clientX<b.left||e.clientX>b.right||e.clientY<b.top||e.clientY>b.bottom)e.target.close()}});
+
 function configure(){
- const gem=$('gem').value;
- const rated=guide.filter(g=>g.variety===gem);
- const score=t=>rated.filter(g=>g.treatment===t).reduce((sum,g)=>sum+g.n+(g.p50?rows.length:0),0);
- const options=uniq(rated.map(g=>g.treatment)).sort((a,b)=>score(b)-score(a));
- if(!options.length)options.push('unspecified');
- choices('treatment',options,trName);$('treatment').disabled=options.length<2;
+ const base=$('base').value,gem=$('gem').value, ranked=usable.filter(r=>r.base===base&&r.gem===gem);
+ const options=uniq(ranked.map(r=>r.group));
+ const score=t=>ranked.filter(r=>r.group===t).length+(base==='USD'&&guide.some(g=>gemName(g.variety)===gem&&g.treatment===t&&+g.p50>0)?rows.length:0);
+ choices('treatment',options.sort((a,b)=>score(b)-score(a)),trName);
+ choices('grade',facets(ranked,'qualities'),pretty,'Todas');choices('gColor',facets(ranked,'colors'),pretty,'Todas');
+ for(const id of ['grade','gColor']){const x=$(id);x.disabled=x.options.length===2&&x.options[1].value==='?';if(x.disabled)x.options[0].text='Não informada'}
  draw(true)
 }
+function setGuide(){
+ const before=$('gem').value,choicesG=ordered(usable.filter(r=>r.base===$('base').value).map(r=>r.gem));
+ choices('gem',choicesG);
+ $('gem').value=choicesG.includes(before)?before:choicesG.includes('Água-marinha')?'Água-marinha':choicesG[0];
+ configure()
+}
 function draw(auto=false){
- const gem=$('gem').value;group=$('treatment').value;
- const batch=rows.filter(r=>r.active&&r.variety===gem&&r.group===group);
- const bins=ranges.map((title,i)=>({title,i,points:batch.filter(a=>a.bin===i),info:guide.find(a=>a.variety===gem&&a.treatment===group&&a.bin===i)}));
- if(auto)band=[...bins].sort((a,b)=>(!!b.info?.p50-!!a.info?.p50)||b.points.length-a.points.length)[0].i;
- const current=bins[band],info=current.info,subset=current.points;
- $('chosen').innerHTML='<div class="tag">'+esc(gemName(gem))+'</div><h3>'+esc(current.title)+'</h3>';
- const n=label(subset.length,'anúncio','anúncios'),shops=label(uniq(subset.map(r=>r.source)).length,'loja','lojas');
- $('summary').innerHTML=info?.p50?'<p>Mediana por quilate</p><div class="big">US$ '+fmt(info.p50)+'</div><p>50% centrais entre US$ '+fmt(info.p25)+' e US$ '+fmt(info.p75)+'</p>':'<div style="font-size:20px;font-weight:600">'+(batch.length?'Amostra insuficiente':'Sem ofertas no guia')+'</div><p>'+(batch.length?'A faixa ainda não atingiu o mínimo para calcular a mediana.':'Consulte os anúncios e os motivos da triagem.')+'</p>';
- const indexed=subset.filter(r=>r.initial).length;
- $('coverage').textContent=n+' · '+shops+(indexed?' · '+label(indexed,'da amostra inicial','da amostra inicial'):'');
- $('show').textContent=batch.length?'Ver anúncios da faixa':'Ver anúncios da gema';
- $('show').disabled=!!batch.length&&!subset.length;
- $('show').onclick=()=>{reset();$('kind').value=gem;if(batch.length){$('weight').value=String(band);$('state').value='ok';filterGroup=group}filter();location.hash='anuncios';$('anuncios').scrollIntoView()};
+ const gem=$('gem').value,group=$('treatment').value,base=$('base').value,cur=symbol(base);
+ const batch=usable.filter(r=>r.base===base&&r.gem===gem&&r.group===group&&fits(r,'qualities',$('grade').value)&&fits(r,'colors',$('gColor').value));
+ const bins=ranges.map((title,i)=>{
+ const points=batch.filter(r=>r.bin===i);
+ const official=base==='USD'&&!$('grade').value&&!$('gColor').value&&guide.find(g=>gemName(g.variety)===gem&&g.treatment===group&&g.bin===i&&g.n===points.length&&points.every(r=>r.variety===g.variety)&&g.n>=5&&g.sources>=3&&uniq(points.map(r=>r.source)).length===g.sources&&+g.p50>0);
+ return {title,i,points,official,info:official||stats(points)}
+ });
+ if(auto)band=[...bins].sort((a,b)=>(!!b.official-!!a.official)||b.points.length-a.points.length)[0].i;
+ const current=bins[band],s=current.info,subset=current.points;
+ $('chosen').innerHTML='<div class="tag">'+esc(gem)+' · '+esc(trName(group))+'</div><h3>'+esc(current.title)+'</h3>';
+ $('summary').innerHTML=s?'<p>'+(current.official?'Mediana de mercado por ct':'Mediana exploratória por ct')+'</p><div class="big">'+cur+' '+fmt(s.p50)+'</div><p>'+prettyRange(s,cur)+'</p>':'<h3>Amostra insuficiente</h3><p>Com menos de 3 ofertas, mostramos somente os anúncios.</p>';
+ $('coverage').textContent=counted(subset)+(subset.length&&uniq(subset.map(r=>r.source)).length===1?' · Uma única loja':'');
+ $('show').disabled=!subset.length;
+ $('show').onclick=()=>pin(subset,[gem,current.title,trName(group),titleBase[base]].join(' · '));
  $('key').hidden=!batch.length;
- if(!batch.length){$('plot').innerHTML='<div class="empty">Por enquanto, nenhum anúncio desta gema atende aos critérios do guia.</div>';return}
- const max=Math.max(...batch.map(r=>+r.usd_per_ct)),stepBase=10**Math.floor(Math.log10(max/4));
+ if(!batch.length){$('plot').innerHTML='<div class="empty">Não há anúncios para essa combinação. Ajuste a qualidade, a cor ou o tratamento.</div>';return}
+ const axisNumber=x=>x>=1000?fmt(x/1000,x%1000?1:0)+'k':fmt(x,x%1?1:0);
+ const max=Math.max(...batch.map(r=>+r.rate)),stepBase=10**Math.floor(Math.log10(max/4));
  const step=[1,1.25,1.5,2,2.5,3,4,5,6,7.5,8,10].find(k=>k*stepBase>=max/4)*stepBase;
  const pct=y=>(100*Number(y)/(4*step)).toFixed(4)+'%';
- const start='<div class="axis"><span>Peso</span><span>US$/ct</span><span>Ofertas</span></div>';
- const axis='<div class="axis scale"><span></span><div>'+[0,1,2,3,4].map(x=>'<b>'+fmt(x*step,step%1?1:0)+'</b>').join('')+'</div><span></span></div>';
+ const start='<div class="axis"><span>Peso</span><span>'+cur+'/ct</span><span>Ofertas</span></div>';
+ const axis='<div class="axis scale"><span></span><div>'+[0,1,2,3,4].map(x=>'<b>'+axisNumber(x*step)+'</b>').join('')+'</div><span></span></div>';
  $('plot').innerHTML=start+bins.map(b=>{
-  let points=[...b.points].sort((a,b)=>a.usd_per_ct-b.usd_per_ct), last=Array(5).fill(-100);
-  const dots=points.map(r=>{let x=+r.usd_per_ct/step*25,i=last.findIndex(y=>x-y>3);if(i<0)i=last.indexOf(Math.min(...last));last[i]=x;
-   return '<i class="dot" title="'+esc(r.source)+' · '+fmt(r.carats)+' ct · US$ '+unit(r)+'/ct" style="left:'+pct(r.usd_per_ct)+';top:'+([50,27,73,10,90][i])+'%"></i>'}).join('');
-  const diamond=b.info?.p50?'<i class="diamond" title="Mediana de US$ '+fmt(b.info.p50)+'/ct" style="left:'+pct(b.info.p50)+'"></i>':'';
+  let points=[...b.points].sort((a,b)=>a.rate-b.rate), last=Array(5).fill(-100);
+  const dots=points.map(r=>{let x=+r.rate/step*25,i=last.findIndex(y=>x-y>3);if(i<0)i=last.indexOf(Math.min(...last));last[i]=x;
+   return '<i class="dot" title="'+esc(r.source)+' · '+fmt(r.carats)+' ct · '+cur+' '+unit(r)+'/ct" style="left:'+pct(r.rate)+';top:'+([50,27,73,10,90][i])+'%"></i>'}).join('');
+  const diamond=b.info?.p50?'<i class="diamond" title="Mediana de '+cur+' '+fmt(b.info.p50)+'/ct" style="left:'+pct(b.info.p50)+'"></i>':'';
   return '<button type="button" class="band" data-index="'+b.i+'" aria-pressed="'+(band===b.i)+'" aria-label="'+esc(b.title)+', '+label(points.length,'anúncio','anúncios')+'"><span>'+esc(b.title)+'</span><span class="track">'+dots+diamond+'</span><span class="num">'+points.length+'</span></button>'
  }).join('')+axis;
  $('plot').querySelectorAll('button').forEach(btn=>btn.onclick=()=>{band=Number(btn.dataset.index);draw();$('plot').querySelector('[aria-pressed=true]').focus({preventScroll:true})})
 }
-function reset(){for(const id of ['kind','weight','state','search'])$(id).value='';sort=0;filterGroup='';filter()}
+
+const estFields={eGrade:['qualities','Todas'],eColor:['colors','Todas'],eTreat:['useGroup','Todos'],eShape:['cuts','Todos'],eClarity:['purities','Todas'],eOrigin:['places','Todas']};
+const pretty=x=>x==='?'?'Não informada':trName(x);
+const facets=(list,key)=>{const a=ordered(list.flatMap(r=>r[key]));if(list.some(r=>!r[key]?.length))a.push('?');return a};
+function baseOptions(){
+ const data=usable.filter(r=>r.gem===$('eGem').value);
+ const before=$('eBase').value;
+ const b=uniq(data.map(r=>r.base));choices('eBase',b,x=>titleBase[x]);
+ if(b.includes(before))$('eBase').value=before;
+ refreshFields()
+}
+function refreshFields(){
+ pool=usable.filter(r=>r.gem===$('eGem').value&&r.base===$('eBase').value);
+ for(const [id,[key,blank]] of Object.entries(estFields)){
+  const options=facets(pool,key);choices(id,options,pretty,blank);$(id).disabled=options.length===1&&options[0]==='?';
+  if($(id).disabled)$(id).options[0].text='Não informada'
+ }
+}
+function qualityView(a,grade){
+ const node=$('byGrade');
+ const parts=['A','AA','AAA','?'].map(v=>({v,b:a.filter(r=>fits(r,'qualities',v))})).filter(x=>x.b.length);
+ if(parts.length<2)return;
+ node.hidden=false;
+ node.innerHTML='<h3>Mediana por qualidade <small>R$/ct · mesmos filtros, uma loja</small></h3><div class="levels">'+parts.map(({v,b})=>{
+ const s=stats(b);return '<button type="button" aria-pressed="'+(v===grade)+'" data-grade="'+v+'"><b>'+(v==='?'?'Sem classe':v)+'</b><span>'+(s?'R$ '+fmt(s.p50):'—')+'</span><small>'+label(b.length,'anúncio','anúncios')+'</small></button>'
+ }).join('')+'</div>';
+ node.querySelectorAll('button').forEach(btn=>btn.onclick=()=>{$('eGrade').value=grade===btn.dataset.grade?'':btn.dataset.grade;$('eGrade').onchange()})
+}
+function estimate(){
+ $('byGrade').hidden=true;
+ const w=parse($('eWeight').value),pct=Number($('tolerance').value),cur=symbol($('eBase').value),v=$('valuation');
+ const grade=$('eGrade').value;
+ $('criteria').textContent=($('eBase').value==='BRL'?'A, AA e AAA são classes da Ene2Ese. ':'A base em dólares não informa a classe da loja. ')+
+ 'Campos sem filtro podem misturar qualidades e tratamentos.';
+ $('matches').disabled=true; $('matches').textContent='Ver comparáveis';
+ if(!w||w<0||!pool.length){
+  v.innerHTML='<div class="tag">Estimativa por peça</div><h3>'+(pool.length?'Informe o peso':'Escolha uma gema')+'</h3><p>'+(pool.length?'A busca começa com peças até '+pct+'% mais leves ou mais pesadas.':'Selecione uma variedade e o peso em quilates.')+'</p>';return
+ }
+ const lo=w*(1-pct/100),hi=w*(1+pct/100);
+ const comparison=pool.filter(r=>r.carats>=lo-1e-9&&r.carats<=hi+1e-9&&Object.entries(estFields).every(([id,[key]])=>id==='eGrade'||fits(r,key,$(id).value))&&
+  !(r.gem==='Turmalina'&&$('eColor').value&&$('eColor').value!=='Bicolor'&&r.colors.includes('Bicolor')));
+ if($('eBase').value==='BRL')qualityView(comparison,grade);
+ let matches=comparison.filter(r=>fits(r,'qualities',grade));
+ matches.sort((a,b)=>Math.abs(a.carats-w)-Math.abs(b.carats-w));
+ const s=stats(matches),min=Math.min(...matches.map(r=>+r.carats)),max=Math.max(...matches.map(r=>+r.carats));
+ const scope=[$('eGem').value,ct(w)+' ct',grade&&grade!=='?'?grade:''].filter(Boolean).join(' · ');
+ const gap=w>max?'Todos os comparáveis são menores. A projeção não inclui prêmio por tamanho.':w<min?'Todos os comparáveis são maiores. A projeção extrapola os pesos disponíveis.':'';
+ const count=counted(matches);
+ let html='<div class="tag">'+esc(scope)+'</div>';
+ if(s){
+  html+='<p>'+(gap?'Projeção fora da amostra':'Estimativa exploratória')+'</p><div class="big">'+cur+' '+fmt(s.p50*w)+'</div><p>Mediana de '+cur+' '+fmt(s.p50)+'/ct</p><p>'+prettyRange({...s,p25:s.p25*w,p75:s.p75*w},cur)+' por peça</p>';
+ }else{
+  html+='<h3>'+(!matches.length?'Sem correspondência':'Amostra pequena')+'</h3><p>São necessárias 3 ofertas para estimar. Confira os filtros ou ajuste a margem de peso.</p>'
+ }
+ html+='<p>'+count+(matches.length?' · '+ct(min)+' a '+ct(max)+' ct':'')+'</p>';
+ if(s&&gap)html+='<p class="caution">'+gap+'</p>';
+ if(s&&uniq(matches.map(r=>r.source)).length===1)html+='<p class="caution">Uma única loja. Referência restrita a esse catálogo.</p>';
+ if(s&&uniq(matches.map(r=>r.group)).length>1)html+='<p class="caution">Inclui tratamentos diferentes.</p>';
+ v.innerHTML=html;
+ $('criteria').textContent+=' Busca de '+ct(lo)+' a '+ct(hi)+' ct (± '+pct+'%).';
+ $('matches').textContent='Ver '+label(matches.length,'comparável','comparáveis');
+ $('matches').disabled=!matches.length;
+ $('matches').onclick=()=>pin(matches,'Comparáveis de '+scope)
+}
+function cleanEst(keep=false){
+ if(keep!==true)$('query').value='';$('eWeight').value='';$('eGem').value='';$('tolerance').value='25';$('advanced').open=false;$('parseInfo').textContent='';baseOptions();estimate()
+}
+function interpret(){
+ const raw=$('query').value,txt=fold(raw),s=terms(raw);
+ cleanEst(true);
+ const say=m=>$('parseInfo').textContent=m;
+ if(!txt)return say('Escreva o nome e o peso, por exemplo, “safira azul 1,5 ct”.');
+ if(/\b(?:lote|par|pares|bruto|bruta|cabochao|cabochon|anel|joia|sintetic[ao]|laboratorio|imita[cç]ao|kit|conjunto|brincos?|colares?|zirconia)\b/.test(s)){
+  say('A estimativa compara pedras avulsas. Use o catálogo para consultar outras apresentações.');return
+ }
+ const aliases={'verdelita':'Turmalina','indicolita':'Turmalina','rubelita':'Turmalina','turmalina paraiba':'Turmalina Paraíba','paraiba':'Turmalina Paraíba','sapphire':'Safira','aquamarine':'Água-marinha','agua marinha':'Água-marinha','morganite':'Morganita','amethyst':'Ametista','ruby':'Rubi','emerald':'Esmeralda','citrine':'Citrino','heliodoro':'Berilo Amarelo (Heliodoro)','goshenita':'Berilo Incolor (Goshenita)'};
+ for(const g of ordered(usable.map(r=>r.gem)))aliases[terms(g)]=g;
+ const subject=s.replace(/\b(?:(?:corte|lapidacao|formato) (?:de |em )?(?:esmeralda|emerald)|emerald cut)\b/g,'');
+ const namesFound=Object.keys(aliases).filter(k=>(' '+subject.replace(/[.,;:()]/g,' ').replace(/\s+/g,' ')+' ').includes(' '+k+' ')).sort((a,b)=>b.length-a.length);
+ let gem=aliases[namesFound[0]];
+ if(/\bparaiba\b/.test(s))gem='Turmalina Paraíba';
+ if(!gem||!usable.some(r=>r.gem===gem))return say('Não identifiquei uma gema com preços comparáveis. Escolha a variedade nos campos.');
+ if(namesFound.some(k=>aliases[k]!==gem&&!(gem==='Turmalina Paraíba'&&aliases[k]==='Turmalina')))return say('Identifiquei mais de uma gema. Descreva uma pedra por vez.');
+ const weight=[...txt.matchAll(/(?:^|[^\d.,-])(\d+(?:[.,]\d+)?)\s*(?:cts?|quilates?)\b/g)];
+ let single=txt.match(/\b\d+(?:[.,]\d+)?\b/g)||[];
+ if(weight.length>1||/\d\s*(?:a|ate|[-–])\s*\d/.test(txt)||/-\s*\d/.test(txt.replace(/(\w)-(\d)/g,'$1 $2'))||/\d\s*(?:mm|g|kg)\b/.test(txt)&&!weight.length)return say('Informe um único peso em ct. Não uso intervalos ou dimensões como peso.');
+ const w=weight[0]?.[1]||(!weight.length&&single.length===1&&!/\d\s*(?:%|x)/.test(txt)?single[0]:'');
+ const qa=s.match(/\b(aaa|aa)\b|\b(?:qualidade|classe|grau|grade)\s+(a)\b|\ba$/);
+ const grade=qa?(qa[1]||qa[2]||'a').toUpperCase():'';
+ const col=/\b(?:azul|rosa|verde|incolor|amarel[ao]) e (?:azul|rosa|verde|incolor|amarel[ao])\b/.test(s)?'Bicolor':/\bverdelita\b/.test(s)?'Verde':/\bindicolita\b/.test(s)?'Azul':/\brubelita\b/.test(s)?'Vermelha':matching(paint,s).sort((a,b)=>b.length-a.length)[0];
+ const cut=(gem==='Esmeralda'&&!/lapidacao esmeralda|corte esmeralda|emerald cut/.test(s)?matching(cuts,s).filter(t=>t!=='Esmeralda'):matching(cuts,s))[0],clarity=s.match(/\b(?:si|il|im|ia|ie|vvs\d?|vs\d?|if)\b/)?.[0]?.toUpperCase();
+ const tr=/sem tratamento|nao tratad|untreated|natural sem tratamento/.test(s)?'untreated':/sem aquecimento|nao aquecid|unheated/.test(s)?'unheated':/aquecid|heated/.test(s)?'heated':/oleo/.test(s)&&!s.includes('sem oleo')?'oil / oiled':/irradiad/.test(s)?'irradiated':null;
+ const origin=ordered(usable.flatMap(r=>r.places)).find(k=>s.includes(terms(k))||k.startsWith('Brasil / ')&&s.includes(terms(k.split(' / ')[1])));
+ const criteria={eGrade:grade,eColor:col,eShape:cut,eTreat:tr,eClarity:clarity,eOrigin:origin};
+ $('eGem').value=gem;baseOptions();
+ const options=[...$('eBase').options].map(o=>o.value);
+ let currency=/\b(?:usd|dolares?)\b|us\$/.test(s)?'USD':/\b(?:brl|reais|ene2ese)\b|r\$/.test(s)?'BRL':null;
+ if(!currency){
+  const score=base=>usable.filter(r=>r.base===base&&r.gem===gem&&Object.entries(criteria).every(([id,t])=>!t||fits(r,estFields[id][0],t))&&(!w||Math.abs(+r.carats-parse(w))<=.25*parse(w)+1e-8)).length;
+  currency=options.sort((a,b)=>score(b)-score(a))[0]
+ }
+ if(!options.includes(currency))return say('Não há comparáveis nessa moeda para a gema. Escolha a base disponível e confirme o peso.');
+ $('eBase').value=currency;refreshFields();
+ let missing=[],found=[gem];
+ for(const [id,t] of Object.entries(criteria)){
+  if(!t)continue;
+  if(![...$(id).options].some(o=>o.value===t)){missing.push(pretty(t));continue}
+  $(id).value=t;found.push(pretty(t));if(['eClarity','eShape','eOrigin'].includes(id))$('advanced').open=true
+ }
+ if(s.includes('sem oleo'))missing.push('sem óleo');
+ if(missing.length){
+  $('valuation').innerHTML='<div class="tag">Sem estimativa automática</div><h3>Confira os filtros</h3><p>Não há correspondência para '+esc(missing.join(', '))+'.</p>';
+  return say('Para evitar uma comparação mais ampla sem sua confirmação, o peso ficou em aberto. Reveja os campos antes de digitá-lo.')
+ }
+ $('eWeight').value=w;estimate();
+ let note='Filtros reconhecidos — '+found.join(' · ')+(w?' · '+w+' ct':'')+'. Confira os campos.'+(w?'':' Falta o peso em ct.');
+ if(!grade&&/\b(boa|bom|excelente|regular|otima|premium|alta|comercial)\b/.test(s))note+=' A qualidade descrita em palavras não equivale a uma classe da loja. Escolha A, AA ou AAA se souber.';
+ if(/\b(garrafa|neon|saturad[ao]|clara?|escura?|limpa|intens[ao])\b/.test(s))note+=' O tom e a intensidade não entram no cálculo.';
+ say(note)
+}
+
+const filters={kind:'gem',quality:'qualities',color:'colors',shop:'source',form:'form',treat:'useGroup',shape:'cuts',clarity:'purities',place:'places',state:'state'};
+const fields=[...Object.keys(filters),'weight','search','least','most'];
+function reset(){for(const id of fields)$(id).value='';sort=0;pinned=null;$('pin').hidden=true;filter()}
+function pin(a,s){
+ reset();pinned=a;$('pin').innerHTML='<b>'+esc(s)+'</b><button class="link" id="release">Ver catálogo completo ×</button>';$('pin').hidden=false;$('release').onclick=reset;filter();location.hash='anuncios';$('anuncios').scrollIntoView()
+}
 function filter(){
- page=0;let q=$('search').value.trim().toLowerCase();
- items=rows.filter(r=>(!$('kind').value||r.variety===$('kind').value)&&(!$('weight').value||size(+r.carats)===Number($('weight').value))&&(!$('state').value||r.state===$('state').value)&&(!filterGroup||r.group===filterGroup)&&(!q||(r.source+' '+r.listing_id).toLowerCase().includes(q)));
- const rank={ok:0,review:1,out:2};
- items.sort((a,b)=>sort?(Number(b.active)-Number(a.active)||sort*(a.usd_per_ct-b.usd_per_ct)):(rank[a.state]-rank[b.state]||gemName(a.variety).localeCompare(gemName(b.variety),'pt-BR')||a.carats-b.carats));
- $('found').textContent=label(items.length,'anúncio','anúncios')+' de '+rows.length+(filterGroup?' · '+trName(filterGroup):'');
- $('order').textContent=['Ordenar por US$/ct','US$/ct crescente','US$/ct decrescente'][sort<0?2:sort];
+ page=0;
+ const search=fold($('search').value).split(/\s+/).filter(Boolean);
+ const rules=Object.entries(filters).map(([k,f])=>[f,$(k).value]).filter(([,v])=>v);
+ const w=$('weight').value,low=$('least').value?parse($('least').value):0,high=$('most').value?parse($('most').value):Infinity;
+ const invalid=isNaN(low)||isNaN(high)||low>high;
+ items=invalid?[]:(pinned||rows).filter(r=>rules.every(([k,v])=>fits(r,k,v))&&(w===''||size(+r.carats)===+w)&&(!low&&high===Infinity||r.carats>0&&r.carats>=low&&r.carats<=high)&&search.every(t=>r.search.includes(t)));
+ if(sort)items.sort((a,b)=>+b.active- +a.active||a.base.localeCompare(b.base)||sort*(a.rate-b.rate));
+ $('found').textContent=invalid?'Confira os limites de peso.':label(items.length,'anúncio','anúncios')+' de '+fmt((pinned||rows).length,0)+(sort?' · Preços ordenados por moeda':'');
+ $('order').textContent=['Ordenar por preço/ct','Preço/ct crescente ↑','Preço/ct decrescente ↓'][sort<0?2:sort];
  render()
 }
 function render(){
  const from=page*PER_PAGE,to=Math.min(from+PER_PAGE,items.length);
- $('list').innerHTML=items.slice(from,to).map((r,i)=>'<tr><td><button class="item" data-i="'+(i+from)+'">'+esc(gemName(r.variety))+'</button><small>'+esc(r.source)+'</small></td><td class="right" data-label="Peso (ct)">'+(Number(r.carats)>0?fmt(r.carats):'—')+'</td><td class="right" data-label="Preço pedido">'+esc(total(r))+'</td><td class="right" data-label="US$/ct"><b>'+unit(r)+'</b></td><td>'+short(r.observed_on)+'</td><td>'+badge(r)+'<small>'+origin(r)+'</small></td></tr>').join('');
+ $('list').innerHTML=items.slice(from,to).map((r,i)=>'<tr><td><button class="item" data-i="'+(i+from)+'">'+esc(r.gem)+'</button>'+(r.qualities.length?'<span class="ranked">'+esc(r.grade)+'</span>':'')+'<small>'+esc([r.color,r.shape,r.form!=='Individual'?r.form:''].filter(Boolean).join(' · '))+'</small><small>'+esc(r.source)+'</small></td><td class="right" data-label="Peso (ct)">'+(+r.carats>0?ct(r.carats):'—')+'</td><td class="right" data-label="Preço pedido">'+esc(total(r))+'</td><td class="right" data-label="Preço/ct"><b>'+(r.active?symbol(r.currency)+' '+unit(r):'—')+'</b></td><td>'+short(r.observed_on)+'</td><td>'+badge(r)+'<small>'+origin(r)+'</small></td></tr>').join('');
  $('empty').hidden=!!items.length;$('prev').disabled=page===0;$('next').disabled=to>=items.length;
- $('position').textContent=items.length?(from+1)+'–'+to+' de '+items.length:'';
+ $('position').textContent=items.length?(from+1)+'–'+to+' de '+fmt(items.length,0):'';
  $('list').querySelectorAll('button').forEach(b=>b.onclick=()=>details(items[+b.dataset.i]))
 }
 function details(r){
- $('sheetName').textContent=gemName(r.variety)+(Number(r.carats)>0?' · '+fmt(r.carats)+' ct':'');
+ $('sheetName').textContent=r.gem+(+r.carats>0?' · '+ct(r.carats)+' ct':'');
  const change=r.change_12m_pct===''?'Sem comparação':(+r.change_12m_pct>0?'+':'')+fmt(r.change_12m_pct)+'%';
- const facts=[['Identificador',r.listing_id],['Loja',r.source],['Preço pedido',total(r)],['US$/ct',unit(r)],['Tratamento',treatment[r.group]||r.treatment||'Não informado'],['Formato ou corte',r.shape||'Não informado'],['Origem do dado',origin(r)],['Última consulta',short(r.observed_on)],['Leituras em 12 meses',r.readings_12m],['Variação na janela',change]];
- $('facts').innerHTML=badge(r)+'<dl>'+facts.map(([k,v])=>'<dt>'+k+'</dt><dd>'+esc(v)+'</dd>').join('')+'</dl>'+(r.active?'':'<p class="note">Fora do cálculo. '+esc(reasons[r.cause]||reasons.check)+'.</p>')+(r.initial?'<p class="note">Anúncio localizado em resultado indexado. Confirme a disponibilidade com a loja.</p>':'')+'<a class="btn" rel="noopener noreferrer" target="_blank" href="'+esc(r.url)+'">Consultar anúncio na loja</a>';
+ const facts=[['Identificador',r.listing_id],['Loja',r.source],['Variedade da fonte',r.variety],['Apresentação',r.form],['Preço pedido',total(r)],['Preço por ct',r.active?symbol(r.currency)+' '+unit(r):'—'],['Qualidade da loja',r.qualities.join(' / ')],['Cor',r.color],['Pureza',r.clarity],['Origem declarada',r.place],['Tratamento',treatment[r.group]||r.treatment],['Formato ou corte',r.shape],['Origem do dado',origin(r)],['Última consulta',short(r.observed_on)],['Leituras em 12 meses',r.readings_12m],['Variação na janela',change]];
+ const reason=r.local?r.cause||r.form:reasons[r.cause]||reasons.check;
+ $('facts').innerHTML=badge(r)+'<dl>'+facts.map(([k,v])=>'<dt>'+k+'</dt><dd>'+esc(v||'Não informado')+'</dd>').join('')+'</dl>'+(r.active?'':'<p class="note">Fora do cálculo. '+esc(reason)+'.</p>')+(r.initial?'<p class="note">Anúncio indexado. Confirme a disponibilidade com a loja.</p>':'')+'<a class="btn" rel="noopener noreferrer" target="_blank" href="'+esc(r.url)+'">Consultar anúncio na loja</a>';
  $('sheet').showModal()
 }
-function start(data){
- if(data.schema!=='igcm/public/v1'||!data.rows.length)throw Error('Formato inválido');
- rows=data.rows.map(row=>Object.fromEntries(data.fields.map((key,i)=>[key,row[i]])));
- if(uniq(rows.map(r=>r.listing_id)).length!==rows.length)throw Error('IDs repetidos');
- const datePattern=/^\d{4}-\d\d-\d\d$/;
- if(![data.date,data.window_start,data.coverage_start].every(s=>datePattern.test(s)))throw Error('Data inválida');
- for(const r of rows){const u=new URL(r.url);if(u.protocol!=='https:'||u.hostname.replace(/^www\./,'')!==r.source||u.username||u.password||u.port||!datePattern.test(r.observed_on)||!(r.state in states)||r.active!==(r.state==='ok')||r.active&&(!(r.usd_per_ct>0)||r.currency!=='USD'||r.bin!==size(+r.carats)))throw Error('Oferta inválida')}
- guide=data.guide;
- const gems=uniq(rows.map(r=>r.variety)).sort((a,b)=>gemName(a).localeCompare(gemName(b),'pt-BR'));
- const active=rows.filter(r=>r.active),direct=rows.filter(r=>!r.initial).length;
- $('meta').innerHTML='<strong><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M7 3v4M17 3v4M3 11h18"/></svg>Consulta de '+full(data.date)+'</strong><span>Janela móvel de 12 meses</span>';
- $('stats').innerHTML=[[rows.length,'Anúncios únicos'],[active.length,'Ofertas no guia'],[gems.length,'Variedades'],[uniq(rows.map(r=>r.source)).length,'Lojas']].map(([v,l])=>'<div class="stat"><strong>'+fmt(v,0)+'</strong>'+l+'</div>').join('');
- $('window').innerHTML='<b>Cobertura.</b> A janela vai de '+short(data.window_start)+' a '+short(data.date)+'. Há registros desde '+short(data.coverage_start)+'. Dos '+rows.length+' anúncios, '+direct+' têm leitura direta e '+(rows.length-direct)+' vêm da amostra inicial. Para cada loja e código do produto, vale o último estado observado. Um anúncio repetido em várias semanas conta uma vez. A mesma pedra anunciada em lojas diferentes pode ter códigos distintos.';
- choices('gem',gems,gemName);$('gem').value=gems.includes('Aquamarine')?'Aquamarine':gems[0];
- choices('kind',gems,gemName,'Todas as gemas');choices('weight',[0,1,2,3,4],i=>ranges[i],'Todos');choices('state',Object.keys(states),k=>states[k],'Todas');
- $('gem').onchange=configure;$('treatment').onchange=()=>draw(true);
- for(const id of ['kind','weight','state'])$(id).onchange=()=>{filterGroup='';filter()};
- $('search').oninput=filter;$('reset').onclick=reset;$('order').onclick=()=>{sort=sort===1?-1:sort===-1?0:1;filter()};
+function start(data,extra){
+ const intl=international(data);let br=[];
+ try{br=brazil(extra,intl)}catch{
+ $('warning').textContent='Catálogo da Ene2Ese indisponível. Exibindo apenas a amostra internacional.';$('warning').hidden=false
+ }
+ rows=intl.concat(br);
+ const rank={ok:0,local:1,review:2,out:3};
+ rows.sort((a,b)=>rank[a.state]-rank[b.state]||alpha(a.gem,b.gem)||a.carats-b.carats);
+ usable=rows.filter(r=>r.active);
+ available=uniq(usable.map(r=>r.base));gems=ordered(rows.map(r=>r.gem));
+ $('meta').innerHTML='<strong>Internacional · '+short(data.date)+'</strong>'+(br.length?'Ene2Ese · '+short(extra.date):'Janela de 12 meses');
+ $('stats').innerHTML=[[rows.length,'Anúncios únicos'],[intl.length,'Internacionais'],[br.length,'Ene2Ese'],[uniq(rows.map(r=>r.source)).length,'Lojas']].map(([v,l])=>'<div class="stat"><strong>'+fmt(v,0)+'</strong>'+l+'</div>').join('');
+ const ini=intl.filter(r=>r.initial).length;
+ $('window').textContent='Amostra internacional de '+short(data.window_start)+' a '+short(data.date)+', com registros desde '+short(data.coverage_start)+'. São '+fmt(intl.length-ini,0)+' anúncios de leitura direta e '+ini+' da amostra inicial. '+fmt(intl.filter(r=>r.active).length,0)+' entram no guia em dólares.'+(br.length?' Na Ene2Ese, '+fmt(extra.rated,0)+' de '+fmt(br.length,0)+' anúncios podem ser comparados por quilate em reais.':'');
+ choices('eGem',ordered(usable.map(r=>r.gem)),x=>x,'Escolha a gema');
+ choices('base',available,x=>titleBase[x]);
+ for(const [k,key] of Object.entries(filters)){
+  if(k==='state')choices(k,Object.keys(states),v=>states[v],'Todas');
+  else choices(k,facets(rows,key),pretty,['shape','treat'].includes(k)?'Todos':'Todas')
+ }
+ choices('weight',[0,1,2,3,4],i=>ranges[i],'Todos');
+ $('base').onchange=setGuide;$('gem').onchange=configure;
+ for(const id of ['treatment','grade','gColor'])$(id).onchange=()=>draw(true);
+ for(const id of fields)$(id)[$(id).tagName==='SELECT'?'onchange':'oninput']=filter;
+ $('order').onclick=()=>{sort=sort===1?-1:sort===-1?0:1;filter()};$('reset').onclick=reset;
  for(const id of ['prev','next'])$(id).onclick=()=>{page+=id==='next'?1:-1;render();$('anuncios').scrollIntoView()};
- configure();filter();$('main').hidden=false;$('loading').hidden=true;
+ $('sentence').onsubmit=e=>{e.preventDefault();interpret()};
+ $('query').oninput=()=>{if($('eGem').value||$('parseInfo').textContent||$('eWeight').value)cleanEst(true)};
+ $('clearEst').onclick=cleanEst;
+ document.querySelectorAll('.examples button').forEach(b=>b.onclick=()=>{$('query').value=b.textContent;interpret()});
+ for(const id of ['eGem','eBase',...Object.keys(estFields),'eWeight','tolerance'])$(id)[id==='eWeight'?'oninput':'onchange']=()=>{
+ $('parseInfo').textContent='';$('query').value='';
+ if(id==='eGem')baseOptions();if(id==='eBase')refreshFields();estimate()
+ };
+ cleanEst();setGuide();filter();$('main').hidden=false;$('loading').hidden=true;
  if(location.hash==='#metodo')$('metodo').open=true;
- if(['#guia','#anuncios','#metodo'].includes(location.hash))$(location.hash.slice(1)).scrollIntoView()
+ if(['#guia','#anuncios','#metodo','#estimar'].includes(location.hash))$(location.hash.slice(1)).scrollIntoView()
 }
-fetch('./market.json',{cache:'no-store',credentials:'omit'}).then(response=>{if(!response.ok)throw Error('Amostra indisponível');return response.json()}).then(start).catch(()=>{$('loading').innerHTML='Não foi possível carregar os preços. <button class="link" id="retry">Tentar novamente</button>';$('retry').onclick=()=>location.reload()})
+async function getJSON(url){
+ const controller=new AbortController(),timer=setTimeout(()=>controller.abort(),15000);
+ try{
+ const response=await fetch(url,{cache:'no-store',credentials:'omit',signal:controller.signal});
+ if(!response.ok)throw Error('Amostra indisponível');
+ return await response.json()
+ }finally{clearTimeout(timer)}
+}
+Promise.all([getJSON('./market.json'),getJSON('./ene2ese.json').catch(()=>null)]).then(d=>start(...d)).catch(()=>{$('loading').innerHTML='Não foi possível carregar os preços. <button class="link" id="retry">Tentar novamente</button>';$('retry').onclick=()=>location.reload()})
 </script>
 </body>
 </html>
