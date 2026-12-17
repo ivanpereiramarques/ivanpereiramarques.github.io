@@ -31,7 +31,7 @@ try {
 } catch { /* The language selector also works without browser storage. */ }
 
 let snapshot;
-const latest = 'https://raw.githubusercontent.com/ivanpereiramarques/ivanpereiramarques.github.io/codex/statistics-data/statistics.json?v=537460a8';
+const latest = 'https://raw.githubusercontent.com/ivanpereiramarques/ivanpereiramarques.github.io/codex/statistics-data/statistics.json?v=579abc6e';
 
 async function fetchSnapshot(url) {
   try {
@@ -47,7 +47,7 @@ async function loadSnapshot() {
   // A cached response from GitHub may predate the copy published with the site.
   const [live, bundled] = await Promise.all([
     fetchSnapshot(latest),
-    fetchSnapshot('statistics.json?v=d3f291bc')
+    fetchSnapshot('statistics.json?v=2334d5af')
   ]);
   if (!live || !bundled) return live || bundled;
   return Date.parse(live.updated) >= Date.parse(bundled.updated) ? live : bundled;
