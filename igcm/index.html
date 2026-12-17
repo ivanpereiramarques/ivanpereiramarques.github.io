@@ -76,6 +76,24 @@
 @media(max-width:900px){#estimar .estGrid,#hmGrid,.hmAudit{grid-template-columns:minmax(0,1fr);gap:16px}#estimar .result{display:flex;align-items:stretch}.hmTestTop{display:block}.hmTestTop .btn{margin-top:6px}}
 @media(max-width:560px){.formation>summary{padding:13px 11px}.hmBody{padding:0 11px 12px}.hmStep{gap:4px;font-size:13px;grid-template-columns:minmax(0,1.3fr) minmax(42px,.66fr) minmax(62px,auto)}.hmNearValues{grid-template-columns:1fr;gap:8px}.hmNearValues div{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:3px 9px;padding-left:9px}.hmNearValues div small:last-child{width:100%}.hmNearValues b{font-size:15px}.hmEnds b{font-size:15px}.hmTotal:last-child{font-size:14px}#hmSupport b{max-width:54%}}
 
+
+#hmEffects{padding:16px 0;border-top:1px solid #d6e4dd}
+.efTop,.efChoices{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px}.efTop h3{font-size:19px}.efTop>div:first-child{min-width:0;flex:1 1 270px}
+.efChoices{flex:0 1 auto;display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr)}
+.efChoices label{display:grid;gap:4px;color:var(--muted);font-size:12px}.efChoices select{min-height:36px;padding:6px 7px;color:var(--ink);font-size:14px;width:100%;min-width:0}
+#efView{padding:14px;border:1px solid var(--line);background:white;border-radius:10px;margin:14px 0 8px;font-size:14px}
+.efLine{position:relative}#efSvg{width:100%;display:block;cursor:crosshair;overflow:visible}#efSvg text{font-size:12px;fill:#536d6b}
+.efControls{display:grid;gap:6px;min-width:0;background:#f2f8f5;border-radius:8px;padding:14px;align-content:center}
+.efControls b{font:normal 26px/1.2 var(--serif);overflow-wrap:anywhere;display:block}.efControls input{width:100%;padding:0;accent-color:var(--sea);height:18px;min-width:0}
+.efControls label{font-weight:600}.efControls span,.efControls button{font-size:13px}.efControls .link{text-align:left}
+.efRow{display:grid;grid-template-columns:minmax(0,1fr) minmax(44px,1.3fr) minmax(110px,.7fr) minmax(132px,.8fr);align-items:center;padding:8px 9px;gap:10px;border-bottom:1px solid #e0eae6;overflow-wrap:anywhere}.efRow>*:nth-last-child(-n+2){text-align:right}.efRow small{display:block;font-size:12px;color:var(--muted)}.efBase{background:#eaf7f2;color:var(--sea)}.efHeader{font-size:12px;color:var(--muted)}
+#showExtWrap:not([hidden]){display:flex;align-items:center;gap:8px;font-size:14px;color:#795024;margin:12px 0 0;cursor:pointer}
+#showExt{width:17px;height:17px;accent-color:#a75121}
+#scatter circle.atypical{stroke:#a64d19;stroke-width:2.2;fill:#fff6e8;fill-opacity:1;stroke-dasharray:3 1}#scatter circle.atypical:hover,#scatter circle.atypical:focus{fill:#d07738;stroke:#803100}
+@media(min-width:820px){.efLine{padding-right:255px}.efControls{position:absolute;top:0;right:0;bottom:0;width:230px}}
+@media(max-width:819px){.efControls{margin-top:8px}.efControls b{font-size:22px}.efRow{grid-template-columns:minmax(0,1fr) minmax(72px,.8fr) minmax(90px,1fr);font-size:13px;gap:6px;padding:9px 4px}.efRow>*:nth-child(2){display:none}}
+@media(max-width:520px){.efChoices{width:100%}.efChoices select{font-size:16px}#efView{padding:8px}.efRow{font-size:12px;grid-template-columns:minmax(0,1fr) minmax(60px,.8fr) minmax(80px,1fr)}.efRow small{font-size:11px}}
+
 </style>
 </head>
 <body>
@@ -116,7 +134,12 @@
  <div class="hmBody">
   <div id="hmEmpty"><p class="note">Preencha variedade e peso para calcular a faixa. Os outros campos ajudam a aproximar a previsão do perfil da pedra.</p><button type="button" class="link" id="hmExample">Experimentar com uma esmeralda oval de 2 ct, AA</button></div>
   <div id="hmResult" hidden>
-   <div id="hmGrid">
+   <section id="hmEffects" aria-labelledby="effectTitle">
+ <div class="efTop"><div><h3 id="effectTitle">O que muda o preço?</h3><p class="note" id="efProfile"></p></div>
+ <div class="efChoices"><label>Variar<select id="efField"></select></label><label>Exibir<select id="efUnit"><option value="piece">Por peça</option><option value="ct">Por quilate</option></select></label></div></div>
+ <div id="efView"></div>
+ <p id="efRead" class="note"></p>
+</section><div id="hmGrid">
     <div><div class="over" id="hmTitle">Ajustes por quilate</div><div id="hmBars"></div><p class="note" id="hmPath"></p></div>
     <div><div class="over">Dados da previsão</div><div id="hmSupport"></div><div id="hmWarnings"></div></div>
    </div>
@@ -137,7 +160,7 @@
 <div id="hmNear" hidden></div>
 <section id="distribution" hidden aria-labelledby="distTitle">
 <div class="head"><div><h3 id="distTitle">Peso e preço dos comparáveis</h3><p class="note">Selecione um ponto para abrir a ficha da oferta.</p></div><div class="key"><span><i class="dot"></i>Anúncio</span><span><i class="lineW"></i>Sua gema</span><span><i class="lineP"></i>Mediana</span></div></div>
-<div class="viz"><div id="scatter"></div><div id="benchmarks"></div></div>
+<label id="showExtWrap" hidden><input type="checkbox" id="showExt"><span id="extraLabel"></span></label><div class="viz"><div id="scatter"></div><div id="benchmarks"></div></div>
 <div id="hoverInfo" role="status"></div></section></section>
 <section class="box" id="guia" aria-labelledby="titulo">
 <div class="head"><div><h2 id="titulo">Preço por faixa de peso</h2><p class="note">Selecione uma faixa para ver os anúncios e a distribuição por quilate.</p></div></div>
@@ -470,7 +493,8 @@ function hmFit(list){
   for(let j=offset;j<b.length;j++)v[1+colGroups[j-offset]]+=X[i][j]*b[j];
   parts.set(r.listing_id,v)
  }
- return {n,stores,refCT:Math.exp(ref),baseLog,parts,slopes:[b[1],b[1]+b[2]]}
+ const coef=cats.map(c=>new Map([...c.cols].map(([k,j])=>[k,b[j]])));
+ return {n,stores,coef,refCT:Math.exp(ref),baseLog,parts,slopes:[b[1],b[1]+b[2]]}
 }
 function hmCurve(f,w){
  const z=Math.log(w/f.refCT);
@@ -586,6 +610,7 @@ function hmSummary(errors){
 
 let hmCache=null,hmGeneration=0;
 function resetHedonic(){
+ effectCase=null;$('efView').replaceChildren();$('showExt').checked=false;
  hmGeneration++;
  $('hmNear').hidden=true;$('hmResult').hidden=true;$('hmEmpty').hidden=false;
  $('hmReport').textContent='';$('hmCheck').disabled=false;$('hmCheck').onclick=null;
@@ -636,8 +661,8 @@ function hmShow(m,w,q,p,near,raw){
  (m.total<5?'<p class="caution">Menos de 5 anúncios. Não há triagem confiável de preços atípicos.</p>':'')+
  (qWarn.length?'<p class="caution">Sem ajuste próprio para '+esc(qWarn.join(', '))+'.</p>':'');
  $('hmEmpty').hidden=true;$('hmResult').hidden=false;
- $('modelBrief').textContent=fmt(m.fit.n,0)+' anúncios no modelo · '+label(m.removed,'atípico excluído','atípicos excluídos')+' · ver ajustes e testar';
- hmFactors(m,w,q,p);
+ $('modelBrief').textContent=fmt(m.fit.n,0)+' anúncios no modelo · '+label(m.removed,'atípico excluído','atípicos excluídos')+' · simular peso e características';
+ hmFactors(m,w,q,p);bindEffects(m,w,q,p);
  const facts=[['Variedade no catálogo',label(m.total,'anúncio','anúncios')],['Preços atípicos excluídos',fmt(m.removed,0)],['Após a triagem',label(m.fit.n,'anúncio','anúncios')],['Pesos observados',ct(m.min)+' a '+ct(m.max)+' ct'],['Comparáveis diretos',fmt(near.length,0)+' de '+fmt(raw.length,0)],['Lojas na faixa central',fmt(p.stores,0)],['Maior participação',p.lead[0]+' · '+fmt(p.lead[1]*100,0)+'%']];
  $('hmSupport').innerHTML=facts.map(([a,b])=>'<div><span>'+esc(a)+'</span><b>'+esc(b)+'</b></div>').join('');
  const warnings=[];
@@ -692,6 +717,100 @@ async function hmValidate(list,q,pct,generation){
  }finally{if(generation===hmGeneration)btn.disabled=false}
 }
 
+// Perfis de sensibilidade do modelo
+let effectCase=null,effectFrame;
+function bindEffects(m,w,q,p){
+ const sel=$('efField'),last=sel.value;
+ effectCase={m,w,q,p};
+ const indices=[-1,0,3,4,1,2,5,6].filter(i=>i<0||m.effects[i].size);
+ choices('efField',indices,i=>i<0?'Peso':hmLabels[i]);
+ if(indices.includes(Number(last))&&last!=='')sel.value=last;
+ sel.onchange=$('efUnit').onchange=drawEffects;
+ $('formacao').ontoggle=drawEffects;
+ drawEffects()
+}
+function drawEffects(){
+ const box=$('efView');
+ if(!effectCase||!$('formacao').open||$('hmResult').hidden)return;
+ const {m,w,q,p}=effectCase,k=+$('efField').value,each=$('efUnit').value==='piece';
+ const fixed=q.flatMap((v,j)=>v&&j!==k?[pretty(v)]:[]);
+ $('efProfile').textContent=[m.points[0].r.gem,...(k===-1?[]:[ct(w)+' ct']),...fixed].join(' · ');
+ if(k===-1)drawSize(box,m,w,p,each);else drawLevels(box,m,w,q,k,each)
+}
+function drawSize(box,m,w,p,each){
+ const f=m.fit,x=Math.min(m.max,Math.max(m.min,w));
+ const lo=Math.max(m.min,x/2),hi=Math.min(m.max,2*x);
+ if(!(hi>lo)){box.textContent='Só há um peso nesta seleção.';$('efRead').textContent='';return}
+ const unit=each?symbol()+'/peça':symbol()+'/ct';
+ const predict=t=>factor[display]*p.mean*Math.exp(hmCurve(f,t)-hmCurve(f,x))*(each?t:1);
+ const W=Math.max(240,Math.round(box.clientWidth)),H=222,L=W<480?55:72,T=18,B=35,R=16,dx=W-L-R,dy=H-T-B;
+ const ticks=W<430?3:5;
+ const a=Array.from({length:65},(_,i)=>lo+i*(hi-lo)/64);
+ if(f.refCT>lo&&f.refCT<hi)a.push(f.refCT);
+ a.push(x);a.sort(byNum);
+ const vals=a.map(predict),v0=Math.min(...vals),v1=Math.max(...vals),pad=Math.max((v1-v0)*.15,v1*.018);
+ const ymin=Math.max(0,v0-pad),ymax=v1+pad;
+ const X=t=>L+(t-lo)/(hi-lo)*dx,Y=v=>T+(ymax-v)/(ymax-ymin)*dy;
+ const label=v=>v>=1000000?fmt(v/1000000,1)+' mi':v>=10000?fmt(v/1000,1)+'k':fmt(v,v1-v0<6?2:v1<100?1:0);
+ const pts=a.map((v,i)=>X(v).toFixed(2)+','+Y(vals[i]).toFixed(2)).join(' ');
+ let art='';
+ for(let j=0;j<5;j++){
+  const y=T+dy*j/4;
+  art+='<path d="M'+L+' '+y+'h'+dx+'" stroke="#d4e4df" stroke-dasharray="3 4"/><text x="'+(L-7)+'" y="'+(y+4)+'" text-anchor="end">'+label(ymax-(ymax-ymin)*j/4)+'</text>'
+ }
+ for(let j=0;j<ticks;j++){
+  const t=lo+(hi-lo)*j/(ticks-1);
+  art+='<text x="'+X(t)+'" y="'+(H-10)+'" text-anchor="'+(j===0?'start':j===ticks-1?'end':'middle')+'">'+fmt(t,hi-lo<1?3:hi-lo<10?2:1)+(j===ticks-1?' ct':'')+'</text>'
+ }
+ art+='<polygon fill="#b9e8da" fill-opacity=".34" points="'+L+','+(T+dy)+' '+pts+' '+(L+dx)+','+(T+dy)+'"/><polyline points="'+pts+'" fill="none" stroke="#06786b" stroke-width="2.8"/>';
+ art+='<path d="M'+X(x)+' '+T+'v'+dy+'" stroke="#b75a2a" stroke-width="1.5" stroke-dasharray="4 3"/><circle cx="'+X(x)+'" cy="'+Y(predict(x))+'" r="4.5" fill="#b75a2a"/><circle id="efDot" r="6" fill="#036860" stroke="white" stroke-width="2"/>';
+ box.innerHTML='<div class="efLine"><div><div class="over">Curva de peso · '+unit+'</div><svg id="efSvg" role="img" aria-label="Relação de peso e preço de '+ct(lo)+' a '+ct(hi)+' quilates" viewBox="0 0 '+W+' '+H+'">'+art+'</svg></div><div class="efControls"><label for="efSlide">Simular peso</label><output id="efValue" for="efSlide"></output><input type="range" aria-label="Simular peso em quilates" id="efSlide" min="'+lo+'" max="'+hi+'" step="'+(10**Math.floor(Math.log10((hi-lo)/250)))+'" value="'+x+'"><span id="efDelta"></span><button class="link" type="button" id="efReset">Voltar a '+ct(x)+' ct</button></div></div>';
+ const slider=$('efSlide'),svg=$('efSvg');
+ function show(t){
+  const value=predict(t),d=(value/predict(x)-1)*100;
+  $('efValue').innerHTML='<b>'+money(value)+(each?'':'/ct')+'</b> para '+ct(t)+' ct';
+  $('efDelta').textContent=Math.abs(d)<.05?'Peso de referência':(d>0?'+':'')+fmt(d,1)+'% em relação a '+ct(x)+' ct';
+  $('efDot').setAttribute('cx',X(t));$('efDot').setAttribute('cy',Y(value));
+  slider.setAttribute('aria-valuetext',ct(t)+' ct, '+money(value)+(each?' por peça':' por quilate'))
+ }
+ slider.oninput=()=>show(+slider.value);
+ $('efReset').onclick=()=>{slider.value=x;show(x)};
+ svg.onclick=e=>{const r=svg.getBoundingClientRect();slider.value=lo+(hi-lo)*Math.max(0,Math.min(1,((e.clientX-r.left)*W/r.width-L)/dx));show(+slider.value)};
+ show(x);
+ const power=f.slopes.map(z=>fmt(z+(each?1:0),3));
+ $('efRead').textContent='A curva mantém fixos os outros atributos e a composição das lojas. A partir da referência de '+ct(x)+' ct, o preço '+(each?'da peça':'por ct')+' varia com o peso elevado a '+power[0]+' até '+ct(f.refCT)+' ct e a '+power[1]+' acima desse ponto. Ao mudar o peso no formulário, o painel também recalcula a semelhança das ofertas.'+(p.edge?' A curva começa com a referência limitada aos pesos observados.':'')
+}
+function drawLevels(box,m,w,q,k,each){
+ const supported=m.fit.coef[k],levels=[...m.effects[k].entries()].filter(([v])=>supported.has(v));
+ levels.sort((a,b)=>b[1].n-a[1].n||alpha(a[0],b[0]));
+ if(levels.length<2){
+  box.textContent='Faltam duas categorias com ao menos dois anúncios cada para comparar este atributo.';
+  $('efRead').textContent='O modelo evita atribuir uma diferença de preço a categorias sem base de comparação.';return
+ }
+ const ref=supported.has(q[k])?q[k]:levels[0][0];
+ const storesFor=v=>new Set(m.points.filter(t=>hmValues(t.r,hmKeys[k]).includes(v)).map(t=>t.r.source));
+ const baseShops=storesFor(ref);
+ const rows=levels.map(([v,e])=>{
+  const common=[...storesFor(v)].some(s=>baseShops.has(s));
+  const change=common?Math.expm1(supported.get(v)-supported.get(ref))*100:null;
+  const alt=q.slice();alt[k]=v;
+  const est=hmPredict(m,w,alt);
+  const n=m.points.filter(t=>hmProfile(t.r,alt)).length;
+  return {v,change,n,price:factor[display]*est.mean*(each?w:1),count:e.n}
+ });
+ const scale=Math.max(1,...rows.map(r=>Math.abs(r.change||0)));
+ if(k===0)rows.sort((a,b)=>alpha(a.v,b.v));
+ else rows.sort((a,b)=>b.price-a.price);
+ const out=rows.map(r=>{
+  const d=r.change,label=r.v===ref?'Referência':d===null?'Sem loja comum':(d>0?'+':'')+fmt(d,1)+'%';
+  return '<div class="efRow'+(r.v===ref?' efBase':'')+'"><div><b>'+esc(pretty(r.v))+'</b><small>'+labelCount(r.count)+'</small></div><div class="hmTrack" aria-hidden="true"><i class="'+(d<0?'hmMinus':'hmPlus')+'" style="width:'+(Math.abs(d||0)/scale*50).toFixed(2)+'%"></i></div><div>'+label+'</div><div><b>'+money(r.price)+'</b><small>'+r.n+' com o perfil</small></div></div>'
+ }).join('');
+ function labelCount(n){return label(n,'anúncio','anúncios')}
+ box.innerHTML='<div class="efRow efHeader"><span>'+esc(hmLabels[k])+'</span><span></span><span>Efeito isolado</span><span>Média '+(each?'por peça':'por ct')+'</span></div>'+out;
+ $('efRead').textContent='O percentual compara cada categoria com '+pretty(ref)+' dentro da regressão, mantendo os outros atributos constantes. Exigimos uma loja em comum. A média ao lado refaz a previsão e a ponderação dos anúncios para cada categoria. A contagem do perfil considera todos os pesos. Com poucas observações ou classes muito associadas, os efeitos são frágeis e não demonstram causa.'
+}
+window.addEventListener('resize',()=>{cancelAnimationFrame(effectFrame);effectFrame=requestAnimationFrame(drawEffects)});
+
 function baseOptions(){
  const data=usable.filter(r=>r.gem===$('eGem').value);
  const before=$('eBase').value;
@@ -735,7 +854,7 @@ function estimate(){
  if(graded.some(r=>r.qualities.length))qualityView(graded,grade);
  const matches=raw.filter(keep).sort((a,b)=>Math.abs(a.carats-w)-Math.abs(b.carats-w));
  const s=stats(matches),prediction=hmPredict(m,w,q);
- pricePlot(matches,w,s);
+ pricePlot(matches,w,s,raw.filter(r=>!keep(r)));
  const scope=[$('eGem').value,ct(w)+' ct',grade&&grade!=='?'?grade:''].filter(Boolean).join(' · ');
  if(prediction)hmShow(m,w,q,prediction,matches,raw);
  else{
@@ -811,14 +930,20 @@ function interpret(){
 }
 
 let activePlot=null;
-function pricePlot(a,w,s){
+function pricePlot(a,w,s,removed=[]){
  const zone=$('distribution'),canvas=$('scatter');
  if(!s||!a.length){zone.hidden=true;activePlot=null;return}
- activePlot={a,w,s};zone.hidden=false;
+ activePlot={a,w,s,removed};zone.hidden=false;
+ const ext=$('showExt');
+ $('showExtWrap').hidden=!removed.length;
+ $('extraLabel').textContent='Mostrar '+label(removed.length,'anúncio atípico','anúncios atípicos')+' em laranja, fora do cálculo';
+ ext.onchange=()=>pricePlot(a,w,s,removed);
+ const show=ext.checked&&removed.length,plot=show?a.concat(removed):a;
+ const minPlot=show?Math.min(s.min,...removed.map(r=>r.rate)):s.min,maxPlot=show?Math.max(s.max,...removed.map(r=>r.rate)):s.max;
  const W=Math.max(245,canvas.clientWidth),H=W<440?232:259,L=W<390?52:68,R=17,T=36,B=35,X=W-R-L,Y=H-T-B;
- const weights=a.map(r=>+r.carats),low=Math.min(w,...weights),high=Math.max(w,...weights),span=high-low||w*.08;
+ const weights=plot.map(r=>+r.carats),low=Math.min(w,...weights),high=Math.max(w,...weights),span=high-low||w*.08;
  const left=Math.max(0,low-(high===low?.5:.08)*span),right=high+(high===low?.5:.08)*span;
- const top=(s.max===s.min?s.max*1.18:s.max+(s.max-s.min)*.09),bottom=Math.max(0,s.min-(s.max===s.min?s.min*.18:(s.max-s.min)*.12));
+ const top=(maxPlot===minPlot?maxPlot*1.18:maxPlot+(maxPlot-minPlot)*.09),bottom=Math.max(0,minPlot-(maxPlot===minPlot?minPlot*.18:(maxPlot-minPlot)*.12));
  const x=t=>L+(t-left)/(right-left)*X,y=t=>T+Y*(top-t)/(top-bottom||1);
  const line=(x1,y1,x2,y2,stroke,dash='',width=1)=>'<line x1="'+x1+'" y1="'+y1+'" x2="'+x2+'" y2="'+y2+'" stroke="'+stroke+'" stroke-width="'+width+'" stroke-dasharray="'+dash+'"/>';
  const txt=(xp,yp,t,anchor='middle',cl='')=>'<text class="'+cl+'" x="'+xp+'" y="'+yp+'" text-anchor="'+anchor+'">'+esc(t)+'</text>';
@@ -835,13 +960,13 @@ function pricePlot(a,w,s){
   art+=txt(x(v),H-12,fmt(v,span<.06?3:span>20?1:2)+(i===ticks-1?' ct':''),i===ticks-1?'end':'middle')
  }
  art+=line(L,T,L,T+Y,'#ccdfdb')+line(L,T+Y,L+X,T+Y,'#ccdfdb')+line(L,y(s.p50),L+X,y(s.p50),'#067d6c','',1.8)+line(x(w),T-8,x(w),T+Y,'#b35816','5 4',1.8);
- const point=r=>r.source+' · '+ct(r.carats)+' ct · '+money(r.rate)+'/ct · '+total(r)+' por peça';
- art+=a.map((r,i)=>'<circle data-row="'+i+'" cx="'+x(r.carats)+'" cy="'+y(r.rate)+'" r="'+(a.length>95?3.6:5.1)+'" role="button" tabindex="'+(i<24?0:-1)+'" aria-label="'+esc(point(r))+'"><title>'+esc(point(r))+'</title></circle>').join('');
- canvas.innerHTML='<svg role="group" aria-label="Preço por quilate e peso de '+a.length+' anúncios" viewBox="0 0 '+W+' '+H+'">'+art+'</svg>';
+ const point=r=>(show&&removed.includes(r)?'Atípico · fora do cálculo · ':'')+r.source+' · '+ct(r.carats)+' ct · '+money(r.rate)+'/ct · '+total(r)+' por peça';
+ art+=plot.map((r,i)=>'<circle class="'+(i>=a.length?'atypical':'inlier')+'" data-row="'+i+'" cx="'+x(r.carats)+'" cy="'+y(r.rate)+'" r="'+(a.length>95?3.6:5.1)+'" role="button" tabindex="'+(i<24||i>=a.length?0:-1)+'" aria-label="'+esc(point(r))+'"><title>'+esc(point(r))+'</title></circle>').join('');
+ canvas.innerHTML='<svg role="group" aria-label="Preço por quilate e peso de '+plot.length+' anúncios" viewBox="0 0 '+W+' '+H+'">'+art+'</svg>';
  const info=$('hoverInfo'),key=s.n>=5?'A faixa verde destaca a metade central dos preços.':'Com 3 ou 4 anúncios, os extremos são sensíveis a uma única oferta.';
  info.textContent=key;
  canvas.querySelectorAll('circle').forEach(el=>{
-  const r=a[+el.dataset.row];
+  const r=plot[+el.dataset.row];
   el.onfocus=el.onmouseenter=()=>info.textContent=point(r);
   el.onblur=el.onmouseleave=()=>info.textContent=key;
   el.onclick=()=>details(r);el.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();details(r)}}
@@ -850,7 +975,7 @@ function pricePlot(a,w,s){
  $('benchmarks').innerHTML='<table><thead><tr><th>'+symbol()+'</th><th>Por ct</th><th>Para '+ct(w)+' ct</th></tr></thead><tbody>'+entries.map(([label,v])=>'<tr class="'+(label==='Mediana'?'med':'')+'"><th scope="row">'+label+'</th><td>'+fmt(v)+'</td><td>'+fmt(v*w)+'</td></tr>').join('')+'</tbody></table><small>Aplicamos cada preço por quilate ao peso informado. Os extremos são referências, sem garantia de venda.</small>'
 }
 let frame;
-window.addEventListener('resize',()=>{cancelAnimationFrame(frame);frame=requestAnimationFrame(()=>{if(activePlot)pricePlot(activePlot.a,activePlot.w,activePlot.s)})});
+window.addEventListener('resize',()=>{cancelAnimationFrame(frame);frame=requestAnimationFrame(()=>{if(activePlot)pricePlot(activePlot.a,activePlot.w,activePlot.s,activePlot.removed)})});
 
 const filters={kind:'gem',quality:'qualities',color:'colors',shop:'source',form:'form',treat:'useGroup',shape:'shapes',cut:'cuts',clarity:'purities',place:'places',state:'state'};
 const fields=[...Object.keys(filters),'weight','search','least','most'];
