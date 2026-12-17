@@ -18,7 +18,6 @@ window.PROJECTS = [
     tags: {en: ["Zonal statistics", "Boxplots", "Exploratory analysis"], "pt-BR": ["Estatísticas zonais", "Boxplots", "Análise exploratória"]},
     repository: "https://github.com/ivanpereiramarques/mapstats",
     qgisUrl: "https://plugins.qgis.org/plugins/geo_zonal/",
-    qgisWhenListed: true,
     download: "https://github.com/ivanpereiramarques/mapstats/releases/latest",
     doi: "10.5281/zenodo.25317502",
     versionDoi: "10.5281/zenodo.25317945",
@@ -54,6 +53,7 @@ window.PROJECTS = [
     qgisUrl: "https://plugins.qgis.org/plugins/geo_magic_wand/",
     download: "https://github.com/ivanpereiramarques/geo-magic-wand/releases/latest",
     doi: "10.5281/zenodo.24991643",
+    versionDoi: "10.5281/zenodo.25013266",
     video: "assets/geo-magic-wand.mp4",
     poster: "assets/geo-magic-wand.jpg"
   },
@@ -76,6 +76,7 @@ window.PROJECTS = [
     qgisUrl: "https://plugins.qgis.org/plugins/irregular_grid_planner/",
     download: "https://github.com/ivanpereiramarques/irregular-grid-planner/releases/latest",
     doi: "10.5281/zenodo.25071984",
+    versionDoi: "10.5281/zenodo.25109579",
     video: "assets/irregular-grid-planner.mp4",
     poster: "assets/irregular-grid-planner.jpg",
     icon: "assets/irregular-grid-planner.svg"
