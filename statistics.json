@@ -1,17 +1,23 @@
 {
-  "updated": "2026-12-13T20:31:42.493Z",
+  "updated": "2026-12-17T06:55:10.574Z",
   "projects": {
+    "mapstats": {
+      "views": 0,
+      "downloads": 0,
+      "qgis": null,
+      "github": 2
+    },
     "geo-magic-wand": {
       "views": 7,
       "downloads": 4,
-      "qgis": 56,
-      "github": 7
+      "qgis": 90,
+      "github": 8
     },
     "irregular-grid-planner": {
-      "views": 7,
-      "downloads": 1,
-      "qgis": null,
-      "github": 5
+      "views": 8,
+      "downloads": 3,
+      "qgis": 38,
+      "github": 6
     },
     "brgeo-qgis": {
       "views": 141,
@@ -35,7 +41,7 @@
     },
     "sei-batch": {
       "views": 5,
-      "downloads": 0,
+      "downloads": 1,
       "github": 2
     }
   }

@@ -1,28 +1,6 @@
 // Edit this file to add or update a project. No build process is needed.
 window.PROJECTS = [
   {
-    id: "geo-magic-wand",
-    name: "Geo Magic Wand",
-    category: "qgis",
-    year: 2026,
-    version: "0.7.2",
-    githubRelease: true,
-    license: "GPL-3.0-only",
-    featured: true,
-    authors: "Ivan Pereira Marques",
-    description: {
-      en: "Interactive multi-raster segmentation for semi-automated geological mapping. Delineate geological units using geophysical and topographic data, with structural barriers and topological constraints.",
-      "pt-BR": "Segmentação interativa multirraster para mapeamento geológico semiautomatizado. Delimite unidades geológicas usando dados geofísicos e topográficos, com condicionantes estruturais e topológicos."
-    },
-    tags: {en: ["Geological mapping", "Raster segmentation", "Geophysics"], "pt-BR": ["Mapeamento geológico", "Segmentação raster", "Geofísica"]},
-    repository: "https://github.com/ivanpereiramarques/geo-magic-wand",
-    qgisUrl: "https://plugins.qgis.org/plugins/geo_magic_wand/",
-    download: "https://github.com/ivanpereiramarques/geo-magic-wand/releases/latest",
-    doi: "10.5281/zenodo.24991643",
-    video: "assets/geo-magic-wand.mp4",
-    poster: "assets/geo-magic-wand.jpg"
-  },
-  {
     id: "mapstats",
     name: "MapStats",
     category: "qgis",
@@ -56,6 +34,28 @@ window.PROJECTS = [
       en: "From scatter plot to map in Castro, Brazil · 1 min 13 s · English and Portuguese subtitles",
       "pt-BR": "Do gráfico de dispersão ao mapa em Castro (PR) · 1 min 13 s · Legendas em português e inglês"
     }
+  },
+  {
+    id: "geo-magic-wand",
+    name: "Geo Magic Wand",
+    category: "qgis",
+    year: 2026,
+    version: "0.7.2",
+    githubRelease: true,
+    license: "GPL-3.0-only",
+    featured: true,
+    authors: "Ivan Pereira Marques",
+    description: {
+      en: "Interactive multi-raster segmentation for semi-automated geological mapping. Delineate geological units using geophysical and topographic data, with structural barriers and topological constraints.",
+      "pt-BR": "Segmentação interativa multirraster para mapeamento geológico semiautomatizado. Delimite unidades geológicas usando dados geofísicos e topográficos, com condicionantes estruturais e topológicos."
+    },
+    tags: {en: ["Geological mapping", "Raster segmentation", "Geophysics"], "pt-BR": ["Mapeamento geológico", "Segmentação raster", "Geofísica"]},
+    repository: "https://github.com/ivanpereiramarques/geo-magic-wand",
+    qgisUrl: "https://plugins.qgis.org/plugins/geo_magic_wand/",
+    download: "https://github.com/ivanpereiramarques/geo-magic-wand/releases/latest",
+    doi: "10.5281/zenodo.24991643",
+    video: "assets/geo-magic-wand.mp4",
+    poster: "assets/geo-magic-wand.jpg"
   },
   {
     id: "irregular-grid-planner",

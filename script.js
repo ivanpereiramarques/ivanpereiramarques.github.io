@@ -13,7 +13,7 @@ const versionLabels = new Map();
 // Show links for newly listed plugins once the public QGIS feed returns a count, including zero.
 async function readPublicCounts() {
   try {
-    const url = 'https://raw.githubusercontent.com/ivanpereiramarques/ivanpereiramarques.github.io/codex/statistics-data/statistics.json';
+    const url = 'https://raw.githubusercontent.com/ivanpereiramarques/ivanpereiramarques.github.io/codex/statistics-data/statistics.json?v=537460a8';
     const response = await fetch(url, {signal: AbortSignal.timeout(8000)});
     if (response.ok) return (await response.json()).projects;
   } catch {

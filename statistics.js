@@ -31,7 +31,7 @@ try {
 } catch { /* The language selector also works without browser storage. */ }
 
 let snapshot;
-const latest = 'https://raw.githubusercontent.com/ivanpereiramarques/ivanpereiramarques.github.io/codex/statistics-data/statistics.json';
+const latest = 'https://raw.githubusercontent.com/ivanpereiramarques/ivanpereiramarques.github.io/codex/statistics-data/statistics.json?v=537460a8';
 
 async function loadSnapshot() {
   for (const url of [latest, 'statistics.json']) {
