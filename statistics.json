@@ -1,22 +1,22 @@
 {
-  "updated": "2026-12-17T09:07:39.910Z",
+  "updated": "2026-12-17T20:45:23.618Z",
   "projects": {
     "mapstats": {
       "views": 2,
       "downloads": 0,
-      "qgis": null,
-      "github": 4
+      "qgis": 11,
+      "github": 5
     },
     "geo-magic-wand": {
       "views": 7,
       "downloads": 4,
-      "qgis": 90,
+      "qgis": 102,
       "github": 8
     },
     "irregular-grid-planner": {
       "views": 8,
       "downloads": 3,
-      "qgis": 40,
+      "qgis": 56,
       "github": 6
     },
     "brgeo-qgis": {
