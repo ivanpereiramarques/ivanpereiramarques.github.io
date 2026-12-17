@@ -94,6 +94,25 @@
 @media(max-width:819px){.efControls{margin-top:8px}.efControls b{font-size:22px}.efRow{grid-template-columns:minmax(0,1fr) minmax(72px,.8fr) minmax(90px,1fr);font-size:13px;gap:6px;padding:9px 4px}.efRow>*:nth-child(2){display:none}}
 @media(max-width:520px){.efChoices{width:100%}.efChoices select{font-size:16px}#efView{padding:8px}.efRow{font-size:12px;grid-template-columns:minmax(0,1fr) minmax(60px,.8fr) minmax(80px,1fr)}.efRow small{font-size:11px}}
 
+
+.axBox{background:white;min-width:0;color:var(--ink);border:1px solid #cddfd9;border-radius:12px;margin:0 0 22px;padding:15px 18px;font-size:14px;line-height:1.5;overflow-wrap:anywhere}
+.axBox>summary{font-size:17px;font-weight:700;color:#075e57;cursor:pointer}
+.axBox .axHead{display:flex;flex-wrap:wrap;gap:10px 18px;justify-content:space-between;align-items:end;padding:14px 0 12px}
+.axHead>div{flex:1 1 235px;min-width:0}.axHead label{color:var(--muted);font-size:13px;max-width:100%;display:grid;gap:3px}.axHead select{max-width:100%;width:100%;min-width:0;background:white;padding:7px;font-size:15px;border:1px solid #bed6cf;border-radius:6px;color:var(--ink)}
+.axBox .axHead b,.axHead span,.axRow small,.axRow b{display:block}
+.axBox .axHead b{font-size:18px}.axHead span,.axRow small,.axInfo{color:var(--muted);font-size:13px}
+.axBox .axInfo{margin:9px 0;line-height:1.53}.axBox details{border:0;border-top:1px solid #daebe4;padding:10px 0 0;margin-top:12px}.axBox details summary{font-size:14px;color:#07635c;font-weight:600;cursor:pointer}
+.axBox .axRow{display:grid;align-items:center;grid-template-columns:minmax(84px,1fr) minmax(50px,1.55fr) minmax(66px,1fr);gap:14px;padding:9px 0;border-bottom:1px solid #e0ece7;font-size:14px;font-variant-numeric:tabular-nums}
+.axBox .axNum{text-align:right;font-size:15px}.axBar{height:13px;position:relative;background:#f1f5f3;border-radius:3px}.axBar:before{content:'';position:absolute;inset:-3px auto -3px 50%;width:1px;background:#7f9994}.axBar i{position:absolute;top:2px;height:9px;border-radius:2px}
+.axBox .axNote{background:#eff7f3;border-left:3px solid #107369;color:#16433c;padding:10px 12px;margin:6px 0 10px}
+.axBox .axWarn{background:#fff5e8;border-color:#b85a23;color:#70421f}
+.axBox .axTag{display:inline-block;padding:3px 8px;margin:3px 4px 3px 0;background:#eef5f1;border-radius:4px;font-variant-numeric:tabular-nums}
+.axBox .axKey{font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);padding-top:9px;font-weight:650}
+.axBox .axJump{grid-template-columns:minmax(85px,1.2fr) minmax(46px,1fr) minmax(46px,1fr);text-align:right}.axJump>span:first-child{text-align:left}
+@media(max-width:520px){.axBox{padding:11px}.axBox .axHead label{width:100%}.axBox .axHead select{font-size:16px}.axBox .axRow{font-size:13px;gap:7px}.axBox .axNum{font-size:14px}.axRow small{font-size:12px}}
+
+#showNearWrap:not([hidden]){color:#315777;font-size:14px;margin-top:9px;cursor:pointer;display:flex;align-items:center;gap:8px}#showNear{width:17px;height:17px;accent-color:#366292}
+#scatter circle.different{fill:#6784b1;fill-opacity:.37;stroke:#486c9c;stroke-width:.6}#scatter circle.different:hover,#scatter circle.different:focus{fill:#395c89;fill-opacity:1}
 </style>
 </head>
 <body>
@@ -139,7 +158,13 @@
  <div class="efChoices"><label>Variar<select id="efField"></select></label><label>Exibir<select id="efUnit"><option value="piece">Por peça</option><option value="ct">Por quilate</option></select></label></div></div>
  <div id="efView"></div>
  <p id="efRead" class="note"></p>
-</section><div id="hmGrid">
+</section><details class="axBox" id="axBox">
+ <summary>Qualidade, cores e saltos de peso</summary>
+ <div class="axHead"><div id="axHeading"></div><label>Investigar<select id="axMode">
+  <option value="0">Qualidade comercial</option><option value="5">Pureza relativa</option><option value="1">Cor</option><option value="3">Formato</option><option value="4">Lapidação</option><option value="j">Saltos de peso</option><option value="t">Pedras maiores</option>
+ </select></label></div>
+ <div id="axResult" aria-live="polite"></div>
+</details><div id="hmGrid">
     <div><div class="over" id="hmTitle">Ajustes por quilate</div><div id="hmBars"></div><p class="note" id="hmPath"></p></div>
     <div><div class="over">Dados da previsão</div><div id="hmSupport"></div><div id="hmWarnings"></div></div>
    </div>
@@ -160,7 +185,7 @@
 <div id="hmNear" hidden></div>
 <section id="distribution" hidden aria-labelledby="distTitle">
 <div class="head"><div><h3 id="distTitle">Peso e preço dos comparáveis</h3><p class="note">Selecione um ponto para abrir a ficha da oferta.</p></div><div class="key"><span><i class="dot"></i>Anúncio</span><span><i class="lineW"></i>Sua gema</span><span><i class="lineP"></i>Mediana</span></div></div>
-<label id="showExtWrap" hidden><input type="checkbox" id="showExt"><span id="extraLabel"></span></label><div class="viz"><div id="scatter"></div><div id="benchmarks"></div></div>
+<label id="showExtWrap" hidden><input type="checkbox" id="showExt"><span id="extraLabel"></span></label><label id="showNearWrap" hidden><input type="checkbox" id="showNear"><span id="nearLabel"></span></label><div class="viz"><div id="scatter"></div><div id="benchmarks"></div></div>
 <div id="hoverInfo" role="status"></div></section></section>
 <section class="box" id="guia" aria-labelledby="titulo">
 <div class="head"><div><h2 id="titulo">Preço por faixa de peso</h2><p class="note">Selecione uma faixa para ver os anúncios e a distribuição por quilate.</p></div></div>
@@ -206,7 +231,7 @@ const names={'Amethyst':'Ametista','Aquamarine':'Água-marinha','Água Marinha':
 const treatment={untreated:'Sem tratamento',unheated:'Sem aquecimento',heated:'Aquecida',unspecified:'Não informado',filled:'Preenchida','oil / oiled':'Com óleo','other / none unheated untreated':'Sem tratamento declarado',irradiated:'Irradiada','oil / minor oil':'Pouco óleo','other / be heated':'Difusão com berílio','other / not determined':'Indeterminado'};
 const brTreat={'Nenhum':'untreated','Heat (Aquecimento)':'heated','Óleo Natural':'oil / oiled','Unheated (Não Aquecida)':'unheated','Irradiação':'irradiated'};
 const states={ok:'Guia IGCM',local:'Avulsa',retail:'Comparável',review:'Em revisão',out:'Fora do cálculo'};
-const titleBase={ALL:'Todos os catálogos',USD:'Guia internacional',BRL:'Ene2Ese',GP:'GemPiece',GS:'Gemstock',WB:'Wilson Bros.'};
+const titleBase={NOENE:'Sem Ene2Ese',ALL:'Todos os catálogos',USD:'Guia internacional',BRL:'Ene2Ese',GP:'GemPiece',GS:'Gemstock',WB:'Wilson Bros.'};
 const reasons={weight:'Peso a confirmar',used:'Peça de segunda mão',rate:'Preço por quilate divergente',type:'Material ou apresentação fora do recorte',material:'Confirmar material ou lapidação',stale:'Sem nova leitura na última rodada',sold:'Indisponível ou vendido',lot:'Mais de uma pedra',lab:'Requer confirmação em laudo',stock:'Confirmar disponibilidade',currency:'Verificar moeda ou conversão',cut:'Confirmar lapidação',treatment:'Verificar tratamento',check:'Conferir informações da oferta'};
 const ranges=['< 1 ct','1 a < 2 ct','2 a < 5 ct','5 a < 10 ct','≥ 10 ct'];
 const size=n=>!Number.isFinite(n)||n<=0?-1:n<1?0:n<2?1:n<5?2:n<10?3:4;
@@ -568,9 +593,10 @@ function hmPredict(m,w,q){
  if(!(total>0))return null;
  // Exact weighted 10% trimmed mean with fractional weights at the boundaries.
  const delta=[0,...selected.map(()=>0)],shares=new Map();
- let at=0,base=0,mean=0,min=Infinity,max=0,sq=0,used=0;
+ let middle=null,at=0,base=0,mean=0,min=Infinity,max=0,sq=0,used=0;
  for(const t of dist){
   const end=at+t.mass/total,frac=(Math.min(end,.9)-Math.max(at,.1))/.8;
+  if(middle===null&&end>=.5)middle=t.value;
   at=end;
   if(frac<1e-12)continue;
   min=Math.min(min,t.value);max=Math.max(max,t.value);
@@ -581,7 +607,7 @@ function hmPredict(m,w,q){
  }
  if(!used||!Number.isFinite(mean*w))return null;
  const lead=[...shares.entries()].sort((a,b)=>b[1]-a[1])[0];
- return {min,mean:Math.max(min,Math.min(max,mean)),max,base,delta,support,used,lead,stores:shares.size,eff:1/sq,edge:x!==w}
+ return {min,middle,mean:Math.max(min,Math.min(max,mean)),max,base,delta,support,used,lead,stores:shares.size,eff:1/sq,edge:x!==w}
 }
 // Fim do modelo hedônico
 
@@ -597,20 +623,172 @@ function hmCheckOne(f,train,t,q,pct){
  if(!p)return null;
  const near=hmDirect(train,w,q,pct);
  const median=near.length>=3?hmMedian(near.map(r=>r.usd)):null;
- return {model:Math.abs(p.mean/t.usd-1),simple:median===null?null:Math.abs(median/t.usd-1),
+ return {weighted:Math.abs(p.middle/t.usd-1),model:Math.abs(p.mean/t.usd-1),simple:median===null?null:Math.abs(median/t.usd-1),
          inside:t.usd>=p.min&&t.usd<=p.max,near:near.length,shop:t.source,edge:p.edge}
 }
 function hmSummary(errors){
  const n=errors.length,paired=errors.filter(x=>x.simple!==null);
- return {n,model:hmMedian(errors.map(e=>e.model)),matched:paired.length,
+ return {n,weighted:hmMedian(errors.map(e=>e.weighted)),model:hmMedian(errors.map(e=>e.model)),matched:paired.length,
   paired:hmMedian(paired.map(e=>e.model)),simple:hmMedian(paired.map(e=>e.simple)),
   coverage:n?errors.filter(e=>e.inside).length/n:null,shops:uniq(errors.map(e=>e.shop)).length}
 }
+const scale6={
+ 'ene2ese.com.br':['IE','IA','IM','IL','SI'],
+ 'gemselect.com':['SI','VSSI','VS','VVSVS','VVS','IF'],
+ 'starlanka.com':['I','SI2','SI1','VS','VVS','IF'],
+ 'frenchcutgems.com':['I','SI','EC']
+};
+
+// Análises de suporte. Nenhuma destas rotinas altera o catálogo ou a previsão.
+function axMedian(a){return hmMedian(a)}
+function axGroup(list,by){
+ const groups=new Map();
+ for(const x of list){const k=by(x);if(!groups.has(k))groups.set(k,[]);groups.get(k).push(x)}
+ return groups
+}
+function axRank(m,k){
+ const out=new Map();
+ for(const [shop,points] of axGroup(m.points,x=>x.r.source)){
+  const order=k===0?(shop==='ene2ese.com.br'?['A','AA','AAA']:null):scale6[shop];
+  if(!order)continue;
+  const a=[];
+  for(const x of points){
+   const r=x.r,vs=k===0?r.qualities:r.clarityCode?[r.clarityCode]:r.purities;
+   if(k===0&&vs.length!==1)continue;
+   const ix=vs.map(v=>order.indexOf(v)).sort(byNum);
+   if(!ix.length||ix[0]<0||ix.at(-1)-ix[0]>1)continue;
+   a.push({id:r.listing_id,score:(ix.at(-1)+ix[0])/2,level:vs.join('–')})
+  }
+  const groups=axGroup(a.sort((x,y)=>x.score-y.score),v=>v.score);
+  if(groups.size<2||a.length<10)continue;
+  let start=0;
+  for(const g of groups.values()){
+   const rank=(start+g.length/2)/a.length;
+   for(const v of g)out.set(v.id,{shop,rank,level:v.level,band:rank<1/3?0:rank<2/3?1:2});
+   start+=g.length
+  }
+ }
+ return out
+}
+function axAdjusted(x,k){
+ let s=Math.log(x.r.usd)-x.size;
+ for(let j=0;j<x.parts.length;j++)if(j!==k+1)s-=x.parts[j];
+ return s
+}
+function axHue(r){
+ if(r.colors.length!==1||r.colors[0]==='Bicolor')return '';
+ return r.colors[0]
+}
+function axContrast(m,levels,k,ref,alt){
+ const byShop=axGroup(m.points.filter(x=>[ref,alt].includes(levels.get(x.r.listing_id))),x=>x.r.source);
+ const deltas=[],sources=[];
+ for(const [shop,a] of byShop){
+  const logs=[];
+  for(const bin of axGroup(a,x=>x.r.useGroup).values()){
+   const groups=axGroup(bin,x=>levels.get(x.r.listing_id)),base=groups.get(ref),other=groups.get(alt);
+   if(!base||!other)continue;
+   // Pair the smaller group first, with the nearest available log weight.
+   const flip=base.length>other.length;
+   const sorted=xs=>xs.map(t=>({t,z:Math.log(+t.r.carats)})).sort((a,b)=>a.z-b.z||alpha(a.t.r.listing_id,b.t.r.listing_id));
+   const candidates=sorted(flip?base:other);
+   for(const x of sorted(flip?other:base)){
+    if(!candidates.length)break;
+    let i=0,j=candidates.length;
+    while(i<j){const h=(i+j)>>1;if(candidates[h].z<x.z)i=h+1;else j=h}
+    if(i>0&&(i===candidates.length||x.z-candidates[i-1].z<=candidates[i].z-x.z))i--;
+    if(Math.abs(candidates[i].z-x.z)>Math.log(1.25)+1e-10)continue;
+    const y=candidates.splice(i,1)[0];
+    logs.push((flip?-1:1)*(axAdjusted(y.t,k)-axAdjusted(x.t,k)))
+   }
+  }
+  if(logs.length>=5){const value=axMedian(logs);sources.push({shop,n:logs.length,value});deltas.push(value)}
+ }
+ return {alt,sources,n:sources.reduce((n,d)=>n+d.n,0),value:deltas.length?Math.expm1(axMedian(deltas)):null}
+}
+function axCompare(m,k){
+ const ranked=k===0||k===5?axRank(m,k):null;
+ const levels=new Map();
+ for(const {r} of m.points){
+  const code=k===3||k===4?hmValues(r,hmKeys[k]):null;
+  let v=code?(code.length===1?code[0]:''):k===1?axHue(r):k===0?ranked.get(r.listing_id)?.level:ranked.get(r.listing_id)?.band;
+  if(v!==undefined&&v!=='')levels.set(r.listing_id,v)
+ }
+ const counts=axGroup([...levels.values()],x=>x);
+ const order=[...counts.keys()].filter(v=>counts.get(v).length>=5).sort((a,b)=>counts.get(b).length-counts.get(a).length);
+ const ref=k===0&&order.includes('AA')?'AA':k===5&&order.includes(1)?1:order[0];
+ const parts=order.filter(v=>v!==ref).map(v=>axContrast(m,levels,k,ref,v));
+ const res=parts.map(p=>({...p,count:counts.get(p.alt).length}));
+ if(ref!==undefined)res.push({alt:ref,count:counts.get(ref).length,value:0,sources:[],n:0});
+ res.sort((a,b)=>[1,3,4].includes(k)?(b.value??-Infinity)-(a.value??-Infinity):k===5?a.alt-b.alt:alpha(a.alt,b.alt));
+ return {ref,ranked,levels,res}
+}
+// Local linear fits on either side of a candidate weight. No extrapolation into the price card.
+function axJumpAt(m,c,span){
+ const a=m.points.filter(x=>x.r.carats>=c*(1-span)-1e-9&&x.r.carats<=c*(1+span)+1e-9);
+ const parts=[];
+ for(const [shop,points] of axGroup(a,x=>x.r.source)){
+  const left=points.filter(x=>x.r.carats<c),right=points.filter(x=>x.r.carats>=c);
+  const at=sample=>{
+   if(sample.length<8||new Set(sample.map(x=>+x.r.carats)).size<4)return null;
+   const z=sample.map(x=>Math.log(+x.r.carats/c));
+   if(Math.min(...z.map(Math.abs))>Math.log(1.07))return null;
+   const y=sample.map(x=>Math.log(x.r.usd)-x.parts.reduce((s,v)=>s+v,0));
+   const mz=z.reduce((a,b)=>a+b)/z.length,my=y.reduce((a,b)=>a+b)/y.length;
+   const s=z.reduce((a,b)=>a+(b-mz)**2,0);
+   if(s<1e-7)return null;
+   const b=z.reduce((acc,v,i)=>acc+(v-mz)*(y[i]-my),0)/s;
+   return my-b*mz
+  };
+  const l=at(left),r=at(right);if(l!==null&&r!==null)parts.push({shop,l:left.length,r:right.length,d:r-l})
+ }
+ return parts
+}
+function axJumps(m){
+ return [1,2,3,5,10,20].map(c=>{
+  const short=axJumpAt(m,c,.20),wide=axJumpAt(m,c,.30);
+  const both=short.filter(x=>wide.some(t=>t.shop===x.shop));
+  const s=both.length?Math.expm1(axMedian(both.map(x=>x.d))):null;
+  const w=both.length?Math.expm1(axMedian(both.map(x=>wide.find(t=>t.shop===x.shop).d))):null;
+  return {c,s,w,shops:both.length,left:both.reduce((n,x)=>n+x.l,0),right:both.reduce((n,x)=>n+x.r,0),src:both.map(x=>x.shop)}
+ })
+}
+function axTail(list){
+ if(list.length<35)return null;
+ const ws=list.map(r=>+r.carats).sort(byNum),cut=ws[Math.floor(.85*ws.length)];
+ const train=list.filter(r=>r.carats<cut),test=list.filter(r=>r.carats>=cut);
+ if(train.length<25||test.length<5)return null;
+ const f=hmTrain(train);
+ if(!f)return null;
+ const frozen=[],curve=[];
+ for(const r of test){
+  const q=hmKeys.map((k,j)=>{const a=hmValues(r,k);return a.length===1&&hmMatch(r,a,j)?a[0]:''});
+  const p=hmPredict(f,+r.carats,q);
+  if(!p)continue;
+  frozen.push(Math.abs(p.mean/r.usd-1));
+  curve.push(Math.abs(p.mean*(+r.carats/f.max)**f.fit.slopes[1]/r.usd-1))
+ }
+ return frozen.length>=5?{cut,max:f.max,n:frozen.length,frozen:axMedian(frozen),curve:axMedian(curve)}:null
+}
+// Fim das análises de suporte
+
+function axData(m,list){
+ const axes=[0,5,1,3,4].map(k=>{
+  const d=axCompare(m,k),groups=[];
+  if(d.ranked)for(const [shop,z] of axGroup([...d.ranked.values()],x=>x.shop)){
+   const levels=[];
+   for(const [name,obs] of axGroup(z,x=>x.level))levels.push([name,+obs[0].rank.toFixed(4),obs.length]);
+   groups.push([shop,z.length,levels])
+  }
+  return {k,ref:d.ref,res:d.res,groups,known:d.levels.size}
+ });
+ return {g:list[0].gem,n:list.length,min:m.min,max:m.max,shops:m.fit.stores.length,rm:m.removed,noEne:list.filter(r=>!r.local).length,axes,jumps:axJumps(m),tail:axTail(list),knot:m.fit.refCT,slopes:m.fit.slopes}
+}
+
 // Fim da verificação do modelo
 
 let hmCache=null,hmGeneration=0;
 function resetHedonic(){
- effectCase=null;$('efView').replaceChildren();$('showExt').checked=false;
+ effectCase=null;$('efView').replaceChildren();$('showExt').checked=false;$('showNear').checked=false;
  hmGeneration++;
  $('hmNear').hidden=true;$('hmResult').hidden=true;$('hmEmpty').hidden=false;
  $('hmReport').textContent='';$('hmCheck').disabled=false;$('hmCheck').onclick=null;
@@ -662,8 +840,8 @@ function hmShow(m,w,q,p,near,raw){
  (qWarn.length?'<p class="caution">Sem ajuste próprio para '+esc(qWarn.join(', '))+'.</p>':'');
  $('hmEmpty').hidden=true;$('hmResult').hidden=false;
  $('modelBrief').textContent=fmt(m.fit.n,0)+' anúncios no modelo · '+label(m.removed,'atípico excluído','atípicos excluídos')+' · simular peso e características';
- hmFactors(m,w,q,p);bindEffects(m,w,q,p);
- const facts=[['Variedade no catálogo',label(m.total,'anúncio','anúncios')],['Preços atípicos excluídos',fmt(m.removed,0)],['Após a triagem',label(m.fit.n,'anúncio','anúncios')],['Pesos observados',ct(m.min)+' a '+ct(m.max)+' ct'],['Comparáveis diretos',fmt(near.length,0)+' de '+fmt(raw.length,0)],['Lojas na faixa central',fmt(p.stores,0)],['Maior participação',p.lead[0]+' · '+fmt(p.lead[1]*100,0)+'%']];
+ hmFactors(m,w,q,p);bindEffects(m,w,q,p);axBind(m,pool);
+ const facts=[['Mediana ponderada por ct',cash(p.middle)],['Variedade no catálogo',label(m.total,'anúncio','anúncios')],['Preços atípicos excluídos',fmt(m.removed,0)],['Após a triagem',label(m.fit.n,'anúncio','anúncios')],['Pesos observados',ct(m.min)+' a '+ct(m.max)+' ct'],['Comparáveis diretos',fmt(near.length,0)+' de '+fmt(raw.length,0)],['Lojas na faixa central',fmt(p.stores,0)],['Maior participação',p.lead[0]+' · '+fmt(p.lead[1]*100,0)+'%']];
  $('hmSupport').innerHTML=facts.map(([a,b])=>'<div><span>'+esc(a)+'</span><b>'+esc(b)+'</b></div>').join('');
  const warnings=[];
  if(m.total<5)warnings.push('Menos de cinco anúncios. Não foi possível identificar extremos por quartis.');
@@ -708,6 +886,7 @@ async function hmValidate(list,q,pct,generation){
    }
    const b=hmSummary(errors),per=p=>fmt(p*100,1)+'%';
    let msg=b.n<5?'Sem dados suficientes para este teste.':'Erro percentual absoluto mediano de <b>'+per(b.model)+'</b> em '+label(b.n,'anúncio','anúncios')+'. A faixa incluiu '+per(b.coverage)+' dos preços observados.';
+   if(b.n>=5)msg+=' Com a mediana ponderada dos mesmos preços ajustados, o erro foi de '+per(b.weighted)+'.';
    if(b.matched>=5)msg+=' Nos '+b.matched+' casos com pelo menos 3 comparáveis, o modelo teve erro de '+per(b.paired)+' e a mediana simples, de '+per(b.simple)+'.';
    lines.push('<div><b>'+(byShop?'Loja fora do treino':'Anúncios fora do treino')+'</b><p>'+msg+'</p></div>')
   }
@@ -719,6 +898,71 @@ async function hmValidate(list,q,pct,generation){
 
 // Perfis de sensibilidade do modelo
 let effectCase=null,effectFrame;
+function axView(d,mode){
+ const pc=x=>x==null?'—':(x>=.0005?'+':'')+fmt(Math.abs(x)<.0005?0:100*x,1)+'%';
+ const pct=x=>fmt(x*100,1)+'%';
+ const info=s=>'<p class="axInfo">'+s+'</p>',note=(s,w=false)=>'<div class="axNote'+(w?' axWarn':'')+'">'+s+'</div>';
+ const tag=s=>'<span class="axTag">'+s+'</span>';
+ const shops=n=>fmt(n,0)+(n===1?' loja':' lojas');
+ const head=(a,b,c)=>'<div class="axRow axJump axKey"><span>'+a+'</span><span>'+b+'</span><span>'+c+'</span></div>';
+ const n=d.n-d.rm;
+
+ if(mode==='t'){
+  const t=d.tail;
+  if(!t)return note('Ainda não há amostra para separar pelo menos 25 pedras no treino e 5 no teste entre as mais pesadas.',true)+info('Exigimos 35 anúncios da variedade antes da divisão. Pesos iguais ficam no mesmo grupo.');
+  const s=t.curve<t.frozen;
+  return info('Simulamos uma pedra fora da faixa conhecida. Treinamos só com pesos até <b>'+ct(t.max)+' ct</b> e previmos o preço de '+fmt(t.n,0)+' pedras a partir de <b>'+ct(t.cut)+' ct</b>.')+
+   head('Erro mediano','Manter US$/ct','Prolongar curva')+
+   '<div class="axRow axJump"><span>Teste por peso</span><b>'+pct(t.frozen)+'</b><b>'+pct(t.curve)+'</b></div>'+
+   note(Math.abs(t.frozen-t.curve)<.0005?'Os dois cenários empataram neste teste.':(s?'Prolongar a curva':'Manter o preço por quilate no limite do treino')+' teve o menor erro neste teste.',!s)+
+   info('O erro é a mediana da diferença absoluta entre previsão e preço anunciado, em porcentagem do anúncio. Menor é melhor. O teste reserva cerca de 15% das pedras mais pesadas, incluindo empates. O segundo cenário prolonga a inclinação final do modelo treinado.')+
+   info('Peso extremo é só um tipo de raridade. Cor inédita, origem especial e qualidade excepcional continuam sem validação. A estimativa principal conserva o US$/ct no limite de peso conhecido.')
+ }
+ if(mode==='j'){
+  const js=d.jumps.filter(a=>a.shops);
+  const trend=d.max>d.min&&d.min<d.knot&&d.knot<d.max?
+   info('<b>Tendência do preço por quilate.</b> Para um aumento de 10% no peso, a curva ajustada indica '+pc(1.1**d.slopes[0]-1)+' abaixo de '+fmt(d.knot,2)+' ct e '+pc(1.1**d.slopes[1]-1)+' acima, sem cruzar a divisão. Essa divisão da curva é contínua.'):'';
+  return trend+(js.length?note('Cada coluna estima a mudança no preço por quilate ao cruzar o peso indicado. Se o sinal mudar entre janelas, o resultado é sensível à escolha da faixa.')+head('Peso · lojas','±20%','±30%')+js.map(a=>'<div class="axRow axJump"><span><b>'+fmt(a.c,0)+' ct · '+shops(a.shops)+'</b><small>'+a.left+' abaixo · '+a.right+' a partir</small></span><b>'+pc(a.s)+'</b><b>'+pc(a.w)+'</b></div>').join('')+info('Contagens da janela de ±20%. Lojas com dados nas duas janelas. '+js.map(a=>a.c+' ct ('+a.src.map(esc).join(', ')+')').join(' · ')+'.'):note('Sem amostra suficiente nos dois lados dos pesos testados.',true))+
+   info('Testamos 1, 2, 3, 5, 10 e 20 ct. Ajustamos uma reta em log de preço por ct e log de peso de cada lado, descontando os outros atributos. Cada loja precisa de 8 anúncios e 4 pesos distintos por lado, com algum peso a um fator de até 1,07 do limite em cada lado. Comparamos as retas no corte e usamos a mediana das diferenças em log entre lojas.')+
+   info('São indícios exploratórios. Uma troca de estoque ou de qualidade também pode gerar um salto. Os resultados não acrescentam um prêmio à previsão.')
+ }
+ const k=+mode,a=d.axes.find(v=>v.k===k),hue=k===1,pure=k===5,shape=k===3||k===4;
+ const name=v=>esc(pure?['Inferior','Intermediária','Superior'][v]:v);
+ let html=info((shape?(k===3?'Formato único identificado':'Lapidação única identificada'):hue?'Uma única cor identificada':pure?'Pureza classificada na escala da loja':'Classe comercial identificada')+' em <b>'+fmt(a.known,0)+' de '+fmt(n,0)+'</b> anúncios após a triagem.');
+ if(shape)html+=info('Excluímos descrições ausentes ou com várias classificações. A regularidade do corte e o acabamento raramente aparecem nos anúncios.');
+ else if(!hue)html+=info(pure?'Agrupamos a pureza pela posição na distribuição da própria loja e variedade. Graus empatados ficam juntos. Uma faixa pode ficar vazia. Pureza é só uma dimensão da qualidade.':'A, AA e AAA são notas comerciais da Ene2Ese. A diferença entre graus pode variar. Não atribuímos essas notas às outras lojas.');
+ else html+=info('Cores simples da mesma variedade. Itens bicolores, ambíguos ou sem cor ficam fora. Tom, saturação e procedência podem explicar parte das diferenças.');
+ const usable=a.res.filter(x=>x.n);
+ if(usable.length){
+  const limit=Math.max(.05,...usable.map(x=>Math.abs(x.value)));
+  html+=note('Preço por quilate em relação a <b>'+name(a.ref)+'</b>. Cada loja tem o mesmo peso na comparação. Uma única loja representa apenas o próprio catálogo.',usable.every(x=>x.sources.length===1));
+  html+=a.res.filter(x=>x.value!==null).map(x=>{
+   const w=49*Math.abs(x.value)/limit,ref=x.alt===a.ref;
+   return '<div class="axRow"><span><b>'+name(x.alt)+'</b><small>'+fmt(x.count,0)+' anúncios</small></span><div aria-hidden="true" class="axBar"><i style="left:'+(x.value<0?50-w:50)+'%;width:'+w+'%;background:'+(x.value<0?'#b96634':'#128071')+'"></i></div><span class="axNum"><b>'+(ref?'Base':pc(x.value))+'</b><small>'+(ref?'':fmt(x.n,0)+' pares · '+shops(x.sources.length))+'</small></span></div>'
+  }).join('');
+  html+='<details><summary>Ver diferenças por loja</summary>'+usable.map(x=>'<div class="axKey">'+name(x.alt)+' / '+name(a.ref)+'</div>'+x.sources.map(t=>tag(esc(t.shop)+' · '+pc(Math.expm1(t.value))+' · '+t.n+' pares')).join('')).join('')+'</details>';
+ }else html+=note('Sem pares suficientes para comparar '+(shape?(k===3?'formatos':'lapidações'):hue?'cores':pure?'faixas de pureza':'classes comerciais')+' nesta seleção. O efeito fica indeterminado.',true);
+ if(a.groups.length)html+='<details><summary>Como cada loja classifica o estoque</summary>'+info('A posição corresponde à parcela abaixo do grau mais metade da parcela empatada. P50 é o centro da distribuição. Exigimos 10 anúncios e dois graus na mesma loja e variedade. Um campo ausente fica sem nota. Na pureza, as posições abaixo de um terço são inferiores e as a partir de dois terços, superiores. A faixa central reúne as demais.')+a.groups.map(([src,n,z])=>'<div class="axKey">'+esc(src)+' · '+n+' anúncios</div>'+z.map(([v,p,count])=>tag(esc(v)+' · P'+fmt(p*100,1)+' ('+count+')')).join('')).join('')+'</details>';
+ return html+info('Comparamos anúncios da mesma loja e grupo de tratamento, com razão de pesos até 1,25. Cada anúncio entra uma vez por contraste. Ajustamos os demais atributos conhecidos e usamos a mediana das diferenças em log por loja, depois a mediana entre lojas. Mínimo de 5 pares por loja.')+
+ info('Os percentuais são associações entre preços pedidos. Não devem ser somados entre si nem aplicados automaticamente a outra variedade.')
+}
+function axHeading(d){
+ return '<b>'+esc(d.g)+'</b><span>'+fmt(d.n,0)+' anúncios · '+d.shops+(d.shops===1?' loja':' lojas')+' · '+fmt(d.noEne,0)+' fora da Ene2Ese</span>'
+}
+const axMemo=new WeakMap();
+function axBind(m,list){
+ const box=$('axBox'),sel=$('axMode');
+ const view=()=>{
+  if(!box.open||!$('formacao').open||$('hmResult').hidden)return;
+  if(!axMemo.has(m))axMemo.set(m,axData(m,list));
+  const d=axMemo.get(m);
+  $('axHeading').innerHTML=axHeading(d);
+  $('axResult').innerHTML=axView(d,sel.value)+'<p class="axInfo">Análise de toda a variedade no catálogo selecionado, antes dos filtros da sua pedra. Para testar a dependência de uma loja, escolha “Sem Ene2Ese” em Catálogo quando disponível.</p>'
+ };
+ box.ontoggle=sel.onchange=view;
+ $('formacao').ontoggle=()=>{drawEffects();view()};
+ view()
+}
 function bindEffects(m,w,q,p){
  const sel=$('efField'),last=sel.value;
  effectCase={m,w,q,p};
@@ -814,12 +1058,12 @@ window.addEventListener('resize',()=>{cancelAnimationFrame(effectFrame);effectFr
 function baseOptions(){
  const data=usable.filter(r=>r.gem===$('eGem').value);
  const before=$('eBase').value;
- const b=uniq(data.map(r=>r.base));if(b.length>1)b.unshift('ALL');choices('eBase',b,x=>titleBase[x]);
+ const b=uniq(data.map(r=>r.base));if(b.length>1){if(data.some(r=>r.local)&&data.some(r=>!r.local))b.unshift('NOENE');b.unshift('ALL')}choices('eBase',b,x=>titleBase[x]);
  if(b.includes(before))$('eBase').value=before;
  refreshFields()
 }
 function refreshFields(){
- pool=usable.filter(r=>r.gem===$('eGem').value&&($('eBase').value==='ALL'||r.base===$('eBase').value));
+ pool=usable.filter(r=>r.gem===$('eGem').value&&($('eBase').value==='ALL'||($('eBase').value==='NOENE'&&!r.local)||r.base===$('eBase').value));
  for(const [id,[key,blank]] of Object.entries(estFields)){
   const options=facets(pool,key);choices(id,options,pretty,blank);$(id).disabled=options.length===1&&options[0]==='?';
   if($(id).disabled)$(id).options[0].text='Não informada'
@@ -854,7 +1098,8 @@ function estimate(){
  if(graded.some(r=>r.qualities.length))qualityView(graded,grade);
  const matches=raw.filter(keep).sort((a,b)=>Math.abs(a.carats-w)-Math.abs(b.carats-w));
  const s=stats(matches),prediction=hmPredict(m,w,q);
- pricePlot(matches,w,s,raw.filter(r=>!keep(r)));
+ const different=hmDirect(pool,w,[],pct).filter(r=>keep(r)&&!hmProfile(r,q));
+ pricePlot(matches,w,s,raw.filter(r=>!keep(r)),different);
  const scope=[$('eGem').value,ct(w)+' ct',grade&&grade!=='?'?grade:''].filter(Boolean).join(' · ');
  if(prediction)hmShow(m,w,q,prediction,matches,raw);
  else{
@@ -930,16 +1175,18 @@ function interpret(){
 }
 
 let activePlot=null;
-function pricePlot(a,w,s,removed=[]){
+function pricePlot(a,w,s,removed=[],different=[]){
  const zone=$('distribution'),canvas=$('scatter');
  if(!s||!a.length){zone.hidden=true;activePlot=null;return}
- activePlot={a,w,s,removed};zone.hidden=false;
+ activePlot={a,w,s,removed,different};zone.hidden=false;
  const ext=$('showExt');
  $('showExtWrap').hidden=!removed.length;
  $('extraLabel').textContent='Mostrar '+label(removed.length,'anúncio atípico','anúncios atípicos')+' em laranja, fora do cálculo';
- ext.onchange=()=>pricePlot(a,w,s,removed);
- const show=ext.checked&&removed.length,plot=show?a.concat(removed):a;
- const minPlot=show?Math.min(s.min,...removed.map(r=>r.rate)):s.min,maxPlot=show?Math.max(s.max,...removed.map(r=>r.rate)):s.max;
+ $('showNearWrap').hidden=!different.length;
+ $('nearLabel').textContent='Mostrar em azul '+label(different.length,'anúncio','anúncios')+' da mesma faixa de peso fora dos filtros, sem incluir nas estatísticas diretas';
+ ext.onchange=$('showNear').onchange=()=>pricePlot(a,w,s,removed,different);
+ const show=ext.checked&&removed.length,more=$('showNear').checked?different:[],first=show?a.concat(removed):a,plot=first.concat(more);
+ const minPlot=Math.min(s.min,...plot.map(r=>r.rate)),maxPlot=Math.max(s.max,...plot.map(r=>r.rate));
  const W=Math.max(245,canvas.clientWidth),H=W<440?232:259,L=W<390?52:68,R=17,T=36,B=35,X=W-R-L,Y=H-T-B;
  const weights=plot.map(r=>+r.carats),low=Math.min(w,...weights),high=Math.max(w,...weights),span=high-low||w*.08;
  const left=Math.max(0,low-(high===low?.5:.08)*span),right=high+(high===low?.5:.08)*span;
@@ -960,8 +1207,10 @@ function pricePlot(a,w,s,removed=[]){
   art+=txt(x(v),H-12,fmt(v,span<.06?3:span>20?1:2)+(i===ticks-1?' ct':''),i===ticks-1?'end':'middle')
  }
  art+=line(L,T,L,T+Y,'#ccdfdb')+line(L,T+Y,L+X,T+Y,'#ccdfdb')+line(L,y(s.p50),L+X,y(s.p50),'#067d6c','',1.8)+line(x(w),T-8,x(w),T+Y,'#b35816','5 4',1.8);
- const point=r=>(show&&removed.includes(r)?'Atípico · fora do cálculo · ':'')+r.source+' · '+ct(r.carats)+' ct · '+money(r.rate)+'/ct · '+total(r)+' por peça';
- art+=plot.map((r,i)=>'<circle class="'+(i>=a.length?'atypical':'inlier')+'" data-row="'+i+'" cx="'+x(r.carats)+'" cy="'+y(r.rate)+'" r="'+(a.length>95?3.6:5.1)+'" role="button" tabindex="'+(i<24||i>=a.length?0:-1)+'" aria-label="'+esc(point(r))+'"><title>'+esc(point(r))+'</title></circle>').join('');
+ const otherSet=new Set(more);
+ const point=r=>(otherSet.has(r)?'Fora dos filtros · ':show&&removed.includes(r)?'Atípico · fora do cálculo · ':'')+r.source+' · '+ct(r.carats)+' ct · '+money(r.rate)+'/ct · '+total(r)+' por peça';
+ const dots=plot.map((r,i)=>'<circle class="'+(i>=first.length?'different':i>=a.length?'atypical':'inlier')+'" data-row="'+i+'" cx="'+x(r.carats)+'" cy="'+y(r.rate)+'" r="'+(i>=first.length?2.9:a.length>95?3.6:5.1)+'" role="button" tabindex="'+(i<24||(i>=a.length&&i<first.length+5)?0:-1)+'" aria-label="'+esc(point(r))+'"><title>'+esc(point(r))+'</title></circle>');
+ art+=dots.slice(first.length).concat(dots.slice(0,first.length)).join('');
  canvas.innerHTML='<svg role="group" aria-label="Preço por quilate e peso de '+plot.length+' anúncios" viewBox="0 0 '+W+' '+H+'">'+art+'</svg>';
  const info=$('hoverInfo'),key=s.n>=5?'A faixa verde destaca a metade central dos preços.':'Com 3 ou 4 anúncios, os extremos são sensíveis a uma única oferta.';
  info.textContent=key;
@@ -975,7 +1224,7 @@ function pricePlot(a,w,s,removed=[]){
  $('benchmarks').innerHTML='<table><thead><tr><th>'+symbol()+'</th><th>Por ct</th><th>Para '+ct(w)+' ct</th></tr></thead><tbody>'+entries.map(([label,v])=>'<tr class="'+(label==='Mediana'?'med':'')+'"><th scope="row">'+label+'</th><td>'+fmt(v)+'</td><td>'+fmt(v*w)+'</td></tr>').join('')+'</tbody></table><small>Aplicamos cada preço por quilate ao peso informado. Os extremos são referências, sem garantia de venda.</small>'
 }
 let frame;
-window.addEventListener('resize',()=>{cancelAnimationFrame(frame);frame=requestAnimationFrame(()=>{if(activePlot)pricePlot(activePlot.a,activePlot.w,activePlot.s,activePlot.removed)})});
+window.addEventListener('resize',()=>{cancelAnimationFrame(frame);frame=requestAnimationFrame(()=>{if(activePlot)pricePlot(activePlot.a,activePlot.w,activePlot.s,activePlot.removed,activePlot.different)})});
 
 const filters={kind:'gem',quality:'qualities',color:'colors',shop:'source',form:'form',treat:'useGroup',shape:'shapes',cut:'cuts',clarity:'purities',place:'places',state:'state'};
 const fields=[...Object.keys(filters),'weight','search','least','most'];
