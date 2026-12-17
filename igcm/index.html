@@ -32,6 +32,50 @@
 @media(max-width:700px){.rates{gap:7px 10px;margin-top:0;margin-bottom:14px}.rates .note{font-size:12px}.rates label{display:none}.rates select{width:134px;font-size:14px}.rates button{margin-left:auto;font-size:13px}#distribution .key{gap:12px;font-size:12px}.viz{gap:6px}#benchmarks table{font-size:13px}#benchmarks td,#benchmarks th{padding:8px 3px}#benchmarks thead th{font-size:12px}#hoverInfo{margin-top:11px;font-size:13px}.tools.guidefields,.ledger .ledgerfields{grid-template-columns:repeat(2,minmax(0,1fr))}#converter label{min-width:0}#exchanged{font-size:21px}#distribution h3{font-size:17px}.ledger .fields label:nth-child(11){grid-column:auto}.stats .stat:nth-child(odd){padding:0}.ledger .fields label:nth-child(12){grid-column:auto}.ledger .fields .search{grid-column:1/-1}.fields.tools label{align-self:end}.ledger .fields label:nth-child(11){grid-column:auto}}
 #benchmarks{overflow-x:auto}#scatter{width:100%;overflow:hidden}#hoverInfo{overflow-wrap:anywhere}#valuation{min-width:0}.meta br{display:block}.ledger .ledgerfields label{align-self:end}#sheet{overscroll-behavior:contain}#distribution[hidden]{display:none}
 @media(max-width:700px){.meta{display:block}.meta strong{margin-bottom:3px}.stat{line-height:1.3}#estimar .pair,.tools.fields.guidefields,.ledger .ledgerfields{grid-template-columns:repeat(2,minmax(0,1fr))}#converter{gap:10px}#converter select{font-size:14px}.viz{grid-template-columns:minmax(0,1fr)}.focus .bounds span{font-size:15px}}
+
+/* Formação do preço */
+#estimar .estGrid{grid-template-columns:minmax(0,1fr) minmax(325px,34%)}
+#estimar .result{min-width:0;background:linear-gradient(143deg,#103f40 15%,#0d4b49)}
+#valuation .tag{font-size:13px;letter-spacing:.03em;margin-bottom:12px}
+#valuation .big{font-size:clamp(30px,2.8vw,41px);margin:2px 0}
+.hmGauge{margin:20px 6px 12px;height:4px;border-radius:4px;background:#7bd4bf;position:relative}
+.hmGauge::before,.hmGauge::after,.hmGauge i{content:"";position:absolute;top:50%;width:2px;height:12px;background:#a7e7d9;transform:translate(-50%,-50%)}
+.hmGauge::before{left:0}.hmGauge::after{left:100%}.hmGauge i{width:14px;height:14px;background:white;border-radius:50%;border:3px solid #278278;z-index:1}
+.hmEnds{display:flex;gap:8px;justify-content:space-between;flex-wrap:wrap}.hmEnds small,.hmEnds b{display:block}.hmEnds b{font-size:16px;letter-spacing:-.015em}.hmEnds small{font-size:12px;color:#c3e7e2}.hmEnds span:last-child{text-align:right}
+#valuation .hmLegend{font-size:12px;margin-top:10px;padding-bottom:12px;border-bottom:1px solid #ffffff30}
+.hmFlag{display:inline-block;background:#b6eddb;color:#16493f;font-size:12px;padding:3px 9px;font-weight:650;border-radius:5px;margin:12px 0 5px}.hmFlag.hmCaution{background:#fae6be;color:#624213}
+#estimar .formation{margin:20px 0 0;background:#f6faf8;border:1px solid #d4e6e1;border-radius:12px;scroll-margin-top:15px}
+.formation>summary{display:flex;gap:10px;align-items:center;justify-content:space-between;padding:15px 18px;color:var(--sea);list-style:none;border-radius:12px}
+.formation>summary::-webkit-details-marker{display:none}.formation>summary:hover{background:var(--mist)}
+.formation>summary strong{font-size:17px;letter-spacing:-.01em}
+.formation>summary small{display:block;color:var(--muted);font-size:13px;margin-top:2px}
+.hmToggle{display:grid;place-content:center;width:30px;height:30px;border:1px solid #bbd9ce;border-radius:50%;flex-shrink:0}
+.hmToggle::after{content:"+";font-size:21px;line-height:1}.formation[open] .hmToggle::after{content:"−"}
+.hmBody{padding:0 18px 15px}.hmBody .note,#hmNear .note{font-size:13px;line-height:1.45;margin:5px 0}
+#hmGrid{display:grid;grid-template-columns:minmax(0,1.27fr) minmax(0,1fr);gap:32px;padding-top:17px;border-top:1px solid #d6e4dd}
+#hmGrid .over{color:var(--sea)}
+.hmTotal,.hmStep,#hmSupport>div{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:8px 0;font-size:14px}
+.hmTotal{font-weight:600}.hmTotal:last-child{color:var(--sea);border-top:1px solid #cbded9;font-size:16px}
+.hmStep{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(56px,1fr) minmax(90px,auto);border-top:1px solid #dfebe6}
+.hmStep b{text-align:right}.hmTrack{position:relative;height:10px;background:#e1ece7;border-radius:3px}
+.hmTrack::after{content:"";position:absolute;left:50%;height:16px;top:-3px;border-left:1px solid #88a89e}
+.hmTrack i{position:absolute;top:0;bottom:0;border-radius:2px}.hmPlus{left:50%;background:#157568}.hmMinus{right:50%;background:#bc642a}
+#hmSupport>div{padding:5px 0;border-bottom:1px solid #ddeae4;font-size:13px}#hmSupport b{text-align:right;font-weight:600}
+#hmWarnings p{font-size:13px;color:#784b19;margin:7px 0}
+.hmMethod,.hmTest{border-top:1px solid #d6e4dd;padding-top:13px;margin-top:14px}
+.hmMethod{font-size:14px}.hmMethod summary{font-weight:600;color:var(--sea)}.hmMethod p{margin-top:10px}
+.hmTestTop{display:flex;align-items:center;gap:20px;justify-content:space-between}.hmTestTop .btn{flex-shrink:0;margin:0}
+.hmTestTop h3,#hmNear h3{font-size:17px;letter-spacing:-.01em}
+.hmAudit{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:10px 0}.hmAudit div{border:1px solid var(--line);background:#fff;padding:11px;border-radius:9px}
+#hmReport{font-size:14px}#hmReport p{margin-top:4px}
+#hmNear:not([hidden]){display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px 22px;margin-top:22px}
+.hmNearValues{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));flex:1 1 540px;gap:10px}
+.hmNearValues div{border-left:2px solid #c4e0d7;padding-left:14px}
+.hmNearValues b,.hmNearValues small{display:block}.hmNearValues b{font-size:17px}.hmNearValues small{color:var(--muted);font-size:13px}
+#hmGrid,#hmNear,.hmEnds,.hmTotal,.hmStep{overflow-wrap:anywhere}
+@media(max-width:900px){#estimar .estGrid,#hmGrid,.hmAudit{grid-template-columns:minmax(0,1fr);gap:16px}#estimar .result{display:flex;align-items:stretch}.hmTestTop{display:block}.hmTestTop .btn{margin-top:6px}}
+@media(max-width:560px){.formation>summary{padding:13px 11px}.hmBody{padding:0 11px 12px}.hmStep{gap:4px;font-size:13px;grid-template-columns:minmax(0,1.3fr) minmax(42px,.66fr) minmax(62px,auto)}.hmNearValues{grid-template-columns:1fr;gap:8px}.hmNearValues div{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:3px 9px;padding-left:9px}.hmNearValues div small:last-child{width:100%}.hmNearValues b{font-size:15px}.hmEnds b{font-size:15px}.hmTotal:last-child{font-size:14px}#hmSupport b{max-width:54%}}
+
 </style>
 </head>
 <body>
@@ -39,7 +83,7 @@
 <nav aria-label="Seções"><a href="#estimar">Estimar</a><a href="#guia">Guia</a><a href="#anuncios">Anúncios</a><a href="#metodo" id="how">Método</a></nav>
 <button class="btn" id="copy" aria-label="Copiar link do painel"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.5.5l3-3a5 5 0 0 0-7-7l-1.7 1.7M14 11a5 5 0 0 0-7.5-.5l-3 3a5 5 0 0 0 7 7l1.7-1.7"/></svg><span>Copiar link</span></button></div></header>
 <main class="wrap" id="inicio">
-<div class="intro"><div><div class="over">Painel experimental</div><h1>Preços de gemas</h1><p>Consulte preços de varejo por quilate e compare pedras de peso e qualidade semelhantes.</p></div>
+<div class="intro"><div><div class="over">Painel experimental</div><h1>Preços de gemas</h1><p>Estime o preço de uma pedra avulsa pelas suas características e confira os anúncios comparáveis.</p></div>
 <div class="meta" id="meta"></div></div>
 <p id="loading" role="status">Carregando os anúncios…</p><noscript>Ative o JavaScript para consultar o painel.</noscript>
 <div id="main" hidden>
@@ -48,10 +92,10 @@
 <div class="rates"><label for="currency">Exibir preços em</label><select id="currency"><option value="USD">US$ · Dólar</option><option value="BRL">R$ · Real</option><option value="EUR">€ · Euro</option></select><span class="note" id="quote"></span><button type="button" class="link" id="openFx">Converter valor ⇄</button></div>
 <div id="converter" hidden class="tools fields"><label>Valor<input id="amount" value="100" maxlength="14" inputmode="decimal"></label><label>De<select id="from"></select></label><label>Para<select id="to"></select></label><output id="exchanged" aria-live="polite"></output><small id="fxSource"></small></div>
 <section id="estimar" class="box estimate" aria-labelledby="estTitle">
-<div class="head"><div><div class="over">Comparador de preços</div><h2 id="estTitle">Quanto pode valer a sua gema?</h2></div><button type="button" class="link" id="clearEst">Limpar descrição</button></div>
-<p class="note lead">Descreva a pedra ou preencha os campos. A consulta fica no seu navegador.</p>
+<div class="head"><div><div class="over">Estimador de varejo · Experimental</div><h2 id="estTitle">Quanto pode valer a sua gema?</h2></div><button type="button" class="link" id="clearEst">Limpar descrição</button></div>
+<p class="note lead">Informe a gema e o peso para prever o preço. Acrescente as características que conhece. A consulta fica no seu navegador.</p>
 <form id="sentence" autocomplete="off"><label for="query" class="sr">Descrição da gema</label><input id="query" maxlength="240" placeholder="Ex. turmalina verde de 8 ct, AA, oval"><button class="btn dark" type="submit">Interpretar descrição <span aria-hidden="true">↵</span></button></form>
-<div class="examples"><small>Experimente</small><button>Turmalina verde 8 ct AA</button><button>Safira azul 1,5 ct aquecida</button><button>Água-marinha 3 ct</button></div>
+<div class="examples"><small>Experimente</small><button>Turmalina verde 8 ct AA</button><button>Safira azul 1,5 ct aquecida</button><button>Água-marinha 3 ct</button><button>Esmeralda oval 2 ct AA</button></div>
 <p class="note" id="parseInfo" role="status"></p>
 <div class="estGrid">
 <div>
@@ -66,7 +110,32 @@
 <p class="note" id="criteria"></p><div id="byGrade" hidden></div>
 </div>
 <div class="focus result" aria-live="polite"><div id="valuation"></div><button class="btn" id="matches" disabled>Ver comparáveis</button></div>
-</div><section id="distribution" hidden aria-labelledby="distTitle">
+</div>
+<details id="formacao" class="formation">
+ <summary><span><strong>Como se forma o preço</strong><small id="modelBrief">Veja os ajustes por peso e características.</small></span><span class="hmToggle" aria-hidden="true"></span></summary>
+ <div class="hmBody">
+  <div id="hmEmpty"><p class="note">Preencha variedade e peso para calcular a faixa. Os outros campos ajudam a aproximar a previsão do perfil da pedra.</p><button type="button" class="link" id="hmExample">Experimentar com uma esmeralda oval de 2 ct, AA</button></div>
+  <div id="hmResult" hidden>
+   <div id="hmGrid">
+    <div><div class="over" id="hmTitle">Ajustes por quilate</div><div id="hmBars"></div><p class="note" id="hmPath"></p></div>
+    <div><div class="over">Dados da previsão</div><div id="hmSupport"></div><div id="hmWarnings"></div></div>
+   </div>
+   <div class="hmTest"><div class="hmTestTop"><div><h3>Quanto o modelo erra?</h3><p class="note">O teste tenta prever preços conhecidos que ficaram fora do ajuste. Usa a mesma variedade e os filtros escolhidos em diferentes pesos.</p></div><button type="button" class="btn" id="hmCheck">Testar previsões</button></div>
+   <div id="hmReport" role="status" aria-live="polite"></div></div>
+  </div>
+  <details class="hmMethod"><summary>Critérios do modelo e dos preços atípicos</summary>
+   <p>Este protótipo calcula preços pedidos por pedras avulsas. Usa um anúncio por ID, em dólar, e converte a exibição no final. Cada consulta fica no navegador. A amostra pode ter várias ofertas da mesma loja e preços muito diferentes dos de uma venda efetiva.</p>
+   <p><b>Regressão hedônica.</b> O modelo ajusta o logaritmo do preço por quilate em função do logaritmo do peso, com duas inclinações, uma para cada lado da média geométrica ponderada dos pesos. Considera a loja, classe comercial, cor, tratamento, formato, lapidação, pureza e origem declarada, conforme os dados disponíveis. Usa regularização ridge e pesos robustos de Huber. Categorias com menos de duas observações não recebem um coeficiente próprio. As diferenças de classe e dos demais atributos são medidas dentro de cada loja. A, AA e AAA são classes do vendedor.</p>
+   <p><b>Triagem.</b> Com pelo menos cinco ofertas da variedade no catálogo escolhido, calculamos a diferença entre o preço em log e o previsto. Excluímos do cálculo os resíduos abaixo de Q1 − 1,5 × IQR ou acima de Q3 + 1,5 × IQR e ajustamos de novo. IQR é a diferença entre o terceiro e o primeiro quartil. O anúncio continua no catálogo. Com três ou quatro ofertas, a triagem por quartis fica desativada.</p>
+   <p><b>Faixa estimada.</b> O modelo ajusta preços para o peso e para os atributos pedidos. Dá mais peso às ofertas próximas, reduz a influência de lojas grandes e multiplica o peso por 0,25 a cada atributo diferente ou ausente. A faixa vai do percentil ponderado 10 ao 90. A média é aritmética, ponderada e aparada em 10% de cada lado. Esses limites são referências, sem garantia de venda ou de cobertura estatística. A previsão exige três ofertas da variedade após a triagem e pode existir mesmo sem comparáveis diretos.</p>
+   <p><b>Comparáveis diretos.</b> Exigem todos os filtros e a margem de peso selecionada. A margem só muda essa comparação. Os extremos observados e a média simples usam os preços por quilate após a triagem. A coluna por peça aplica o peso informado. A mediana do guia mantém suas próprias regras.</p>
+   <p><b>Limites.</b> Os dados não permitem medir com consistência saturação, tom, qualidade de execução da lapidação ou autenticidade de laudo. Esses fatores não recebem prêmio automático. Uma origem informada pela loja pode não ter confirmação independente.</p>
+   <p>Referências de método e apresentação · <a href="https://research.tilburguniversity.edu/files/77259450/1-s2.0-S1544612312000323-main.pdf" target="_blank" rel="noopener noreferrer">Renneboog e Spaenjers (2012)</a> · <a href="https://www.gemsociety.org/article/gem-pricing-guide-sample/" target="_blank" rel="noopener noreferrer">IGS</a> · <a href="https://gemval.com/" target="_blank" rel="noopener noreferrer">Gemval</a>. Os preços vêm dos anúncios do IGCM.</p>
+  </details>
+ </div>
+</details>
+<div id="hmNear" hidden></div>
+<section id="distribution" hidden aria-labelledby="distTitle">
 <div class="head"><div><h3 id="distTitle">Peso e preço dos comparáveis</h3><p class="note">Selecione um ponto para abrir a ficha da oferta.</p></div><div class="key"><span><i class="dot"></i>Anúncio</span><span><i class="lineW"></i>Sua gema</span><span><i class="lineP"></i>Mediana</span></div></div>
 <div class="viz"><div id="scatter"></div><div id="benchmarks"></div></div>
 <div id="hoverInfo" role="status"></div></section></section>
@@ -100,8 +169,8 @@
 <p><b>Moeda de exibição.</b> O dólar é o padrão. Calculamos as conversões com as últimas cotações de referência disponíveis, identificadas no conversor. Dividimos os preços em reais pela PTAX de venda e usamos as taxas por euro do BCE nas demais conversões. Mantemos o preço da loja na ficha e calculamos as variações na moeda original. A conversão não inclui taxas ou impostos. Ofertas com moeda em dúvida continuam fora da comparação.</p>
 <p><b>Formato e lapidação.</b> Formato descreve o contorno da pedra, como oval ou gota. Lapidação descreve o corte indicado na oferta, como brilhante ou em degraus. O filtro de lapidação mostra os termos identificados, inclusive designações comerciais. Um formato pode ter diferentes lapidações. A falta de informação aparece na ficha.</p>
 <p><b>Qualidade e nomes.</b> A, AA e AAA são classes do vendedor. A pureza aparece à parte. Ausência de classificação não indica qualidade baixa. O filtro de cor reúne famílias de tonalidades e considera as designações da loja. “Sapphire” e “Blue sapphire” aparecem em Safira, mantendo a cor disponível. As variações multicoloridas podem aparecer em mais de uma busca.</p>
-<p><b>Estimativa por descrição.</b> O navegador reconhece termos e preenche os campos. Confira a seleção antes de usar o resultado. Para uma gema avulsa, consideramos os preços por quilate dentro da margem de peso selecionada, com os filtros informados. Os filtros em aberto podem reunir qualidades, cores e tratamentos diferentes. Em buscas por cor única, turmalinas identificadas como bicolores ficam de fora. Não aplicamos adicionais automáticos por tamanho ou raridade.</p>
-<p><b>Como ler o preço.</b> Multiplicamos a mediana por quilate pelo peso informado. Com pelo menos 5 ofertas, indicamos também o intervalo do primeiro ao terceiro quartil. Essa faixa contém a metade central dos preços e não mede a precisão da estimativa. Com 3 ou 4, mostramos os extremos. Com menos de 3, só exibimos os anúncios. O resultado exploratório pode depender de uma única loja. A mediana de mercado segue a triagem do guia. Os anúncios de uma loja podem ter produtos em comum com os de outra.</p>
+<p><b>Estimativa por descrição.</b> O navegador reconhece termos e preenche os campos. Confira a seleção antes de usar o resultado. O modelo trabalha com a variedade inteira do catálogo selecionado. A margem de peso limita apenas os comparáveis diretos. Os filtros em aberto podem reunir qualidades, cores e tratamentos diferentes. Em buscas por cor única, turmalinas identificadas como bicolores ficam fora dos comparáveis diretos. O ajuste por peso vem dos dados.</p>
+<p><b>Como ler o preço.</b> A previsão principal usa uma média ponderada e aparada dos preços ajustados pelo modelo hedônico. A faixa central usa os percentis ponderados 10 e 90. Abra “Como se forma o preço” para ver os critérios e testar a previsão. Nos comparáveis diretos, mostramos a média simples e os extremos observados após a triagem. A mediana de mercado segue a regra do guia. Uma mesma pedra pode ser oferecida em lojas diferentes.</p>
 <p><b>Histórico.</b> Cada identificador conta uma vez na seleção. A variação compara leituras compatíveis da mesma oferta e moeda. No catálogo brasileiro, o histórico automático começa na primeira coleta semanal e considera os últimos 365 dias. O traço indica falta de dados comparáveis.</p></details>
 </div></main>
 <footer class="wrap foot"><span>IGCM Gem Market · Instituto de Gemologia e Ciências Minerais</span><a href="#inicio">Voltar ao início</a></footer>
@@ -306,6 +375,323 @@ function draw(auto=false){
 const estFields={eGrade:['qualities','Todas'],eColor:['colors','Todas'],eTreat:['useGroup','Todos'],eShape:['shapes','Todos'],eCut:['cuts','Todas'],eClarity:['purities','Todas'],eOrigin:['places','Todas']};
 const pretty=x=>x==='?'?'Não informada':trName(x);
 const facets=(list,key)=>{const a=ordered(list.flatMap(r=>r[key]));if(list.some(r=>!r[key]?.length))a.push('?');return a};
+// IGCM · modelo hedônico experimental v1
+const hmKeys=['qualities','colors','useGroup','shapes','cuts','purities','places'];
+const hmLabels=['Classe da loja','Cor','Tratamento','Formato','Lapidação','Pureza','Origem declarada'];
+const hmMin=3;
+function hmValues(r,key){
+ const raw=r[key];
+ return (Array.isArray(raw)?raw:[raw]).filter(x=>x&&!['?','--','A confirmar','unspecified','Não informada','Não informado'].includes(x))
+}
+function hmWeights(list){
+ const counts=new Map();
+ for(const x of list)counts.set(x.source,1+(counts.get(x.source)||0));
+ const a=list.map(x=>1/Math.sqrt(counts.get(x.source)));
+ const sum=a.reduce((s,x)=>s+x,0);
+ return a.map(x=>x/sum)
+}
+// Cholesky on a penalized positive definite normal matrix.
+function hmSolve(X,y,a,lambda){
+ const p=lambda.length,L=Array.from({length:p},()=>new Float64Array(p)),b=new Float64Array(p);
+ for(let i=0;i<p;i++)L[i][i]=lambda[i];
+ for(let k=0;k<X.length;k++){
+  const x=X[k];
+  for(let i=0;i<p;i++)if(x[i]){
+   const c=a[k]*x[i];b[i]+=c*y[k];
+   for(let j=0;j<=i;j++)L[i][j]+=c*x[j]
+  }
+ }
+ for(let i=0;i<p;i++){
+  for(let j=0;j<=i;j++){
+   let s=L[i][j];
+   for(let t=0;t<j;t++)s-=L[i][t]*L[j][t];
+   L[i][j]=i===j?Math.sqrt(s):s/L[j][j]
+  }
+  for(let j=0;j<i;j++)b[i]-=L[i][j]*b[j];
+  b[i]/=L[i][i]
+ }
+ for(let i=p-1;i>=0;i--){
+  for(let j=i+1;j<p;j++)b[i]-=L[j][i]*b[j];
+  b[i]/=L[i][i]
+ }
+ return b
+}
+function hmFit(list){
+ const n=list.length;
+ if(n<hmMin||list.some(r=>!r.active||r.gem!==list[0].gem||!(+r.carats>0&&Number.isFinite(r.usd)&&r.usd>0))||new Set(list.map(r=>r.listing_id)).size!==n)return null;
+ const weights=hmWeights(list),logW=list.map(r=>Math.log(+r.carats)),ref=logW.reduce((s,v,i)=>s+weights[i]*v,0);
+ const stores=uniq(list.map(r=>r.source)).sort(),offset=3+stores.length;
+ const lambda=[0,2,6,...stores.map(()=>3)],colGroups=[];
+ const cats=hmKeys.map((key,k)=>{
+  const values=list.map(r=>hmValues(r,key)),counts=new Map(),cols=new Map();
+  for(const a of values)for(const v of a)counts.set(v,1+(counts.get(v)||0));
+  for(const v of [...counts.keys()].sort())if(counts.get(v)>=2){cols.set(v,lambda.length);lambda.push(5);colGroups.push(k)}
+  const mean=new Map();
+  for(let i=0;i<n;i++){
+   const src=list[i].source,a=values[i].filter(v=>cols.has(v));
+   values[i]=a;
+   if(!a.length)continue;
+   if(!mean.has(src))mean.set(src,{count:0,total:new Map()});
+   const m=mean.get(src);m.count++;
+   for(const v of a)m.total.set(v,(m.total.get(v)||0)+1/a.length)
+  }
+  return {cols,mean,values}
+ });
+ const X=list.map((r,i)=>{
+  const x=new Float64Array(lambda.length),z=logW[i]-ref;
+  x[0]=1;x[1]=z;x[2]=Math.max(z,0);x[3+stores.indexOf(r.source)]=1;
+  // Center known descriptions within store. An absent label adds no premium.
+  for(const {cols,mean,values} of cats){
+   const selected=values[i];
+   if(!selected.length)continue;
+   const m=mean.get(r.source);
+   for(const [v,total] of m.total)x[cols.get(v)]=-total/m.count;
+   for(const v of selected)x[cols.get(v)]+=1/selected.length
+  }
+  return x
+ });
+ const y=list.map(r=>Math.log(r.usd)),init=weights.map(w=>w*n);
+ let a=init,b;
+ for(let round=0;round<5;round++){
+  b=hmSolve(X,y,a,lambda);
+  if(round===4)break;
+  a=X.map((x,i)=>{
+   let d=y[i];
+   for(let j=0;j<x.length;j++)d-=b[j]*x[j];
+   return init[i]*Math.min(1,Math.LN2/Math.max(1e-9,Math.abs(d)))
+  })
+ }
+ if(b.some(v=>!Number.isFinite(v)))return null;
+ const sellerMean=weights.reduce((s,w,i)=>s+w*b[3+stores.indexOf(list[i].source)],0);
+ const baseLog=b[0]+sellerMean,parts=new Map();
+ for(let i=0;i<n;i++){
+  const r=list[i],v=new Float64Array(hmKeys.length+1);
+  v[0]=b[3+stores.indexOf(r.source)]-sellerMean;
+  for(let j=offset;j<b.length;j++)v[1+colGroups[j-offset]]+=X[i][j]*b[j];
+  parts.set(r.listing_id,v)
+ }
+ return {n,stores,refCT:Math.exp(ref),baseLog,parts,slopes:[b[1],b[1]+b[2]]}
+}
+function hmCurve(f,w){
+ const z=Math.log(w/f.refCT);
+ return z*f.slopes[+(z>0)]
+}
+function hmFence(a){
+ if(a.length<5)return ()=>true;
+ const s=a.slice().sort(byNum);
+ const q=p=>{const i=(s.length-1)*p,j=Math.floor(i);return s[j]+(i-j)*(s[j+1]-s[j])};
+ const l=q(.25),u=q(.75),r=1.5*(u-l);
+ return v=>v>=l-r-1e-9&&v<=u+r+1e-9
+}
+function hmTrain(list){
+ const pre=hmFit(list);
+ if(!pre)return null;
+ const residual=list.map(r=>Math.log(r.usd)-pre.baseLog-hmCurve(pre,r.carats)-pre.parts.get(r.listing_id).reduce((a,b)=>a+b,0));
+ const keep=hmFence(residual),clean=list.filter((r,i)=>keep(residual[i]));
+ const fit=clean.length===list.length?pre:hmFit(clean);
+ if(!fit)return null;
+ const weights=hmWeights(clean),effects=hmKeys.map(()=>new Map());
+ const points=clean.map((r,i)=>{
+  const parts=fit.parts.get(r.listing_id);
+  hmKeys.forEach((key,k)=>{
+   for(const label of hmValues(r,key)){
+    const e=effects[k].get(label)||{sum:0,mass:0,n:0};
+    e.mass+=weights[i];e.sum+=weights[i]*parts[k+1];e.n++;effects[k].set(label,e)
+   }
+  });
+  return {r,parts,weight:weights[i],size:hmCurve(fit,r.carats)}
+ });
+ const sizes=clean.map(r=>+r.carats);
+ return {fit,effects,points,min:Math.min(...sizes),max:Math.max(...sizes),total:list.length,removed:list.length-clean.length}
+}
+function hmMatch(r,q,k){
+ const key=hmKeys[k],v=q[k];
+ return fits(r,key,v)&&!(key==='colors'&&r.gem==='Turmalina'&&v&&v!=='Bicolor'&&r.colors.includes('Bicolor'))
+}
+function hmProfile(r,q){
+ for(let k=0;k<q.length;k++)if(q[k]&&!hmMatch(r,q,k))return false;
+ return true
+}
+function hmDirect(list,w,q,pct){
+ const lo=w*(1-pct/100),hi=w*(1+pct/100);
+ return list.filter(r=>r.carats>=lo-1e-9&&r.carats<=hi+1e-9&&hmProfile(r,q))
+}
+function hmPredict(m,w,q){
+ if(!m||!Number.isFinite(w)||w<=0)return null;
+ const x=Math.max(m.min,Math.min(m.max,w)),size=hmCurve(m.fit,x),selected=[],support=[];
+ for(let k=0;k<q.length;k++)if(q[k]){
+  const e=m.effects[k].get(q[k]);
+  selected.push([k,e?.n>=2?e.sum/e.mass:null]);
+  support.push([k,e?.n||0])
+ }
+ const dist=[];
+ for(const {r,parts,weight,size:old} of m.points){
+  const ratio=Math.min(+r.carats/x,x/r.carats);
+  let mass=weight*ratio*ratio,log=size-old;
+  const d=[log];
+  for(const [k,target] of selected){
+   const match=hmMatch(r,q,k);
+   if(!match)mass*=.25;
+   const v=match||target===null?0:target-parts[k+1];
+   d.push(v);log+=v
+  }
+  const value=r.usd*Math.exp(log);
+  if(!Number.isFinite(value)||value<=0)return null;
+  dist.push({r,value,mass,d,log})
+ }
+ dist.sort((a,b)=>a.value-b.value);
+ const total=dist.reduce((s,t)=>s+t.mass,0);
+ if(!(total>0))return null;
+ // Exact weighted 10% trimmed mean with fractional weights at the boundaries.
+ const delta=[0,...selected.map(()=>0)],shares=new Map();
+ let at=0,base=0,mean=0,min=Infinity,max=0,sq=0,used=0;
+ for(const t of dist){
+  const end=at+t.mass/total,frac=(Math.min(end,.9)-Math.max(at,.1))/.8;
+  at=end;
+  if(frac<1e-12)continue;
+  min=Math.min(min,t.value);max=Math.max(max,t.value);
+  base+=frac*t.r.usd;mean+=frac*t.value;sq+=frac**2;used++;
+  shares.set(t.r.source,(shares.get(t.r.source)||0)+frac);
+  const scale=frac*t.r.usd*(Math.abs(t.log)<1e-10?1:Math.expm1(t.log)/t.log);
+  for(let j=0;j<t.d.length;j++)delta[j]+=scale*t.d[j]
+ }
+ if(!used||!Number.isFinite(mean*w))return null;
+ const lead=[...shares.entries()].sort((a,b)=>b[1]-a[1])[0];
+ return {min,mean:Math.max(min,Math.min(max,mean)),max,base,delta,support,used,lead,stores:shares.size,eff:1/sq,edge:x!==w}
+}
+// Fim do modelo hedônico
+
+// Verificação do modelo hedônico
+function hmMedian(a){
+ if(!a.length)return null;
+ const s=a.slice().sort(byNum),i=s.length>>1;
+ return s.length%2?s[i]:(s[i-1]+s[i])/2
+}
+function hmFold(r){return parseInt(r.listing_id.slice(-8),16)%5}
+function hmCheckOne(f,train,t,q,pct){
+ const w=+t.carats,p=hmPredict(f,w,q);
+ if(!p)return null;
+ const near=hmDirect(train,w,q,pct);
+ const median=near.length>=3?hmMedian(near.map(r=>r.usd)):null;
+ return {model:Math.abs(p.mean/t.usd-1),simple:median===null?null:Math.abs(median/t.usd-1),
+         inside:t.usd>=p.min&&t.usd<=p.max,near:near.length,shop:t.source,edge:p.edge}
+}
+function hmSummary(errors){
+ const n=errors.length,paired=errors.filter(x=>x.simple!==null);
+ return {n,model:hmMedian(errors.map(e=>e.model)),matched:paired.length,
+  paired:hmMedian(paired.map(e=>e.model)),simple:hmMedian(paired.map(e=>e.simple)),
+  coverage:n?errors.filter(e=>e.inside).length/n:null,shops:uniq(errors.map(e=>e.shop)).length}
+}
+// Fim da verificação do modelo
+
+let hmCache=null,hmGeneration=0;
+function resetHedonic(){
+ hmGeneration++;
+ $('hmNear').hidden=true;$('hmResult').hidden=true;$('hmEmpty').hidden=false;
+ $('hmReport').textContent='';$('hmCheck').disabled=false;$('hmCheck').onclick=null;
+ $('modelBrief').textContent='Veja os ajustes por peso e características.';
+ $('hmExample').hidden=!usable.some(r=>r.gem==='Esmeralda'&&r.qualities.includes('AA')&&r.shapes.includes('Oval'));
+ $('hmExample').onclick=hmExample
+}
+function hmExample(){
+ $('query').value='Esmeralda oval 2 ct AA';interpret();$('formacao').open=true;
+ $('estimar').scrollIntoView()
+}
+function hmGet(list){
+ if(hmCache?.list!==list)hmCache={list,model:hmTrain(list)};
+ return hmCache.model
+}
+function hmFactors(model,w,q,p){
+ const start=hmPredict(model,w,[]),steps=[['Ajuste de peso',start.mean-start.base]];
+ let last=start.mean;
+ const inputs=[];
+ for(const [k,n] of p.support){
+  inputs[k]=q[k];
+  const result=hmPredict(model,w,inputs);
+  const value=pretty(q[k]);
+  steps.push([hmLabels[k]+' · '+value,result.mean-last]);
+  last=result.mean
+ }
+ const fxRate=factor[display],high=Math.max(.00001,...steps.map(x=>Math.abs(x[1])));
+ const row=(name,v)=>'<div class="hmTotal"><span>'+name+'</span><b>'+money(v*fxRate)+'</b></div>';
+ $('hmTitle').textContent='Formação do preço · '+symbol()+'/ct';
+ $('hmBars').innerHTML=row('Base ponderada',start.base)+steps.map(([name,v])=>{
+  const amount=Math.abs(v*fxRate),sign=amount<.005?'':v<0?'−':'+';
+  return '<div class="hmStep"><span>'+esc(name)+'</span><span class="hmTrack"><i class="'+(v<0?'hmMinus':'hmPlus')+'" style="width:'+Math.min(50,50*Math.abs(v)/high).toFixed(3)+'%"></i></span><b>'+sign+fmt(amount)+'</b></div>'
+ }).join('')+row('Média estimada',p.mean);
+ $('hmPath').textContent='A base reúne preços originais ponderados pela proximidade do peso e pela loja. Cada linha acrescenta um filtro e recalcula a média. A ordem afeta a divisão dos ajustes, sem mudar o total. Os ajustes incluem mudanças na composição da amostra.'
+}
+function hmShow(m,w,q,p,near,raw){
+ const displayRate=factor[display],cash=x=>money(x*displayRate),piece=x=>cash(x*w);
+ const g=pool[0].gem,scarce=near.length<3||p.eff<5||m.fit.n<12,limited=scarce||p.stores===1||p.edge||p.lead[1]>.75;
+ const badge=p.edge?'Fora da faixa de peso':scarce?'Poucos comparáveis':p.stores===1?'Uma loja':p.lead[1]>.75?'Amostra concentrada':'Modelo em teste';
+ const pct=(p.mean-p.min)/(p.max-p.min||1);
+ const qWarn=p.support.filter(([,n])=>n<2).map(([k])=>hmLabels[k].toLowerCase());
+ const summary=near.length?counted(near)+' com os filtros e a margem de peso.':'Sem comparáveis diretos. A previsão usa outras ofertas da variedade.';
+ $('valuation').innerHTML='<div class="tag">'+esc(g)+' · '+ct(w)+' ct</div><p>Média estimada da peça</p><div class="big" id="hmMean">'+piece(p.mean)+'</div><p>'+cash(p.mean)+'/ct · média aparada</p>'+
+ '<div class="hmGauge" aria-hidden="true"><i style="left:'+Math.max(0,Math.min(100,p.max===p.min?50:pct*100)).toFixed(2)+'%"></i></div>'+
+ '<div class="hmEnds"><span><small>Mínimo estimado</small><b id="hmLow">'+piece(p.min)+'</b><small>'+cash(p.min)+'/ct</small></span><span><small>Máximo estimado</small><b id="hmHigh">'+piece(p.max)+'</b><small>'+cash(p.max)+'/ct</small></span></div>'+
+ '<p class="hmLegend">Faixa central de 80% dos preços ajustados</p><div class="hmFlag'+(limited?' hmCaution':'')+'">'+badge+'</div><p>'+summary+'</p>'+
+ (p.edge?'<p class="caution">O preço por ct foi mantido no limite de peso mais próximo.</p>':'')+
+ (m.total<5?'<p class="caution">Menos de 5 anúncios. Não há triagem confiável de preços atípicos.</p>':'')+
+ (qWarn.length?'<p class="caution">Sem ajuste próprio para '+esc(qWarn.join(', '))+'.</p>':'');
+ $('hmEmpty').hidden=true;$('hmResult').hidden=false;
+ $('modelBrief').textContent=fmt(m.fit.n,0)+' anúncios no modelo · '+label(m.removed,'atípico excluído','atípicos excluídos')+' · ver ajustes e testar';
+ hmFactors(m,w,q,p);
+ const facts=[['Variedade no catálogo',label(m.total,'anúncio','anúncios')],['Preços atípicos excluídos',fmt(m.removed,0)],['Após a triagem',label(m.fit.n,'anúncio','anúncios')],['Pesos observados',ct(m.min)+' a '+ct(m.max)+' ct'],['Comparáveis diretos',fmt(near.length,0)+' de '+fmt(raw.length,0)],['Lojas na faixa central',fmt(p.stores,0)],['Maior participação',p.lead[0]+' · '+fmt(p.lead[1]*100,0)+'%']];
+ $('hmSupport').innerHTML=facts.map(([a,b])=>'<div><span>'+esc(a)+'</span><b>'+esc(b)+'</b></div>').join('');
+ const warnings=[];
+ if(m.total<5)warnings.push('Menos de cinco anúncios. Não foi possível identificar extremos por quartis.');
+ if(scarce)warnings.push('Amostra limitada. A combinação tem pouco apoio nos anúncios e pode reunir qualidades diferentes.');
+ if(p.edge)warnings.push('Extrapolação de peso. Confira pedras maiores ou menores individualmente.');
+ if(p.stores===1||p.lead[1]>.75)warnings.push('Uma loja domina a estimativa. O resultado pode refletir a política de preços desse vendedor.');
+ if(qWarn.length)warnings.push('Atributos sem dados suficientes só influenciam a semelhança entre as ofertas.');
+ $('hmWarnings').innerHTML=warnings.map(s=>'<p>'+s+'</p>').join('');
+ const list=pool,gen=hmGeneration;
+ $('hmCheck').onclick=()=>hmValidate(list,q,Number($('tolerance').value),gen)
+}
+function hmObserved(m,w,raw,near,s){
+ const n=near.length,el=$('hmNear'),delta=raw.length-n;
+ el.hidden=false;
+ const mean=n?near.reduce((a,r)=>a+r.rate,0)/n:0;
+ const amounts=near.map(r=>r.rate),units=n?[Math.min(...amounts),mean,Math.max(...amounts)]:[];
+ const titles=['Mínimo','Média simples','Máximo'];
+ el.innerHTML='<div class="hmNearIntro"><h3>Comparáveis diretos</h3><p class="note">'+counted(near)+(delta?' · '+label(delta,'atípico excluído','atípicos excluídos'):'')+'</p><p class="note">'+(s?'Mediana de '+money(s.p50)+'/ct':n?'Mediana a partir de 3 ofertas.':'Nenhuma oferta passou por todos os filtros.')+'</p></div>'+
+ (n?'<div class="hmNearValues">'+units.map((u,i)=>'<div><small>'+titles[i]+' por ct</small><b>'+money(u)+'</b><small>'+money(u*w)+' para '+ct(w)+' ct</small></div>').join('')+'</div>':'')+
+ (delta?'<button type="button" class="link" id="hmRemoved">Ver anúncios atípicos</button>':'');
+ if(delta)$('hmRemoved').onclick=()=>pin(raw.filter(r=>!m.fit.parts.has(r.listing_id)),'Anúncios atípicos fora da previsão')
+}
+async function hmValidate(list,q,pct,generation){
+ const out=$('hmReport'),btn=$('hmCheck'),pause=()=>new Promise(resolve=>setTimeout(resolve,12));
+ btn.disabled=true;out.textContent='Separando os anúncios de teste…';
+ const chosen=list.filter(r=>hmProfile(r,q));
+ const test=chosen.slice().sort((a,b)=>a.listing_id.localeCompare(b.listing_id)).slice(0,240);
+ const lines=[];
+ try{
+  for(const byShop of [false,true]){
+   const key=byShop?r=>r.source:hmFold;
+   const groups=uniq(test.map(key)),errors=[];
+   for(const v of groups){
+    await pause();if(generation!==hmGeneration)return;
+    out.textContent=byShop?'Testando sem uma loja por vez…':'Prevendo anúncios fora do treino…';
+    const train=list.filter(r=>key(r)!==v),f=hmTrain(train);
+    if(!f)continue;
+    for(const r of test.filter(t=>key(t)===v)){
+     const e=hmCheckOne(f,train,r,q,pct);
+     if(e)errors.push(e)
+    }
+   }
+   const b=hmSummary(errors),per=p=>fmt(p*100,1)+'%';
+   let msg=b.n<5?'Sem dados suficientes para este teste.':'Erro percentual absoluto mediano de <b>'+per(b.model)+'</b> em '+label(b.n,'anúncio','anúncios')+'. A faixa incluiu '+per(b.coverage)+' dos preços observados.';
+   if(b.matched>=5)msg+=' Nos '+b.matched+' casos com pelo menos 3 comparáveis, o modelo teve erro de '+per(b.paired)+' e a mediana simples, de '+per(b.simple)+'.';
+   lines.push('<div><b>'+(byShop?'Loja fora do treino':'Anúncios fora do treino')+'</b><p>'+msg+'</p></div>')
+  }
+  out.innerHTML='<div class="hmAudit">'+lines.join('')+'</div><p class="note">Teste em até 240 anúncios por perfil, com divisão em cinco grupos por ID ou retirada de uma loja por vez. Cada rodada refaz a triagem usando só o treino. A mediana de referência usa a margem de peso original, antes da triagem do modelo. Quanto menor o erro, melhor. Os preços são de vitrine.</p>'
+ }catch{
+  if(generation===hmGeneration)out.textContent='Não foi possível concluir o teste.'
+ }finally{if(generation===hmGeneration)btn.disabled=false}
+}
+
 function baseOptions(){
  const data=usable.filter(r=>r.gem===$('eGem').value);
  const before=$('eBase').value;
@@ -331,44 +717,34 @@ function qualityView(a,grade){
  node.querySelectorAll('button').forEach(btn=>btn.onclick=()=>{$('eGrade').value=grade===btn.dataset.grade?'':btn.dataset.grade;$('eGrade').onchange()})
 }
 function estimate(){
- $('byGrade').hidden=true;pricePlot([],0,null);
+ resetHedonic();$('byGrade').hidden=true;pricePlot([],0,null);
  const w=parse($('eWeight').value),pct=Number($('tolerance').value),cur=symbol(),v=$('valuation');
  const grade=$('eGrade').value;
  $('criteria').textContent=(pool.some(r=>r.qualities.length)?'A, AA e AAA são classes da Ene2Ese. ':'Sem classificação comercial nesta seleção. ')+
  'Campos sem filtro podem misturar qualidades e tratamentos.';
  $('matches').disabled=true; $('matches').textContent='Ver comparáveis';
  if(!w||w<0||!pool.length){
-  v.innerHTML='<div class="tag">Estimativa por peça</div><h3>'+(pool.length?'Informe o peso':'Escolha uma gema')+'</h3><p>'+(pool.length?'A busca começa com peças até '+pct+'% mais leves ou mais pesadas.':'Selecione uma variedade e o peso em quilates.')+'</p>';return
+  v.innerHTML='<div class="tag">Previsão por peça</div><h3>'+(pool.length?'Informe o peso':'Escolha uma gema')+'</h3><p>'+(pool.length?'O modelo estima o mínimo, a média e o máximo mesmo com poucos comparáveis diretos.':'Preencha as características para estimar a média e a faixa de preços.')+'</p>';return
  }
  const lo=w*(1-pct/100),hi=w*(1+pct/100);
- const comparison=pool.filter(r=>r.carats>=lo-1e-9&&r.carats<=hi+1e-9&&Object.entries(estFields).every(([id,[key]])=>id==='eGrade'||fits(r,key,$(id).value))&&
-  !(r.gem==='Turmalina'&&$('eColor').value&&$('eColor').value!=='Bicolor'&&r.colors.includes('Bicolor')));
- if(comparison.some(r=>r.qualities.length))qualityView(comparison,grade);
- let matches=comparison.filter(r=>fits(r,'qualities',grade));
- matches.sort((a,b)=>Math.abs(a.carats-w)-Math.abs(b.carats-w));
- const s=stats(matches),min=Math.min(...matches.map(r=>+r.carats)),max=Math.max(...matches.map(r=>+r.carats));
+ const q=Object.keys(estFields).map(id=>$(id).value),m=hmGet(pool);
+ const comparison=hmDirect(pool,w,['',...q.slice(1)],pct);
+ const raw=comparison.filter(r=>fits(r,'qualities',grade));
+ const keep=r=>!m||m.fit.parts.has(r.listing_id);
+ const graded=comparison.filter(keep);
+ if(graded.some(r=>r.qualities.length))qualityView(graded,grade);
+ const matches=raw.filter(keep).sort((a,b)=>Math.abs(a.carats-w)-Math.abs(b.carats-w));
+ const s=stats(matches),prediction=hmPredict(m,w,q);
  pricePlot(matches,w,s);
  const scope=[$('eGem').value,ct(w)+' ct',grade&&grade!=='?'?grade:''].filter(Boolean).join(' · ');
- const gap=w>max?'Todos os comparáveis são menores. A projeção não inclui prêmio por tamanho.':w<min?'Todos os comparáveis são maiores. A projeção extrapola os pesos disponíveis.':'';
- const count=counted(matches);
- let html='<div class="tag">'+esc(scope)+'</div>';
- if(s){
-  html+='<p>'+(gap?'Projeção fora da amostra':'Estimativa exploratória')+'</p><div class="big">'+cur+' '+fmt(s.p50*w)+'</div><p>Mediana de '+cur+' '+fmt(s.p50)+'/ct</p><div class="bounds"><span><small>Mínimo para a peça</small>'+money(s.min*w)+'</span><span><small>Máximo para a peça</small>'+money(s.max*w)+'</span></div>'+(s.n>=5?'<p>'+prettyRange({...s,p25:s.p25*w,p75:s.p75*w},cur)+' por peça</p>':'');
- }else{
-  html+='<h3>'+(!matches.length?'Sem correspondência':'Amostra pequena')+'</h3><p>São necessárias 3 ofertas para estimar. Confira os filtros ou ajuste a margem de peso.</p>'
+ if(prediction)hmShow(m,w,q,prediction,matches,raw);
+ else{
+  v.innerHTML='<div class="tag">'+esc(scope)+'</div><h3>Base insuficiente</h3><p>A previsão requer ao menos três ofertas da variedade no catálogo escolhido. Tente reunir os catálogos.</p>';
+  $('modelBrief').textContent='Sem ajuste para esta base. Veja os critérios.';
  }
- html+='<p>'+count+(matches.length?' · '+ct(min)+' a '+ct(max)+' ct':'')+'</p>';
- if(s&&gap)html+='<p class="caution">'+gap+'</p>';
- if(s&&uniq(matches.map(r=>r.source)).length===1)html+='<p class="caution">Uma única loja. Referência restrita a esse catálogo.</p>';
- if(s&&uniq(matches.map(r=>r.group)).length>1)html+='<p class="caution">Inclui tratamentos diferentes.</p>';
- if(s&&uniq(matches.map(r=>r.source)).length>1){
- const counts=new Map();for(const r of matches)counts.set(r.source,(counts.get(r.source)||0)+1);
- const first=[...counts.entries()].sort((x,y)=>y[1]-x[1])[0];
- if(first[1]>matches.length*.6)html+='<p class="caution">'+esc(first[0])+' concentra '+fmt(first[1]*100/matches.length,0)+'% das ofertas.</p>';
- }
- v.innerHTML=html;
- $('criteria').textContent+=' Busca de '+ct(lo)+' a '+ct(hi)+' ct (± '+pct+'%).';
- $('matches').textContent='Ver '+label(matches.length,'comparável','comparáveis');
+ hmObserved(m,w,raw,matches,s);
+ $('criteria').textContent+=' A margem de ±'+pct+'% vale para os comparáveis diretos ('+ct(lo)+' a '+ct(hi)+' ct).';
+ $('matches').textContent=matches.length?'Ver '+label(matches.length,'comparável direto','comparáveis diretos'):'Sem comparáveis diretos';
  $('matches').disabled=!matches.length;
  $('matches').onclick=()=>pin(matches,'Comparáveis de '+scope)
 }
@@ -418,7 +794,14 @@ function interpret(){
  if(s.includes('sem oleo'))missing.push('sem óleo');
  if(missing.length){
   $('valuation').innerHTML='<div class="tag">Sem estimativa automática</div><h3>Confira os filtros</h3><p>Não há correspondência para '+esc(missing.join(', '))+'.</p>';
-  return say('Para evitar uma comparação mais ampla sem sua confirmação, o peso ficou em aberto. Reveja os campos antes de digitá-lo.')
+  say('Alguns atributos não estão disponíveis. Confira os filtros antes de estimar.');
+  if(w&&parse(w)>0){
+   const use=document.createElement('button');use.className='link';use.type='button';
+   use.textContent='Usar só os campos reconhecidos';
+   use.onclick=()=>{$('eWeight').value=w;$('query').value='';say('Não considerados — '+missing.join(', ')+'.');estimate()};
+   $('parseInfo').append(' ',use)
+  }
+  return
  }
  $('eWeight').value=w;estimate();
  let note='Filtros reconhecidos — '+found.join(' · ')+(w?' · '+w+' ct':'')+'. Confira os campos.'+(w?'':' Falta o peso em ct.');
@@ -463,7 +846,7 @@ function pricePlot(a,w,s){
   el.onblur=el.onmouseleave=()=>info.textContent=key;
   el.onclick=()=>details(r);el.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();details(r)}}
  });
- const entries=[['Mínimo',s.min],...(s.n>=5?[['1º quartil',s.p25]]:[]),['Mediana',s.p50],...(s.n>=5?[['3º quartil',s.p75]]:[]),['Máximo',s.max]];
+ const entries=[['Mínimo',s.min],['Média simples',a.reduce((sum,r)=>sum+r.rate,0)/a.length],...(s.n>=5?[['1º quartil',s.p25]]:[]),['Mediana',s.p50],...(s.n>=5?[['3º quartil',s.p75]]:[]),['Máximo',s.max]];
  $('benchmarks').innerHTML='<table><thead><tr><th>'+symbol()+'</th><th>Por ct</th><th>Para '+ct(w)+' ct</th></tr></thead><tbody>'+entries.map(([label,v])=>'<tr class="'+(label==='Mediana'?'med':'')+'"><th scope="row">'+label+'</th><td>'+fmt(v)+'</td><td>'+fmt(v*w)+'</td></tr>').join('')+'</tbody></table><small>Aplicamos cada preço por quilate ao peso informado. Os extremos são referências, sem garantia de venda.</small>'
 }
 let frame;
@@ -538,6 +921,7 @@ function start(data,extra,ret){
  if(id==='eGem')baseOptions();if(id==='eBase')refreshFields();estimate()
  };
  cleanEst();setGuide();filter();$('main').hidden=false;$('loading').hidden=true;
+ if(location.hash==='#formacao'){$('formacao').open=true;$('formacao').scrollIntoView()}
  if(location.hash==='#metodo')$('metodo').open=true;
  if(['#guia','#anuncios','#metodo','#estimar'].includes(location.hash))$(location.hash.slice(1)).scrollIntoView()
 }
