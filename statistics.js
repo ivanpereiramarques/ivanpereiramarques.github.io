@@ -33,16 +33,24 @@ try {
 let snapshot;
 const latest = 'https://raw.githubusercontent.com/ivanpereiramarques/ivanpereiramarques.github.io/codex/statistics-data/statistics.json?v=537460a8';
 
-async function loadSnapshot() {
-  for (const url of [latest, 'statistics.json']) {
-    try {
-      const response = await fetch(url, {signal: AbortSignal.timeout(8000)});
-      if (!response.ok) continue;
-      const data = await response.json();
-      if (data.projects && Number.isFinite(Date.parse(data.updated))) return data;
-    } catch { /* Use the dated copy shipped with the website if the live source fails. */ }
-  }
+async function fetchSnapshot(url) {
+  try {
+    const response = await fetch(url, {cache: 'no-cache', signal: AbortSignal.timeout(8000)});
+    if (!response.ok) return null;
+    const data = await response.json();
+    if (data.projects && Number.isFinite(Date.parse(data.updated))) return data;
+  } catch { /* The other copy may still be available. */ }
   return null;
+}
+
+async function loadSnapshot() {
+  // A cached response from GitHub may predate the copy published with the site.
+  const [live, bundled] = await Promise.all([
+    fetchSnapshot(latest),
+    fetchSnapshot('statistics.json?v=d3f291bc')
+  ]);
+  if (!live || !bundled) return live || bundled;
+  return Date.parse(live.updated) >= Date.parse(bundled.updated) ? live : bundled;
 }
 
 const columns = [
