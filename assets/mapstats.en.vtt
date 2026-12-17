@@ -1,0 +1,63 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:04.900 line:87% align:center
+Group polygons by geologic unit
+and select four raster bands.
+
+00:00:04.900 --> 00:00:07.800 line:87% align:center
+Calculate statistics for each unit.
+
+00:00:07.800 --> 00:00:13.000 line:87% align:center
+Each box spans the middle 50%
+of potassium values in one unit.
+
+00:00:13.000 --> 00:00:17.400 line:87% align:center
+Select an outlier. The red cross
+marks its location on the map.
+
+00:00:17.400 --> 00:00:22.600 line:87% align:center
+Compare the four bands
+within the same unit.
+
+00:00:22.600 --> 00:00:26.900 line:87% align:center
+Use one unit as a reference
+to set a range for each band.
+
+00:00:26.900 --> 00:00:29.300 line:87% align:center
+Find areas that match all four ranges.
+
+00:00:29.300 --> 00:00:33.400 line:87% align:center
+Orange outlines show the matching areas.
+
+00:00:33.400 --> 00:00:37.100 line:87% align:center
+Narrow each range
+to the middle 50% of values.
+
+00:00:37.100 --> 00:00:40.700 line:87% align:center
+Fewer locations fall
+within all four ranges.
+
+00:00:40.700 --> 00:00:46.400 line:87% align:center
+Select a histogram bar to locate
+that range of values on the map.
+
+00:00:46.400 --> 00:00:52.000 line:87% align:center
+Select another bar to highlight
+a different set of locations.
+
+00:00:52.000 --> 00:00:57.900 line:87% align:center
+The strongest correlation here
+is between eTh and CT (0.965).
+
+00:00:57.900 --> 00:01:02.300 line:87% align:center
+Each point pairs two readings
+from the same location.
+
+00:01:02.300 --> 00:01:07.200 line:87% align:center
+The box selects 47,992 readings.
+The map shows a sample.
+
+00:01:07.200 --> 00:01:13.200 line:87% align:center
+Narrow the selection
+to locate just 65 readings.
+

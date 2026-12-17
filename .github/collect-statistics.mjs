@@ -71,7 +71,7 @@ function count(value) {
   return value;
 }
 
-async function zipDownloads(repository) {
+async function zipDownloads({repository, installerName}) {
   const path = new URL(repository).pathname;
   let total = 0;
   for (let page = 1; ; page++) {
@@ -80,8 +80,10 @@ async function zipDownloads(repository) {
     for (const release of releases) {
       if (release.draft === true) continue;
       if (!Array.isArray(release.assets)) throw new Error('Invalid release assets');
+      const installer = installerName && installerName + '-' + release.tag_name.replace(/^v/i, '') + '.zip';
       for (const asset of release.assets) {
         if (typeof asset.name !== 'string') throw new Error('Invalid asset name');
+        if (installer && asset.name !== installer) continue;
         if (/\.zip$/i.test(asset.name)) total = count(total + count(asset.download_count));
       }
     }
@@ -101,9 +103,9 @@ for (const project of window.PROJECTS) {
   if (project.qgisUrl) {
     const plugin = await request(new URL('json', project.qgisUrl), true);
     row.qgis = plugin ? count(plugin.downloads) : null;
-    if (!plugin && !project.status) throw new Error('Missing QGIS record for ' + project.id);
+    if (!plugin && !project.status && !project.qgisWhenListed) throw new Error('Missing QGIS record for ' + project.id);
   }
-  if (project.githubRelease) row.github = await zipDownloads(project.repository);
+  if (project.githubRelease) row.github = await zipDownloads(project);
   if (Object.keys(row).length) projects[project.id] = row;
 }
 

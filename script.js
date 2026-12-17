@@ -10,6 +10,18 @@ function link(text,href,cls){const a=el('a',cls,text);a.href=href;return a;}
 const latestVersions = new Map();
 const versionLabels = new Map();
 
+// Show links for newly listed plugins once the public QGIS feed returns a count, including zero.
+async function readPublicCounts() {
+  try {
+    const url = 'https://raw.githubusercontent.com/ivanpereiramarques/ivanpereiramarques.github.io/codex/statistics-data/statistics.json';
+    const response = await fetch(url, {signal: AbortSignal.timeout(8000)});
+    if (response.ok) return (await response.json()).projects;
+  } catch {
+    // The GitHub installer is available independently of the QGIS listing.
+  }
+}
+const publicCounts = window.PROJECTS.some(p => p.qgisWhenListed) ? readPublicCounts() : null;
+
 async function refreshVersion(project) {
   try {
     const repository = new URL(project.repository);
@@ -85,7 +97,14 @@ function createProjectCard(p, t) {
   if (p.repository) actions.append(link(t.repository, p.repository, 'action'));
   if (p.qgisUrl) {
     const qgisLink = link(t.qgisRepo, p.qgisUrl, 'action');
-    if (p.status) {
+    if (p.qgisWhenListed) {
+      const slot = document.createComment('QGIS');
+      actions.append(slot);
+      publicCounts.then(projects => {
+        const count = projects?.[p.id]?.qgis;
+        if (Number.isSafeInteger(count) && count >= 0) slot.replaceWith(qgisLink);
+      });
+    } else if (p.status) {
       const group = el('div', 'action-with-status');
       const status = el('small', 'project-status', p.status[lang] || p.status.en);
       status.id = p.id + '-qgis-status';

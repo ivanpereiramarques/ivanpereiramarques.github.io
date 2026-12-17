@@ -23,6 +23,41 @@ window.PROJECTS = [
     poster: "assets/geo-magic-wand.jpg"
   },
   {
+    id: "mapstats",
+    name: "MapStats",
+    category: "qgis",
+    year: 2026,
+    version: "0.6.1",
+    githubRelease: true,
+    installerName: "MapStats",
+    license: "GPL-3.0-only",
+    featured: true,
+    authors: "Ivan Pereira Marques",
+    description: {
+      en: "Compare raster values and point measurements across polygons in QGIS. Click an outlier in a boxplot to locate it on the map, or select a group in a scatter plot to see where those measurements occur.",
+      "pt-BR": "Compare dados de rasters e de pontos entre polígonos no QGIS. Clique em um valor extremo no boxplot para localizá-lo no mapa ou selecione um grupo no gráfico de dispersão para ver onde as medições se concentram."
+    },
+    tags: {en: ["Zonal statistics", "Boxplots", "Exploratory analysis"], "pt-BR": ["Estatísticas zonais", "Boxplots", "Análise exploratória"]},
+    repository: "https://github.com/ivanpereiramarques/mapstats",
+    qgisUrl: "https://plugins.qgis.org/plugins/geo_zonal/",
+    qgisWhenListed: true,
+    download: "https://github.com/ivanpereiramarques/mapstats/releases/latest",
+    doi: "10.5281/zenodo.25317502",
+    versionDoi: "10.5281/zenodo.25317945",
+    icon: "assets/mapstats.svg",
+    video: "assets/mapstats.mp4",
+    poster: "assets/mapstats.jpg",
+    videoAspectRatio: "16 / 9",
+    subtitles: [
+      {lang: "en", label: "English", src: "assets/mapstats.en.vtt"},
+      {lang: "pt-BR", label: "Português", src: "assets/mapstats.pt-BR.vtt"}
+    ],
+    videoCaption: {
+      en: "From scatter plot to map in Castro, Brazil · 1 min 13 s · English and Portuguese subtitles",
+      "pt-BR": "Do gráfico de dispersão ao mapa em Castro (PR) · 1 min 13 s · Legendas em português e inglês"
+    }
+  },
+  {
     id: "irregular-grid-planner",
     name: "Irregular Grid Planner",
     category: "qgis",
