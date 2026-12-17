@@ -113,6 +113,29 @@
 
 #showNearWrap:not([hidden]){color:#315777;font-size:14px;margin-top:9px;cursor:pointer;display:flex;align-items:center;gap:8px}#showNear{width:17px;height:17px;accent-color:#366292}
 #scatter circle.different{fill:#6784b1;fill-opacity:.37;stroke:#486c9c;stroke-width:.6}#scatter circle.different:hover,#scatter circle.different:focus{fill:#395c89;fill-opacity:1}
+
+#openWeight{margin:8px 0 0;padding:4px 0;text-align:left;font-size:14px}
+#axBox{scroll-margin-top:18px}.wcPane{border-top:1px solid #d6e7df;margin-top:16px;padding-top:14px}
+.wcCaption{display:flex;gap:8px;justify-content:space-between;flex-wrap:wrap;align-items:center}
+.wcCaption strong{font-size:17px;color:#16433c}.wcCaption select{max-width:100%;min-width:0;width:auto;border:1px solid #b7d2c9;border-radius:7px;padding:7px;background:white;color:#174743;font-size:14px}
+.wcCaption label{display:flex;flex-wrap:wrap;align-items:center;font-size:13px;gap:7px;min-width:0;max-width:100%}
+#wcPlot svg{width:100%;display:block;overflow:visible}
+#wcPlot text{fill:#496a64;font:12px system-ui,sans-serif}
+.wcLegend{display:flex;gap:6px 18px;flex-wrap:wrap;color:#284d48;font-size:13px}
+.wcLegend span{display:flex;align-items:center;gap:6px}.wcLegend i{border-top:3px solid;width:23px}
+.wcWrap{margin:12px 0}.wcWrap input{accent-color:#08746c;width:100%;height:17px;padding:0;cursor:ew-resize}
+.wcNum{font-variant-numeric:tabular-nums}
+.wcCards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px;margin:8px 0}
+.wcCards div{border-radius:6px;background:#f1f6f4;padding:8px 12px;border-top:3px solid var(--wc);font-size:13px}
+.wcCards b{display:block;font-size:19px;line-height:1.4;color:#123d35}
+.wcCards small{display:block;font-size:12px;color:#48645e}
+.wcWrap .axRow small{display:block}
+.wcWrap .wcKey{font-weight:600;color:#335c56;background:#f0f6f3;padding:8px 4px}
+.wcBand{display:flex;margin-top:6px;height:6px;border-radius:3px;overflow:hidden;background:#eef4f2}
+.wcBand i{height:100%;background:#52968d}
+.wcDetail{max-width:82ch}
+@media(max-width:540px){.wcCaption label,.wcCaption select{display:block;width:100%}.wcCaption select{margin-top:4px;font-size:16px}.wcCards{gap:5px}.wcCards div{padding:6px;font-size:12px}.wcCards b{font-size:15px}.wcCards small{font-size:11px}.wcLegend{font-size:12px;gap:5px 9px}.wcLegend i{width:13px}.wcWrap .axRow{grid-template-columns:minmax(73px,1fr) repeat(2,minmax(49px,1fr));gap:4px}}
+
 </style>
 </head>
 <body>
@@ -157,11 +180,11 @@
  <div class="efTop"><div><h3 id="effectTitle">O que muda o preço?</h3><p class="note" id="efProfile"></p></div>
  <div class="efChoices"><label>Variar<select id="efField"></select></label><label>Exibir<select id="efUnit"><option value="piece">Por peça</option><option value="ct">Por quilate</option></select></label></div></div>
  <div id="efView"></div>
- <p id="efRead" class="note"></p>
+ <p id="efRead" class="note"></p><button id="openWeight" type="button" class="link" hidden>Comparar curvas e qualidade por peso →</button>
 </section><details class="axBox" id="axBox">
  <summary>Qualidade, cores e saltos de peso</summary>
  <div class="axHead"><div id="axHeading"></div><label>Investigar<select id="axMode">
-  <option value="0">Qualidade comercial</option><option value="5">Pureza relativa</option><option value="1">Cor</option><option value="3">Formato</option><option value="4">Lapidação</option><option value="j">Saltos de peso</option><option value="t">Pedras maiores</option>
+  <option value="0">Qualidade comercial</option><option value="5">Pureza relativa</option><option value="1">Cor</option><option value="3">Formato</option><option value="4">Lapidação</option><option value="w">Peso e qualidade</option><option value="j">Saltos de peso</option><option value="t">Pedras maiores</option>
  </select></label></div>
  <div id="axResult" aria-live="polite"></div>
 </details><div id="hmGrid">
@@ -464,12 +487,15 @@ function hmSolve(X,y,a,lambda){
  }
  return b
 }
-function hmFit(list){
+function hmFit(list,kind){
  const n=list.length;
  if(n<hmMin||list.some(r=>!r.active||r.gem!==list[0].gem||!(+r.carats>0&&Number.isFinite(r.usd)&&r.usd>0))||new Set(list.map(r=>r.listing_id)).size!==n)return null;
  const weights=hmWeights(list),logW=list.map(r=>Math.log(+r.carats)),ref=logW.reduce((s,v,i)=>s+weights[i]*v,0);
- const stores=uniq(list.map(r=>r.source)).sort(),offset=3+stores.length;
- const lambda=[0,2,6,...stores.map(()=>3)],colGroups=[];
+ // Auxiliary fits differ only in the columns for weight. Default is unchanged.
+ const grid=kind==='flex'?logW.slice().sort(byNum):null;
+ const knots=grid?uniq([.15,.35,.50,.65,.85].map(q=>grid[Math.floor(n*q)]-ref)):[0];
+ const stores=uniq(list.map(r=>r.source)).sort(),shopStart=2+knots.length,offset=shopStart+stores.length;
+ const lambda=[0,2,...knots.map(()=>6),...stores.map(()=>3)],colGroups=[];
  const cats=hmKeys.map((key,k)=>{
   const values=list.map(r=>hmValues(r,key)),counts=new Map(),cols=new Map();
   for(const a of values)for(const v of a)counts.set(v,1+(counts.get(v)||0));
@@ -487,7 +513,12 @@ function hmFit(list){
  });
  const X=list.map((r,i)=>{
   const x=new Float64Array(lambda.length),z=logW[i]-ref;
-  x[0]=1;x[1]=z;x[2]=Math.max(z,0);x[3+stores.indexOf(r.source)]=1;
+  x[0]=1;
+  if(kind!=='flat'){
+   x[1]=z;
+   knots.forEach((v,j)=>x[2+j]=Math.max(z-v,0)-Math.max(-v,0))
+  }
+  x[shopStart+stores.indexOf(r.source)]=1;
   // Center known descriptions within store. An absent label adds no premium.
   for(const {cols,mean,values} of cats){
    const selected=values[i];
@@ -510,19 +541,34 @@ function hmFit(list){
   })
  }
  if(b.some(v=>!Number.isFinite(v)))return null;
- const sellerMean=weights.reduce((s,w,i)=>s+w*b[3+stores.indexOf(list[i].source)],0);
+ const sellerMean=weights.reduce((s,w,i)=>s+w*b[shopStart+stores.indexOf(list[i].source)],0);
  const baseLog=b[0]+sellerMean,parts=new Map();
  for(let i=0;i<n;i++){
   const r=list[i],v=new Float64Array(hmKeys.length+1);
-  v[0]=b[3+stores.indexOf(r.source)]-sellerMean;
+  v[0]=b[shopStart+stores.indexOf(r.source)]-sellerMean;
   for(let j=offset;j<b.length;j++)v[1+colGroups[j-offset]]+=X[i][j]*b[j];
   parts.set(r.listing_id,v)
  }
  const coef=cats.map(c=>new Map([...c.cols].map(([k,j])=>[k,b[j]])));
- return {n,stores,coef,refCT:Math.exp(ref),baseLog,parts,slopes:[b[1],b[1]+b[2]]}
+ const model={n,stores,coef,refCT:Math.exp(ref),baseLog,parts,slopes:[b[1],b[1]+b[2]]};
+ if(grid)model.bends=knots.map((v,j)=>[v,b[2+j]]);
+ if(kind)model.logPrice=r=>{
+  // Apply only the store and attribute contrasts fitted on the training fold.
+  const ix=stores.indexOf(r.source);
+  let y=b[0]+(ix<0?sellerMean:b[shopStart+ix]);
+  cats.forEach(({cols,mean},j)=>{
+   const stats=mean.get(r.source),vs=hmValues(r,hmKeys[j]).filter(v=>cols.has(v));
+   if(!vs.length||!stats)return;
+   for(const v of vs)y+=b[cols.get(v)]/vs.length;
+   for(const [v,total] of stats.total)y-=b[cols.get(v)]*total/stats.count
+  });
+  return y
+ };
+ return model
 }
 function hmCurve(f,w){
  const z=Math.log(w/f.refCT);
+ if(f.bends)return f.bends.reduce((s,[v,b])=>s+b*(Math.max(z-v,0)-Math.max(-v,0)),z*f.slopes[0]);
  return z*f.slopes[+(z>0)]
 }
 function hmFence(a){
@@ -532,12 +578,12 @@ function hmFence(a){
  const l=q(.25),u=q(.75),r=1.5*(u-l);
  return v=>v>=l-r-1e-9&&v<=u+r+1e-9
 }
-function hmTrain(list){
- const pre=hmFit(list);
+function hmTrain(list,kind){
+ const pre=hmFit(list,kind);
  if(!pre)return null;
  const residual=list.map(r=>Math.log(r.usd)-pre.baseLog-hmCurve(pre,r.carats)-pre.parts.get(r.listing_id).reduce((a,b)=>a+b,0));
  const keep=hmFence(residual),clean=list.filter((r,i)=>keep(residual[i]));
- const fit=clean.length===list.length?pre:hmFit(clean);
+ const fit=clean.length===list.length?pre:hmFit(clean,kind);
  if(!fit)return null;
  const weights=hmWeights(clean),effects=hmKeys.map(()=>new Map());
  const points=clean.map((r,i)=>{
@@ -784,6 +830,49 @@ function axData(m,list){
  return {g:list[0].gem,n:list.length,min:m.min,max:m.max,shops:m.fit.stores.length,rm:m.removed,noEne:list.filter(r=>!r.local).length,axes,jumps:axJumps(m),tail:axTail(list),knot:m.fit.refCT,slopes:m.fit.slopes}
 }
 
+const wcModels=['flat','current','flex'];
+function wcEligible(a){
+ return a.length>=40&&new Set(a.map(r=>+r.carats)).size>=12
+}
+function wcFold(a,k){
+ const train=a.filter(r=>hmFold(r)!==k),test=a.filter(r=>hmFold(r)===k);
+ if(!test.length||train.length<25||new Set(train.map(r=>+r.carats)).size<8)return null;
+ const fits=wcModels.map(kind=>hmTrain(train,kind));if(fits.some(m=>!m))return null;
+ return test.map(r=>fits.map(m=>{
+  const ct=Math.min(m.max,Math.max(m.min,+r.carats));
+  return Math.abs(Math.exp(m.fit.logPrice(r)+hmCurve(m.fit,ct))/r.usd-1)
+ }))
+}
+function wcSummary(a,folds){
+ if(folds.length!==5||folds.some(z=>!z))return null;
+ const errors=folds.flat();
+ if(errors.length!==a.length||errors.some(es=>es.some(e=>!Number.isFinite(e))))return null;
+ return {n:errors.length,errors:wcModels.map((_,i)=>hmMedian(errors.map(row=>row[i])))}
+}
+// Compare stock composition before any price-based rejection, by seller and variety.
+function wcStock(list,at){
+ const a=list.filter(r=>r.active&&r.source==='ene2ese.com.br');
+ if(a.length<35)return null;
+ const cut=at||a.map(r=>+r.carats).sort(byNum)[Math.floor(.85*a.length)];
+ const sides=[a.filter(r=>r.carats<cut),a.filter(r=>r.carats>=cut)];
+ if(sides.some(v=>v.length<5))return null;
+ const grade=r=>r.qualities.length===1?r.qualities[0]:'';
+ const purity=r=>r.purities.length&&r.purities.every(v=>scale6[r.source].includes(v))?r.purities.slice().sort().join('|'):'';
+ const describe=z=>{
+  const counts=['A','AA','AAA'].map(v=>z.filter(r=>grade(r)===v).length);
+  const graded=counts.reduce((s,n)=>s+n,0),pure=z.filter(purity);
+  return {n:z.length,graded,counts,pure:pure.length,si:pure.filter(r=>purity(r)==='SI').length,med:hmMedian(z.map(r=>r.usd))}
+ };
+ const groups=sides.map(z=>axGroup(z.filter(r=>grade(r)&&purity(r)),r=>JSON.stringify([grade(r),purity(r),r.useGroup])));
+ let sum=0,n=0,pairs=0;
+ for(const [key,low] of groups[0]){
+  const high=groups[1].get(key);if(!high)continue;
+  const common=Math.min(low.length,high.length);if(common<5)continue;
+  const med=z=>hmMedian(z.map(r=>r.usd));
+  sum+=common*Math.log(med(high)/med(low));n+=common;pairs++
+ }
+ return {cut,sides:sides.map(describe),like:n>=10?Math.expm1(sum/n):null,groups:pairs,support:n,options:[1,2,3,5,10,20].filter(c=>a.filter(r=>r.carats<c).length>=5&&a.filter(r=>r.carats>=c).length>=5)}
+}
 // Fim da verificação do modelo
 
 let hmCache=null,hmGeneration=0;
@@ -898,6 +987,128 @@ async function hmValidate(list,q,pct,generation){
 
 // Perfis de sensibilidade do modelo
 let effectCase=null,effectFrame;
+function wcBreakdown(a){
+ const out=$('wcStock'),base=wcStock(a);
+ if(!base){
+  out.innerHTML='<p class="axInfo">Sem amostra suficiente da Ene2Ese nesta seleção para comparar notas por peso. As demais lojas não usam essa escala no painel.</p>';
+  return
+ }
+ const names=['A','AA','AAA'],short=v=>fmt(v,0),pct=(v,n)=>n>=5?fmt(100*v/n,1)+'%':'—';
+ out.innerHTML='<section class="wcPane"><div class="wcCaption"><strong>As maiores têm notas menores?</strong><label>Peso de corte<select id="wcSplit"><option value="0">15% mais pesadas · '+ct(base.cut)+' ct</option>'+base.options.map(c=>'<option value="'+c+'">'+c+' ct</option>').join('')+'</select></label></div>'+
+ '<p class="axInfo">Somente Ene2Ese · '+esc(a[0].gem)+' · anúncios elegíveis antes da triagem por preço. O corte automático reúne os maiores pesos, incluindo empates.</p>'+
+ '<div class="axNote wcDetail"><b>Qualidade comercial</b> é a avaliação geral da loja. A é a menor das três notas. Uma nota ausente fica separada. <b>Pureza relativa</b> compara apenas o grau de inclusões com as outras pedras da mesma variedade e loja. Uma pedra com poucas inclusões ainda pode receber uma nota comercial baixa.</div><div id="wcTable" class="wcWrap wcNum"></div></section>';
+ const draw=()=>{
+  const d=wcStock(a,+$('wcSplit').value);
+  const [lo,hi]=d.sides;
+  const ratio=t=>(t>0?'+':'')+fmt(100*t,1)+'%';
+  const row=(title,get,cl='')=>'<div class="axRow axJump '+cl+'"><span>'+title+'</span>'+d.sides.map(x=>'<span>'+get(x)+'</span>').join('')+'</div>';
+  const share=(v,n)=>'<b>'+pct(v,n)+'</b><small>'+short(v)+' de '+short(n)+'</small>'+(n>=5?'<span class="wcBand"><i style="width:'+100*v/n+'%"></i></span>':'');
+  $('wcTable').innerHTML=row('Ene2Ese',x=>(x===lo?'Abaixo de ':'A partir de ')+ct(d.cut)+' ct','wcKey')+
+   row('Anúncios',x=>short(x.n))+row('Sem nota',x=>short(x.n-x.graded))+
+   names.map((s,i)=>row('<b>'+s+'</b>',x=>share(x.counts[i],x.graded))).join('')+
+   row('Pureza só SI',x=>share(x.si,x.pure))+
+   row('Mediana por ct',x=>'<b>'+money(x.med*factor[display])+'</b>')+
+   '<p class="axInfo">A, AA e AAA usam apenas as pedras com nota. A linha de pureza conta a indicação exclusiva de SI, sem misturar intervalos como SI–IL. Na Ene2Ese, SI é o nível mais alto da escala de pureza. A mediana usa todos os anúncios de cada lado.</p>'+
+   '<div class="axNote wcDetail">A mediana por quilate das maiores varia <b>'+ratio(hi.med/lo.med-1)+'</b> em relação às menores. '+(d.like!==null?'Dentro de grupos com a mesma nota, pureza declarada e tratamento, a diferença resumida é <b>'+ratio(d.like)+'</b> em '+d.groups+(d.groups===1?' grupo.':' grupos.'):'Faltam grupos em comum para calcular uma diferença comparável.')+'</div>'+
+   '<p class="axInfo wcDetail">Os dois cálculos usam amostras e resumos diferentes. Cor, corte e seleção de estoque também podem influenciar o preço. Não é possível atribuir toda a diferença à qualidade.</p>'+
+   '<details><summary>Como comparamos grupos equivalentes</summary><p class="axInfo wcDetail">Exigimos pelo menos cinco pedras por lado com a mesma nota, indicação de pureza e categoria de tratamento. Tratamentos sem informação podem coincidir. Calculamos a razão entre as medianas por quilate em cada grupo e a média geométrica das razões, dando a cada grupo o peso do lado menos numeroso. A soma desses pesos precisa chegar a dez. Mostramos percentuais de classe só com cinco ou mais registros válidos no lado correspondente.</p></details>'
+ };
+ $('wcSplit').onchange=draw;draw()
+}
+const wcCache=new WeakMap(),wcColors=['#68757b','#047967','#8450b1'],wcNames=['Proporcional','Atual','Flexível'];
+function wcScreen(m,a){
+ const root=$('wcPanel');
+ if(!root)return;
+ const set=s=>{root.innerHTML=s+'<div id="wcStock"></div>';wcBreakdown(a)};
+ if(!wcEligible(a)){
+  set('<div class="axNote axWarn">Para testar as curvas são necessários 40 anúncios e 12 pesos distintos da mesma variedade.</div>');return
+ }
+ let state=wcCache.get(m);
+ if(!state){
+  const flex=hmTrain(a,'flex');
+  const ordered=a.map(r=>+r.carats).sort(byNum);
+  if(!flex){set('<p class="axInfo">Sem ajuste flexível para esta seleção.</p>');return}
+  state={flex,ordered,idx:hmMedian(ordered),piece:false,full:false,stats:undefined};
+  wcCache.set(m,state)
+ }
+ const {flex,ordered}=state;
+ const commonLo=Math.max(m.min,flex.min),commonHi=Math.min(m.max,flex.max);
+ if(commonLo>=commonHi){set('<p class="axInfo">Pesos insuficientes em comum.</p>');return}
+ const center=Math.max(commonLo,Math.min(commonHi,hmMedian(ordered)));
+ const lo=Math.max(commonLo,Math.min(center,ordered[Math.floor(.05*a.length)])),hi=Math.min(commonHi,Math.max(center,ordered[Math.floor(.95*a.length)]));
+ if(hi<=lo)state.full=true;
+ set('<div class="wcCaption"><strong>O preço cresce em linha reta?</strong><label>Exibir<select id="wcUnit"><option value="ct">Por quilate</option><option value="piece">Por peça</option></select></label></div>'+
+ '<p class="axInfo wcDetail">Com preço por quilate constante, o valor da peça cresce em linha reta. A curva atual usa duas potências ligadas sem salto. A flexível pode mudar de inclinação em até cinco pontos.</p>'+
+ '<div class="wcLegend">'+wcNames.map((v,i)=>'<span><i style="border-color:'+wcColors[i]+';border-top-style:'+(i===0?'dashed':i===1?'solid':'dotted')+'"></i>'+v+'</span>').join('')+'</div>'+
+ '<div id="wcPlot"></div><div class="wcWrap"><div class="wcCaption"><label for="wcSlide">Simular peso <b id="wcWeight"></b></label><label>Intervalo<select id="wcRange"><option value="mid">5º ao 95º percentil</option><option value="all">Toda a faixa comum</option></select></label></div><input type="range" id="wcSlide" min="0" max="1000" step="1"><div class="wcCards wcNum" id="wcCompare"></div></div>'+
+ '<p class="axInfo wcDetail" id="wcMeaning"></p><div class="wcCaption"><strong>Erro fora do treino</strong></div><div id="wcTests" class="wcNum" role="status"></div>'+
+ '<details><summary>Como foi feito o teste</summary><p class="axInfo wcDetail">Os mesmos anúncios são separados em cinco grupos por identificador. A cada rodada, quatro grupos servem para ajustar os pesos, as características e as lojas e um para medir o erro. Recalculamos a triagem dentro de cada treino. Limitamos o peso à faixa observada no treino. Cada anúncio é testado uma vez.</p><p class="axInfo wcDetail">O teste compara somente as regressões de preço por quilate, sem a ponderação final de vizinhos do estimador. A curva flexível usa segmentos contínuos em escala logarítmica, com mudanças nos percentis 15, 35, 50, 65 e 85 do peso de treino. Diferenças pequenas de erro não demonstram superioridade. Este teste não valida extrapolações extremas.</p></details>');
+ const unit=$('wcUnit'),range=$('wcRange'),slider=$('wcSlide'),chart=$('wcPlot');
+ unit.value=state.piece?'piece':'ct';range.value=state.full?'all':'mid';range.disabled=hi<=lo;
+ const cards=(v,more)=>wcNames.map((name,i)=>'<div style="--wc:'+wcColors[i]+'">'+name+'<b>'+v[i]+'</b>'+(more?'<small>'+more[i]+'</small>':'')+'</div>').join('');
+ function plot(){
+  const piece=state.piece,left=state.full?commonLo:lo,right=state.full?commonHi:hi;
+  const value=(x,i)=>100*(piece?x/center:1)*(i===0?1:Math.exp(hmCurve(i===1?m.fit:flex.fit,x)-hmCurve(i===1?m.fit:flex.fit,center)));
+  const W=Math.max(244,Math.round(chart.clientWidth)),H=W<460?224:254,L=W<460?43:56,R=13,T=18,B=34,X=W-L-R,Y=H-T-B;
+  const xs=Array.from({length:121},(_,i)=>left+(right-left)*i/120);
+  xs.push(center,m.fit.refCT,...flex.fit.bends.map(([z])=>flex.fit.refCT*Math.exp(z)));
+  const points=xs.filter(x=>x>=left&&x<=right).sort(byNum);
+  const prices=wcModels.map((_,i)=>points.map(x=>value(x,i)));
+  const low=Math.min(...prices.flat()),high=Math.max(...prices.flat()),pad=Math.max((high-low)*.08,4);
+  const min=Math.max(0,low-pad),max=high+pad;
+  const px=x=>L+X*(x-left)/(right-left),py=y=>T+Y*(max-y)/(max-min);
+  const axis=v=>v>9999?fmt(v/1000,1)+'k':fmt(v,max-min<12?1:0);
+  let art='';
+  for(let j=0;j<=4;j++){
+   const y=T+j*Y/4;
+   art+='<path d="M'+L+' '+y+'h'+X+'" stroke="#dbe7e4" stroke-dasharray="3 3"/><text x="'+(L-6)+'" y="'+(y+4)+'" text-anchor="end">'+axis(max-j*(max-min)/4)+'</text>'
+  }
+  const ticks=W<460?3:6;
+  for(let j=0;j<ticks;j++){
+   const x=left+j*(right-left)/(ticks-1);
+   art+='<text x="'+px(x)+'" y="'+(H-9)+'" text-anchor="'+(j===0?'start':j===ticks-1?'end':'middle')+'">'+fmt(x,right-left<1?3:2)+(j===ticks-1?' ct':'')+'</text>'
+  }
+  art+='<path d="M'+px(center)+' '+T+'v'+Y+'" stroke="#82a59e" stroke-dasharray="3 4"/>';
+  prices.forEach((ys,i)=>{
+   art+='<polyline fill="none" stroke="'+wcColors[i]+'" stroke-width="'+(i===0?1.8:2.8)+'" stroke-dasharray="'+['7 5','none','2 5'][i]+'" stroke-linecap="round" points="'+points.map((x,k)=>px(x).toFixed(2)+','+py(ys[k]).toFixed(2)).join(' ')+'"/>'
+  });
+  art+='<path id="wcCursor" stroke="#ac612b" stroke-width="1.2"/>'+wcModels.map((_,i)=>'<circle id="wcD'+i+'" r="'+(6-i)+'" stroke="white" stroke-width="1.4" fill="'+wcColors[i]+'"/>').join('');
+  chart.innerHTML='<svg role="img" aria-label="Índice de preço '+(piece?'por peça':'por quilate')+' em função do peso, base 100 em '+ct(center)+' ct" viewBox="0 0 '+W+' '+H+'">'+art+'</svg>';
+  function update(x){
+   state.idx=x;
+   $('wcCursor').setAttribute('d','M'+px(x)+' '+T+'v'+Y);
+   const vals=wcModels.map((_,i)=>{const v=value(x,i),dot=$('wcD'+i);dot.setAttribute('cx',px(x));dot.setAttribute('cy',py(v));return v});
+   $('wcCompare').innerHTML=cards(vals.map(v=>fmt(v,1)),vals.map(v=>(v>=100.05?'+':'')+fmt(Math.abs(v-100)<.05?0:v-100,1)+'%'));
+   $('wcWeight').textContent=ct(x)+' ct';slider.setAttribute('aria-valuetext',ct(x)+' ct')
+  }
+  const show=()=>update(left+(right-left)*Number(slider.value)/1000);
+  slider.oninput=show;
+  state.idx=Math.max(left,Math.min(right,state.idx));
+  slider.value=Math.round((state.idx-left)/(right-left)*1000);update(state.idx);
+  chart.onclick=e=>{const rect=chart.getBoundingClientRect();slider.value=1000*((e.clientX-rect.left)*W/rect.width-L)/X;show()};
+  $('wcMeaning').textContent='Índice de preço '+(piece?'por peça':'por quilate')+' com base 100 em '+ct(center)+' ct, próximo da mediana do peso. O índice 120 significa 20% a mais. As linhas mantêm os outros atributos constantes. A comparação não muda a estimativa.'
+ }
+ unit.onchange=()=>{state.piece=unit.value==='piece';plot()};
+ range.onchange=()=>{state.full=range.value==='all';plot()};plot();
+ const block=$('wcTests');
+ const report=()=>{
+  if(!state.stats){block.textContent='Sem dados suficientes nas cinco divisões.';return}
+  block.innerHTML='<div class="wcCards">'+cards(state.stats.errors.map(v=>fmt(v*100,2)+'%'))+'</div><p class="axInfo wcDetail">Erro percentual absoluto mediano nos mesmos '+fmt(state.stats.n,0)+' anúncios. Quanto menor, melhor. O painel mantém o modelo atual.</p>'
+ };
+ if(state.stats!==undefined){report();return}
+ if(!state.task)state.task=(async()=>{
+  const folds=[];
+  for(let i=0;i<5;i++){
+   await new Promise(resolve=>setTimeout(resolve,18));
+   if(hmCache?.model!==m)throw Error('Seleção alterada');
+   folds.push(wcFold(a,i))
+  }
+  return wcSummary(a,folds)
+ })();
+ block.textContent='Comparando as curvas em cinco grupos de anúncios…';
+ state.task.then(s=>{state.stats=s;if(block.isConnected)report()}).catch(()=>{state.task=null;if(block.isConnected)block.textContent='Não foi possível comparar as curvas.'})
+}
+
 function axView(d,mode){
  const pc=x=>x==null?'—':(x>=.0005?'+':'')+fmt(Math.abs(x)<.0005?0:100*x,1)+'%';
  const pct=x=>fmt(x*100,1)+'%';
@@ -907,6 +1118,7 @@ function axView(d,mode){
  const head=(a,b,c)=>'<div class="axRow axJump axKey"><span>'+a+'</span><span>'+b+'</span><span>'+c+'</span></div>';
  const n=d.n-d.rm;
 
+ if(mode==='w')return '<div id="wcPanel"></div>';
  if(mode==='t'){
   const t=d.tail;
   if(!t)return note('Ainda não há amostra para separar pelo menos 25 pedras no treino e 5 no teste entre as mais pesadas.',true)+info('Exigimos 35 anúncios da variedade antes da divisão. Pesos iguais ficam no mesmo grupo.');
@@ -930,7 +1142,7 @@ function axView(d,mode){
  const name=v=>esc(pure?['Inferior','Intermediária','Superior'][v]:v);
  let html=info((shape?(k===3?'Formato único identificado':'Lapidação única identificada'):hue?'Uma única cor identificada':pure?'Pureza classificada na escala da loja':'Classe comercial identificada')+' em <b>'+fmt(a.known,0)+' de '+fmt(n,0)+'</b> anúncios após a triagem.');
  if(shape)html+=info('Excluímos descrições ausentes ou com várias classificações. A regularidade do corte e o acabamento raramente aparecem nos anúncios.');
- else if(!hue)html+=info(pure?'Agrupamos a pureza pela posição na distribuição da própria loja e variedade. Graus empatados ficam juntos. Uma faixa pode ficar vazia. Pureza é só uma dimensão da qualidade.':'A, AA e AAA são notas comerciais da Ene2Ese. A diferença entre graus pode variar. Não atribuímos essas notas às outras lojas.');
+ else if(!hue)html+=info(pure?'A pureza relativa indica a posição da pedra quanto às inclusões entre as da mesma variedade e loja. Graus empatados ficam juntos. Cor, formato e lapidação ficam fora dessa escala. Já a nota comercial A, AA ou AAA resume a avaliação geral do vendedor.':'A, AA e AAA resumem a avaliação geral da Ene2Ese. A é a menor nota nessa escala. As lojas podem ter critérios diferentes. Uma pedra sem nota não recebe A.');
  else html+=info('Cores simples da mesma variedade. Itens bicolores, ambíguos ou sem cor ficam fora. Tom, saturação e procedência podem explicar parte das diferenças.');
  const usable=a.res.filter(x=>x.n);
  if(usable.length){
@@ -950,6 +1162,11 @@ function axHeading(d){
  return '<b>'+esc(d.g)+'</b><span>'+fmt(d.n,0)+' anúncios · '+d.shops+(d.shops===1?' loja':' lojas')+' · '+fmt(d.noEne,0)+' fora da Ene2Ese</span>'
 }
 const axMemo=new WeakMap();
+function openWeight(){
+ if($('hmResult').hidden)return;
+ $('formacao').open=true;drawEffects();$('axBox').open=true;$('axMode').value='w';$('axMode').onchange();
+ $('axBox').scrollIntoView()
+}
 function axBind(m,list){
  const box=$('axBox'),sel=$('axMode');
  const view=()=>{
@@ -957,7 +1174,8 @@ function axBind(m,list){
   if(!axMemo.has(m))axMemo.set(m,axData(m,list));
   const d=axMemo.get(m);
   $('axHeading').innerHTML=axHeading(d);
-  $('axResult').innerHTML=axView(d,sel.value)+'<p class="axInfo">Análise de toda a variedade no catálogo selecionado, antes dos filtros da sua pedra. Para testar a dependência de uma loja, escolha “Sem Ene2Ese” em Catálogo quando disponível.</p>'
+  $('axResult').innerHTML=axView(d,sel.value)+'<p class="axInfo">Análise de toda a variedade no catálogo selecionado, antes dos filtros da sua pedra. Para testar a dependência de uma loja, escolha “Sem Ene2Ese” em Catálogo quando disponível.</p>';
+  if(sel.value==='w')wcScreen(m,list)
  };
  box.ontoggle=sel.onchange=view;
  $('formacao').ontoggle=()=>{drawEffects();view()};
@@ -977,6 +1195,7 @@ function drawEffects(){
  const box=$('efView');
  if(!effectCase||!$('formacao').open||$('hmResult').hidden)return;
  const {m,w,q,p}=effectCase,k=+$('efField').value,each=$('efUnit').value==='piece';
+ $('openWeight').hidden=k!==-1;
  const fixed=q.flatMap((v,j)=>v&&j!==k?[pretty(v)]:[]);
  $('efProfile').textContent=[m.points[0].r.gem,...(k===-1?[]:[ct(w)+' ct']),...fixed].join(' · ');
  if(k===-1)drawSize(box,m,w,p,each);else drawLevels(box,m,w,q,k,each)
@@ -1022,7 +1241,7 @@ function drawSize(box,m,w,p,each){
  svg.onclick=e=>{const r=svg.getBoundingClientRect();slider.value=lo+(hi-lo)*Math.max(0,Math.min(1,((e.clientX-r.left)*W/r.width-L)/dx));show(+slider.value)};
  show(x);
  const power=f.slopes.map(z=>fmt(z+(each?1:0),3));
- $('efRead').textContent='A curva mantém fixos os outros atributos e a composição das lojas. A partir da referência de '+ct(x)+' ct, o preço '+(each?'da peça':'por ct')+' varia com o peso elevado a '+power[0]+' até '+ct(f.refCT)+' ct e a '+power[1]+' acima desse ponto. Ao mudar o peso no formulário, o painel também recalcula a semelhança das ofertas.'+(p.edge?' A curva começa com a referência limitada aos pesos observados.':'')
+ $('efRead').textContent='A curva mantém fixos os outros atributos e a composição das lojas. A partir da referência de '+ct(x)+' ct, o preço '+(each?'da peça':'por ct')+' varia com o peso elevado a '+power[0]+' até '+fmt(f.refCT,2)+' ct e a '+power[1]+' acima desse ponto. Ao mudar o peso no formulário, o painel também recalcula a semelhança das ofertas.'+(p.edge?' A curva começa com a referência limitada aos pesos observados.':'')
 }
 function drawLevels(box,m,w,q,k,each){
  const supported=m.fit.coef[k],levels=[...m.effects[k].entries()].filter(([v])=>supported.has(v));
@@ -1126,7 +1345,13 @@ function interpret(){
  const aliases={'verdelita':'Turmalina','indicolita':'Turmalina','rubelita':'Turmalina','turmalina paraiba':'Turmalina Paraíba','paraiba':'Turmalina Paraíba','sapphire':'Safira','aquamarine':'Água-marinha','agua marinha':'Água-marinha','morganite':'Morganita','amethyst':'Ametista','ruby':'Rubi','emerald':'Esmeralda','citrine':'Citrino','heliodoro':'Berilo Amarelo (Heliodoro)','goshenita':'Berilo Incolor (Goshenita)'};
  for(const g of ordered(usable.map(r=>r.gem)))aliases[terms(g)]=g;
  const subject=s.replace(/\b(?:(?:corte|lapidacao|formato) (?:de |em )?(?:esmeralda|emerald)|emerald cut)\b/g,'');
- const namesFound=Object.keys(aliases).filter(k=>(' '+subject.replace(/[.,;:()]/g,' ').replace(/\s+/g,' ')+' ').includes(' '+k+' ')).sort((a,b)=>b.length-a.length);
+ // A compound variety consumes its own tokens, e.g. "topázio imperial".
+ const words=subject.replace(/[.,;:()]/g,' ').trim().split(/\s+/);
+ const namesFound=[],byLength=Object.keys(aliases).filter(Boolean).sort((a,b)=>b.length-a.length);
+ for(let i=0;i<words.length;){
+  const term=byLength.find(k=>words.slice(i,i+k.split(' ').length).join(' ')===k);
+  if(term){namesFound.push(term);i+=term.split(' ').length}else i++
+ }
  let gem=aliases[namesFound[0]];
  if(/\bparaiba\b/.test(s))gem='Turmalina Paraíba';
  if(!gem||!usable.some(r=>r.gem===gem))return say('Não identifiquei uma gema com preços comparáveis. Escolha a variedade nos campos.');
@@ -1295,6 +1520,15 @@ function start(data,extra,ret){
  if(id==='eGem')baseOptions();if(id==='eBase')refreshFields();estimate()
  };
  cleanEst();setGuide();filter();$('main').hidden=false;$('loading').hidden=true;
+ $('openWeight').onclick=openWeight;
+ function routeWeight(){
+  if(location.hash!=='#peso')return;
+  if(!$('eGem').value&&!$('query').value&&usable.some(r=>r.gem==='Turmalina')){
+   $('query').value='Turmalina 4 ct';interpret()
+  }
+  if(!$('hmResult').hidden)openWeight();else $('estimar').scrollIntoView()
+ }
+ window.addEventListener('hashchange',routeWeight);routeWeight();
  if(location.hash==='#formacao'){$('formacao').open=true;$('formacao').scrollIntoView()}
  if(location.hash==='#metodo')$('metodo').open=true;
  if(['#guia','#anuncios','#metodo','#estimar'].includes(location.hash))$(location.hash.slice(1)).scrollIntoView()
