@@ -12,6 +12,16 @@ table { width: 100%; border-collapse: collapse; font-size: 14px; line-height: 1.
 th, td { text-align: center; padding: 14px 10px; }
 th[scope="row"], th[data-label="project"] { text-align: left; padding-left: 24px; }
 thead th { font-weight: 650; padding-block: 16px 3px; }
+thead time {
+  display: block;
+  margin-top: 3px;
+  color: var(--muted);
+  font-size: 12px;
+  font-weight: 450;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+thead time:empty { display: none; }
 thead th[rowspan] { padding-block: 16px; }
 thead tr + tr th { padding-block: 3px 14px; font-size: 12px; font-weight: 500; color: var(--muted); }
 @media (min-width: 681px) {
@@ -56,7 +66,23 @@ footer { border-top: 1px solid var(--line); }
 @media (max-width: 680px) {
   main { padding-block: 22px 30px; }
   .dateline { margin-bottom: 18px; }
-  thead { position: absolute; clip-path: inset(50%); width: 1px; height: 1px; overflow: hidden; }
+  thead { display: block; }
+  thead tr:first-child {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    background: var(--pale);
+    border-bottom: 1px solid var(--line);
+  }
+  thead th { display: block; padding: 12px 0; font-size: 13px; }
+  thead time { font-size: 11px; }
+  thead tr + tr, thead th[rowspan] {
+    position: absolute;
+    clip-path: inset(50%);
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    padding: 0;
+  }
   table, tbody, tfoot { display: block; }
   colgroup { display: none; }
   tbody tr, tfoot tr {

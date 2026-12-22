@@ -106,6 +106,7 @@ export async function collect(catalog, previous) {
   const fields = {Zenodo: ['views', 'downloads'], QGIS: ['qgis'], GitHub: ['github']};
   const projects = {};
   const stale = {};
+  const sourceUpdated = {};
   let refreshed = 0;
 
   for (const project of catalog) {
@@ -132,6 +133,8 @@ export async function collect(catalog, previous) {
   // Run platforms independently, but never send concurrent requests to the same host.
   await Promise.all(Object.entries(jobs).map(async ([source, tasks]) => {
     let limited = false;
+    let lastSuccess = null;
+    let lastReused = null;
     for (const [id, read] of tasks) {
       try {
         if (limited) throw new Error('Platform rate limit still active');
@@ -141,6 +144,7 @@ export async function collect(catalog, previous) {
           continue;
         }
         Object.assign(projects[id], values);
+        lastSuccess = new Date().toISOString();
         refreshed++;
       } catch (error) {
         if (error.rateLimited) limited = true;
@@ -149,15 +153,19 @@ export async function collect(catalog, previous) {
         const reuse = keys.every(key => isCount(old?.[key]));
         for (const key of keys) projects[id][key] = reuse ? old[key] : null;
         // Keep the original observation date through consecutive failures.
-        (stale[id] ??= {})[source] = reuse ? previous.stale?.[id]?.[source] ?? previous.updated : null;
+        const stamp = previous.stale?.[id]?.[source] ?? previous.sourceUpdated?.[source] ?? previous.updated;
+        (stale[id] ??= {})[source] = reuse ? stamp : null;
+        if (reuse && (!lastReused || stamp > lastReused)) lastReused = stamp;
         const reason = error instanceof SyntaxError ? 'Invalid JSON' : error.message;
         console.warn(`::warning::${source} / ${id}: ${reuse ? 'kept previous counts' : 'no previous counts'} (${reason})`);
       }
     }
+    // If every request failed, keep the latest data time, never the failed attempt's time.
+    sourceUpdated[source] = lastSuccess ?? lastReused;
   }));
 
   if (!refreshed) throw new Error('No statistics refreshed; leaving the published snapshot untouched');
-  const snapshot = {updated: new Date().toISOString(), projects};
+  const snapshot = {updated: new Date().toISOString(), sourceUpdated, projects};
   if (Object.keys(stale).length) snapshot.stale = stale;
   return snapshot;
 }

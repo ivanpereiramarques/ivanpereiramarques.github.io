@@ -40,8 +40,32 @@ let lastCheck = 0;
 
 function formatTime(timestamp) {
   return new Date(timestamp).toLocaleString(language, {
-    timeZone: 'America/Sao_Paulo', dateStyle: 'long', timeStyle: 'short'
+    timeZone: 'America/Sao_Paulo', dateStyle: 'long', timeStyle: 'short', hourCycle: 'h23'
   }) + ' (' + labels[language].zone + ')';
+}
+
+function renderSourceTimes() {
+  const timeZone = 'America/Sao_Paulo';
+  const date = new Intl.DateTimeFormat(language, {
+    timeZone, day: '2-digit', month: language === 'pt-BR' ? '2-digit' : 'short'
+  });
+  const time = new Intl.DateTimeFormat(language, {
+    timeZone, hour: '2-digit', minute: '2-digit', hourCycle: 'h23'
+  });
+  document.querySelectorAll('time[data-source]').forEach(node => {
+    const stamp = snapshot.sourceUpdated?.[node.dataset.source];
+    if (!stamp || !Number.isFinite(Date.parse(stamp))) {
+      // Older snapshots only recorded the overall update time.
+      node.removeAttribute('datetime');
+      node.removeAttribute('title');
+      node.textContent = '';
+      return;
+    }
+    const value = new Date(stamp);
+    node.dateTime = stamp;
+    node.title = labels[language].asOf + formatTime(stamp);
+    node.textContent = date.format(value) + ' · ' + time.format(value);
+  });
 }
 
 async function fetchSnapshot(url, headers) {
@@ -115,7 +139,7 @@ function appendCounts(row, {project, urls, values, total}, maximum, markers) {
     } else if (project) {
       const number = value.toLocaleString(language);
       const previous = snapshot.stale?.[project.id]?.[source];
-      const link = makeLink(urls[source], number + (markers.get(previous) || ''));
+      const link = makeLink(urls[source], number + (previous ? markers.get(formatTime(previous)) : ''));
       let label = `${number} · ${t[metric]} · ${source} · ${project.name}`;
       if (previous) {
         link.title = t.asOf + formatTime(previous);
@@ -157,7 +181,9 @@ function renderStatistics() {
   }
   updated.textContent = t.updated + formatTime(snapshot.updated);
   if (snapshot.stale) updated.textContent += ' · ' + t.partial;
-  const dates = new Set(Object.values(snapshot.stale || {}).flatMap(row => Object.values(row)).filter(Boolean));
+  renderSourceTimes();
+  // Reused observations within the same minute share one visible footnote.
+  const dates = new Set(Object.values(snapshot.stale || {}).flatMap(row => Object.values(row)).filter(Boolean).map(formatTime));
   const markers = new Map();
   const notes = document.getElementById('previous');
   notes.replaceChildren();
@@ -165,7 +191,7 @@ function renderStatistics() {
     const marker = dates.size === 1 ? '*' : '*' + (markers.size + 1);
     markers.set(date, marker);
     const note = document.createElement('p');
-    note.textContent = marker + ' ' + t.asOf + formatTime(date);
+    note.textContent = marker + ' ' + t.asOf + date;
     notes.append(note);
   }
   const projects = window.PROJECTS.map(projectStats).filter(Boolean);

@@ -35,6 +35,7 @@ test('keeps both Zenodo fields together, including zero, and updates other recor
   assert.deepEqual(result.projects.demo, {views: 3, downloads: 0, qgis: 12, github: 10});
   assert.deepEqual(result.projects.other, {views: 8, downloads: 2});
   assert.deepEqual(result.stale, {demo: {Zenodo: earlier.updated}});
+  assert.ok(Date.parse(result.sourceUpdated.Zenodo) > Date.parse(earlier.updated));
   const again = await collect([plugin, other], result);
   assert.deepEqual(again.stale, result.stale);
   failed = false;
@@ -52,6 +53,33 @@ test('a missing QGIS record keeps its count, or stays unavailable before first l
   assert.equal(result.projects.pending.qgis, null);
   assert.equal(result.projects.new.qgis, null);
   assert.deepEqual(result.stale, {demo: {QGIS: earlier.updated}, new: {QGIS: null}});
+  assert.equal(result.sourceUpdated.QGIS, earlier.updated);
+});
+
+test('keeps the platform clock across outages and resets it on recovery', async t => {
+  const lastQgis = '2026-01-01T09:55:00.000Z';
+  const seed = {...earlier, sourceUpdated: {QGIS: lastQgis}};
+  let failed = true;
+  simulate(t, {'plugins.qgis.org': () => failed
+    ? new Response(null, {status: 404}) : Response.json({downloads: 15})});
+  const first = await collect([plugin], seed);
+  const next = await collect([plugin], first);
+  assert.equal(next.sourceUpdated.QGIS, lastQgis);
+  assert.equal(next.stale.demo.QGIS, lastQgis);
+  assert.ok(Date.parse(next.sourceUpdated.GitHub) > Date.parse(lastQgis));
+  failed = false;
+  const fresh = await collect([plugin], next);
+  assert.equal(fresh.stale, undefined);
+  assert.ok(Date.parse(fresh.sourceUpdated.QGIS) > Date.parse(lastQgis));
+  assert.ok(Date.parse(fresh.sourceUpdated.QGIS) <= Date.parse(fresh.updated));
+});
+
+test('a platform with no readings and no previous numbers has no timestamp', async t => {
+  simulate(t, {'plugins.qgis.org': () => new Response(null, {status: 404})});
+  const result = await collect([{...plugin, id: 'new'}], earlier);
+  assert.equal(result.sourceUpdated.QGIS, null);
+  assert.equal(result.projects.new.qgis, null);
+  assert.ok(result.sourceUpdated.Zenodo && result.sourceUpdated.GitHub);
 });
 
 test('a failed later GitHub page discards the partial sum and respects rate limits', async t => {
