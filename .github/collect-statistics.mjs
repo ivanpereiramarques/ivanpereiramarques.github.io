@@ -1,13 +1,12 @@
 // Only aggregate figures from public project records belong in the website data.
+import {readFile} from 'node:fs/promises';
 import {setTimeout as pause} from 'node:timers/promises';
-
-globalThis.window = {};
-await import('../projects.js');
+import {pathToFileURL} from 'node:url';
 
 // Bound the time spent on retries; a long rate limit must not consume the job.
 const MAX_RETRY_WAIT = 120_000;
 
-async function request(url, optional = false) {
+async function request(url, deadline, optional = false) {
   const target = new URL(url);
   const github = target.origin === 'https://api.github.com';
   const headers = {'User-Agent': 'ivanpereiramarques.github.io project statistics'};
@@ -19,6 +18,7 @@ async function request(url, optional = false) {
   }
   let waited = 0;
   for (let attempt = 1; attempt <= 3; attempt++) {
+    deadline.throwIfAborted();
     let delay = attempt * 1500;
     let failure;
     let response;
@@ -26,7 +26,7 @@ async function request(url, optional = false) {
       response = await fetch(target, {
         headers,
         redirect: github ? 'error' : 'follow',
-        signal: AbortSignal.timeout(15000)
+        signal: AbortSignal.any([deadline, AbortSignal.timeout(15000)])
       });
     } catch (error) {
       failure = new Error(`${target} — network or timeout error: ${error.name}`);
@@ -46,6 +46,7 @@ async function request(url, optional = false) {
         (primary || retryAfter !== null || /rate limit|abuse detection/i.test(message)));
       const retryable = limited || [408, 500, 502, 503, 504].includes(status);
       failure = new Error(`${target} — HTTP ${status}; rateLimit=${primary ? 'primary' : limited ? 'possible secondary' : 'not indicated'}; remaining=${remaining ?? '-'}; reset=${reset ?? '-'}; retry-after=${retryAfter ?? '-'}; request-id=${requestId ?? '-'}`);
+      failure.rateLimited = limited;
       if (!retryable) throw failure;
       if (limited) delay = 60_000 * 2 ** (attempt - 1);
       if (retryAfter !== null) {
@@ -61,21 +62,25 @@ async function request(url, optional = false) {
     }
     if (attempt === 3 || waited + delay > MAX_RETRY_WAIT) throw failure;
     console.warn(`${failure.message}; retrying in ${Math.ceil(delay / 1000)}s`);
-    await pause(delay);
+    await pause(delay, undefined, {signal: deadline});
     waited += delay;
   }
 }
 
+function isCount(value) {
+  return Number.isSafeInteger(value) && value >= 0;
+}
+
 function count(value) {
-  if (!Number.isSafeInteger(value) || value < 0) throw new Error('Invalid count');
+  if (!isCount(value)) throw new Error('Invalid count');
   return value;
 }
 
-async function zipDownloads({repository, installerName}) {
+async function zipDownloads({repository, installerName}, deadline) {
   const path = new URL(repository).pathname;
   let total = 0;
   for (let page = 1; ; page++) {
-    const releases = await request('https://api.github.com/repos' + path + '/releases?per_page=100&page=' + page);
+    const releases = await request('https://api.github.com/repos' + path + '/releases?per_page=100&page=' + page, deadline);
     if (!Array.isArray(releases)) throw new Error('Invalid releases response');
     for (const release of releases) {
       if (release.draft === true) continue;
@@ -91,22 +96,75 @@ async function zipDownloads({repository, installerName}) {
   }
 }
 
-const projects = {};
-for (const project of window.PROJECTS) {
-  const record = project.doi?.match(/^10\.5281\/zenodo\.(\d+)$/);
-  const row = {};
-  if (record) {
-    const {stats} = await request('https://zenodo.org/api/records/' + record[1]);
-    row.views = count(stats.unique_views);
-    row.downloads = count(stats.unique_downloads);
+export async function collect(catalog, previous) {
+  if (!previous?.projects || !Number.isFinite(Date.parse(previous.updated))) {
+    throw new Error('Invalid previous statistics');
   }
-  if (project.qgisUrl) {
-    const plugin = await request(new URL('json', project.qgisUrl), true);
-    row.qgis = plugin ? count(plugin.downloads) : null;
-    if (!plugin && !project.status && !project.qgisWhenListed) throw new Error('Missing QGIS record for ' + project.id);
+  // Leave time for the final push within the ten-minute job, even during an outage.
+  const deadline = AbortSignal.timeout(8 * 60_000);
+  const jobs = {Zenodo: [], QGIS: [], GitHub: []};
+  const fields = {Zenodo: ['views', 'downloads'], QGIS: ['qgis'], GitHub: ['github']};
+  const projects = {};
+  const stale = {};
+  let refreshed = 0;
+
+  for (const project of catalog) {
+    const {id, doi, qgisUrl, githubRelease} = project;
+    const record = doi?.match(/^10\.5281\/zenodo\.(\d+)$/);
+    if (!record && !qgisUrl && !githubRelease) continue;
+    projects[id] = {};
+    if (record) jobs.Zenodo.push([id, async () => {
+      const {stats} = await request('https://zenodo.org/api/records/' + record[1], deadline);
+      return {views: count(stats.unique_views), downloads: count(stats.unique_downloads)};
+    }]);
+    if (qgisUrl) jobs.QGIS.push([id, async () => {
+      const plugin = await request(new URL('json', qgisUrl), deadline, true);
+      if (plugin === null && (project.status || project.qgisWhenListed) &&
+          !isCount(previous.projects[id]?.qgis)) return null;
+      if (!plugin) throw new Error('Missing QGIS record');
+      return {qgis: count(plugin.downloads)};
+    }]);
+    if (githubRelease) jobs.GitHub.push([id, async () => ({
+      github: await zipDownloads(project, deadline)
+    })]);
   }
-  if (project.githubRelease) row.github = await zipDownloads(project);
-  if (Object.keys(row).length) projects[project.id] = row;
+
+  // Run platforms independently, but never send concurrent requests to the same host.
+  await Promise.all(Object.entries(jobs).map(async ([source, tasks]) => {
+    let limited = false;
+    for (const [id, read] of tasks) {
+      try {
+        if (limited) throw new Error('Platform rate limit still active');
+        const values = await read();
+        if (values === null) {
+          projects[id].qgis = null; // Plugin awaiting its first listing.
+          continue;
+        }
+        Object.assign(projects[id], values);
+        refreshed++;
+      } catch (error) {
+        if (error.rateLimited) limited = true;
+        const old = previous.projects[id];
+        const keys = fields[source];
+        const reuse = keys.every(key => isCount(old?.[key]));
+        for (const key of keys) projects[id][key] = reuse ? old[key] : null;
+        // Keep the original observation date through consecutive failures.
+        (stale[id] ??= {})[source] = reuse ? previous.stale?.[id]?.[source] ?? previous.updated : null;
+        const reason = error instanceof SyntaxError ? 'Invalid JSON' : error.message;
+        console.warn(`::warning::${source} / ${id}: ${reuse ? 'kept previous counts' : 'no previous counts'} (${reason})`);
+      }
+    }
+  }));
+
+  if (!refreshed) throw new Error('No statistics refreshed; leaving the published snapshot untouched');
+  const snapshot = {updated: new Date().toISOString(), projects};
+  if (Object.keys(stale).length) snapshot.stale = stale;
+  return snapshot;
 }
 
-console.log(JSON.stringify({updated: new Date().toISOString(), projects}, null, 2));
+if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
+  globalThis.window = {};
+  await import('../projects.js');
+  const previous = JSON.parse(await readFile(process.argv[2] ?? 'statistics.json', 'utf8'));
+  console.log(JSON.stringify(await collect(window.PROJECTS, previous), null, 2));
+}

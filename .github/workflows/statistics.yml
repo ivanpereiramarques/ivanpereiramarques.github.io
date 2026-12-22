@@ -9,6 +9,7 @@ on:
     paths:
       - projects.js
       - .github/collect-statistics.mjs
+      - .github/collect-statistics.test.mjs
       - .github/workflows/statistics.yml
 
 permissions:
@@ -29,15 +30,27 @@ jobs:
             projects.js
             statistics.json
           sparse-checkout-cone-mode: false
+      - name: Test collection and recovery
+        run: node --test .github/collect-statistics.test.mjs
+      - name: Read the last published statistics
+        run: |
+          if git ls-remote --exit-code --heads origin refs/heads/codex/statistics-data; then
+            git fetch --depth=1 origin refs/heads/codex/statistics-data:refs/heads/codex/statistics-data
+            git show codex/statistics-data:statistics.json > "$RUNNER_TEMP/previous.json"
+          elif [ "$?" = 2 ]; then
+            # Only bootstrap from the bundled copy when the branch does not exist.
+            cp statistics.json "$RUNNER_TEMP/previous.json"
+          else
+            exit 1
+          fi
       - name: Collect public repository totals
         env:
           STATISTICS_GITHUB_TOKEN: ${{ secrets.STATISTICS_READ_TOKEN || github.token }}
-        run: node .github/collect-statistics.mjs > "$RUNNER_TEMP/statistics.json"
+        run: node .github/collect-statistics.mjs "$RUNNER_TEMP/previous.json" > "$RUNNER_TEMP/statistics.json"
       - name: Publish the completed snapshot on the data branch
         run: |
-          if git ls-remote --exit-code --heads origin refs/heads/codex/statistics-data; then
-            git fetch --depth=1 origin refs/heads/codex/statistics-data
-            git switch -c codex/statistics-data FETCH_HEAD
+          if git show-ref --verify --quiet refs/heads/codex/statistics-data; then
+            git switch codex/statistics-data
           else
             git switch --orphan codex/statistics-data
           fi

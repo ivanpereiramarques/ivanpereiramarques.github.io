@@ -5,7 +5,8 @@ const labels = {
     heading: 'Project statistics', brand: 'Personal projects', back: '← Back to projects',
     project: 'Project', views: 'Views', downloads: 'Downloads',
     total: 'Total downloads', all: 'All projects',
-    updated: 'All versions · Updated ', loading: 'Loading statistics…',
+    updated: 'All versions · Last updated ', loading: 'Loading statistics…',
+    partial: 'Partial update', asOf: 'Counts from ', zone: 'Brasília time',
     error: 'Statistics are temporarily unavailable. Please try again later.',
     counts: 'Zenodo counts unique views and downloads. QGIS counts plugin downloads and GitHub counts ZIP downloads from releases.',
     totalsNote: 'Totals include all reported downloads. The same person may download from several platforms.',
@@ -16,7 +17,8 @@ const labels = {
     heading: 'Estatísticas dos projetos', brand: 'Projetos pessoais', back: '← Voltar aos projetos',
     project: 'Projeto', views: 'Visualizações', downloads: 'Downloads',
     total: 'Downloads totais', all: 'Todos os projetos',
-    updated: 'Todas as versões · Atualizado em ', loading: 'Carregando estatísticas…',
+    updated: 'Todas as versões · Última atualização em ', loading: 'Carregando estatísticas…',
+    partial: 'Atualização parcial', asOf: 'Contagens de ', zone: 'horário de Brasília',
     error: 'Estatísticas indisponíveis no momento. Tente novamente mais tarde.',
     counts: 'O Zenodo conta visualizações e downloads únicos. O QGIS conta downloads de plugins e o GitHub, de arquivos ZIP anexados às versões publicadas.',
     totalsNote: 'Os totais somam os downloads informados. Uma pessoa pode baixar o mesmo projeto em várias plataformas.',
@@ -31,7 +33,15 @@ try {
 } catch { /* The language selector also works without browser storage. */ }
 
 let snapshot;
-const latest = 'https://raw.githubusercontent.com/ivanpereiramarques/ivanpereiramarques.github.io/codex/statistics-data/statistics.json?v=579abc6e';
+const latest = 'https://raw.githubusercontent.com/ivanpereiramarques/ivanpereiramarques.github.io/codex/statistics-data/statistics.json';
+const minute = 60_000;
+let lastCheck = 0;
+
+function formatTime(timestamp) {
+  return new Date(timestamp).toLocaleString(language, {
+    timeZone: 'America/Sao_Paulo', dateStyle: 'long', timeStyle: 'short'
+  }) + ' (' + labels[language].zone + ')';
+}
 
 async function fetchSnapshot(url) {
   try {
@@ -44,10 +54,10 @@ async function fetchSnapshot(url) {
 }
 
 async function loadSnapshot() {
-  // A cached response from GitHub may predate the copy published with the site.
+  // The data branch changes independently of the catalog. Rotate the CDN key by minute.
   const [live, bundled] = await Promise.all([
-    fetchSnapshot(latest),
-    fetchSnapshot('statistics.json?v=2334d5af')
+    fetchSnapshot(latest + '?v=' + Math.floor(Date.now() / minute)),
+    fetchSnapshot('statistics.json?v=5d802921')
   ]);
   if (!live || !bundled) return live || bundled;
   return Date.parse(live.updated) >= Date.parse(bundled.updated) ? live : bundled;
@@ -91,7 +101,7 @@ function makeLink(url, text) {
   return link;
 }
 
-function appendCounts(row, {project, urls, values, total}, maximum) {
+function appendCounts(row, {project, urls, values, total}, maximum, markers) {
   const t = labels[language];
   values.forEach((value, i) => {
     const cell = row.insertCell();
@@ -103,8 +113,14 @@ function appendCounts(row, {project, urls, values, total}, maximum) {
       document.getElementById('missing').hidden = false;
     } else if (project) {
       const number = value.toLocaleString(language);
-      const link = makeLink(urls[source], number);
-      link.setAttribute('aria-label', `${number} · ${t[metric]} · ${source} · ${project.name}`);
+      const previous = snapshot.stale?.[project.id]?.[source];
+      const link = makeLink(urls[source], number + (markers.get(previous) || ''));
+      let label = `${number} · ${t[metric]} · ${source} · ${project.name}`;
+      if (previous) {
+        link.title = t.asOf + formatTime(previous);
+        label += ' · ' + link.title;
+      }
+      link.setAttribute('aria-label', label);
       cell.append(link);
     } else {
       cell.textContent = value.toLocaleString(language);
@@ -138,8 +154,19 @@ function renderStatistics() {
     updated.textContent = snapshot === null ? t.error : t.loading;
     return;
   }
-  const date = new Date(snapshot.updated);
-  updated.textContent = t.updated + date.toLocaleDateString(language, {dateStyle: 'long'});
+  updated.textContent = t.updated + formatTime(snapshot.updated);
+  if (snapshot.stale) updated.textContent += ' · ' + t.partial;
+  const dates = new Set(Object.values(snapshot.stale || {}).flatMap(row => Object.values(row)).filter(Boolean));
+  const markers = new Map();
+  const notes = document.getElementById('previous');
+  notes.replaceChildren();
+  for (const date of dates) {
+    const marker = dates.size === 1 ? '*' : '*' + (markers.size + 1);
+    markers.set(date, marker);
+    const note = document.createElement('p');
+    note.textContent = marker + ' ' + t.asOf + formatTime(date);
+    notes.append(note);
+  }
   const projects = window.PROJECTS.map(projectStats).filter(Boolean);
   const maximum = Math.max(1, ...projects.map(entry => entry.total ?? 0));
   const body = document.getElementById('records');
@@ -151,7 +178,7 @@ function renderStatistics() {
     header.scope = 'row';
     header.append(makeLink('./#' + entry.project.id, entry.project.name));
     row.append(header);
-    appendCounts(row, entry, maximum);
+    appendCounts(row, entry, maximum, markers);
   }
   const totals = document.getElementById('totals');
   totals.replaceChildren(totals.firstElementChild);
@@ -167,8 +194,17 @@ document.querySelectorAll('[data-lang]').forEach(button => {
     renderStatistics();
   });
 });
-renderStatistics();
-loadSnapshot().then(data => {
+async function refreshStatistics() {
+  lastCheck = Date.now();
+  const data = await loadSnapshot();
+  // A temporary fetch failure must not replace newer counts already on screen.
+  if (snapshot && (!data || Date.parse(data.updated) <= Date.parse(snapshot.updated))) return;
   snapshot = data;
   renderStatistics();
+}
+
+renderStatistics();
+refreshStatistics();
+document.addEventListener('visibilitychange', () => {
+  if (!document.hidden && Date.now() - lastCheck >= minute) refreshStatistics();
 });

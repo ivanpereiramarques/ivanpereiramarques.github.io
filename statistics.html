@@ -8,7 +8,7 @@
   <link rel="stylesheet" href="style.css?v=8f54d5dd">
   <link rel="stylesheet" href="statistics.css?v=c68e03c5">
   <script src="projects.js?v=579abc6e" defer></script>
-  <script src="statistics.js?v=07287179" defer></script>
+  <script src="statistics.js?v=afae4a82" defer></script>
 </head>
 <body>
   <header class="header">
@@ -29,7 +29,7 @@
     <p class="dateline" role="status" id="updated">Loading…</p>
     <div id="reports" hidden>
       <div class="table-wrap">
-        <table aria-labelledby="heading" aria-describedby="counts totals-note">
+        <table aria-labelledby="heading" aria-describedby="previous counts totals-note">
           <colgroup></colgroup>
           <colgroup span="2"></colgroup>
           <colgroup span="3"></colgroup>
@@ -52,6 +52,7 @@
           <tfoot><tr id="totals"><th scope="row" data-label="all"></th></tr></tfoot>
         </table>
       </div>
+      <div id="previous"></div>
       <p id="counts" data-label="counts"></p>
       <p id="totals-note"><span data-label="totalsNote"></span> <span id="missing" hidden data-label="missing"></span></p>
       <a class="detail" href="https://plugins-analytics.qgis.org/" data-label="qgisLink"></a>
