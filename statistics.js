@@ -34,6 +34,7 @@ try {
 
 let snapshot;
 const latest = 'https://raw.githubusercontent.com/ivanpereiramarques/ivanpereiramarques.github.io/codex/statistics-data/statistics.json';
+const repositoryFile = 'https://api.github.com/repos/ivanpereiramarques/ivanpereiramarques.github.io/contents/statistics.json?ref=codex%2Fstatistics-data';
 const minute = 60_000;
 let lastCheck = 0;
 
@@ -43,24 +44,24 @@ function formatTime(timestamp) {
   }) + ' (' + labels[language].zone + ')';
 }
 
-async function fetchSnapshot(url) {
+async function fetchSnapshot(url, headers) {
   try {
-    const response = await fetch(url, {cache: 'no-cache', signal: AbortSignal.timeout(8000)});
+    const response = await fetch(url, {headers, cache: 'no-cache', signal: AbortSignal.timeout(8000)});
     if (!response.ok) return null;
     const data = await response.json();
     if (data.projects && Number.isFinite(Date.parse(data.updated))) return data;
-  } catch { /* The other copy may still be available. */ }
+  } catch { /* Other copies may still be available. */ }
   return null;
 }
 
 async function loadSnapshot() {
-  // The data branch changes independently of the catalog. Rotate the CDN key by minute.
-  const [live, bundled] = await Promise.all([
+  // The raw CDN can lag behind the data branch. The public API can be rate-limited.
+  const copies = await Promise.all([
+    fetchSnapshot(repositoryFile, {Accept: 'application/vnd.github.raw+json'}),
     fetchSnapshot(latest + '?v=' + Math.floor(Date.now() / minute)),
     fetchSnapshot('statistics.json?v=5d802921')
   ]);
-  if (!live || !bundled) return live || bundled;
-  return Date.parse(live.updated) >= Date.parse(bundled.updated) ? live : bundled;
+  return copies.filter(Boolean).sort((a, b) => Date.parse(b.updated) - Date.parse(a.updated))[0] ?? null;
 }
 
 const columns = [
