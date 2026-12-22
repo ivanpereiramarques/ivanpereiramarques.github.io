@@ -1,21 +1,26 @@
 {
-  "updated": "2026-12-22T13:48:05.377Z",
+  "updated": "2026-12-22T14:36:14.824Z",
+  "sourceUpdated": {
+    "GitHub": "2026-12-22T14:34:37.446Z",
+    "QGIS": "2026-12-22T14:34:38.537Z",
+    "Zenodo": "2026-12-22T14:36:14.824Z"
+  },
   "projects": {
     "mapstats": {
-      "qgis": 80,
       "github": 7,
+      "qgis": 81,
       "views": 6,
       "downloads": 2
     },
     "geo-magic-wand": {
-      "qgis": 131,
       "github": 8,
+      "qgis": 132,
       "views": 8,
       "downloads": 4
     },
     "irregular-grid-planner": {
-      "qgis": 83,
       "github": 6,
+      "qgis": 83,
       "views": 8,
       "downloads": 3
     },
@@ -43,20 +48,6 @@
       "github": 2,
       "views": 5,
       "downloads": 1
-    }
-  },
-  "stale": {
-    "mapstats": {
-      "Zenodo": "2026-12-22T13:37:01.996Z"
-    },
-    "geo-magic-wand": {
-      "Zenodo": "2026-12-22T13:37:01.996Z"
-    },
-    "irregular-grid-planner": {
-      "Zenodo": "2026-12-22T13:37:01.996Z"
-    },
-    "brgeo-qgis": {
-      "Zenodo": "2026-12-22T13:37:01.996Z"
     }
   }
 }
