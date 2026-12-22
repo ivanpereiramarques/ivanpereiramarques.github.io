@@ -1,26 +1,26 @@
 {
-  "updated": "2026-12-21T09:22:24.081Z",
+  "updated": "2026-12-22T13:37:01.996Z",
   "projects": {
     "mapstats": {
       "views": 6,
       "downloads": 2,
-      "qgis": 68,
+      "qgis": 80,
       "github": 7
     },
     "geo-magic-wand": {
       "views": 8,
       "downloads": 4,
-      "qgis": 122,
+      "qgis": 131,
       "github": 8
     },
     "irregular-grid-planner": {
       "views": 8,
       "downloads": 3,
-      "qgis": 77,
+      "qgis": 82,
       "github": 6
     },
     "brgeo-qgis": {
-      "views": 142,
+      "views": 143,
       "downloads": 97
     },
     "mineral-prospectivity": {
