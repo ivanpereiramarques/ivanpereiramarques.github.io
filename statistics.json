@@ -1,26 +1,26 @@
 {
-  "updated": "2026-12-24T09:09:17.095Z",
+  "updated": "2026-12-25T09:04:43.802Z",
   "sourceUpdated": {
-    "QGIS": "2026-12-24T09:09:08.039Z",
-    "GitHub": "2026-12-24T09:09:08.353Z",
-    "Zenodo": "2026-12-24T09:09:17.095Z"
+    "QGIS": "2026-12-25T09:04:24.637Z",
+    "GitHub": "2026-12-25T09:04:24.669Z",
+    "Zenodo": "2026-12-25T09:04:43.802Z"
   },
   "projects": {
     "mapstats": {
-      "qgis": 92,
       "github": 7,
+      "qgis": 97,
       "views": 6,
       "downloads": 2
     },
     "geo-magic-wand": {
-      "qgis": 143,
       "github": 8,
+      "qgis": 149,
       "views": 8,
       "downloads": 4
     },
     "irregular-grid-planner": {
-      "qgis": 88,
       "github": 6,
+      "qgis": 90,
       "views": 8,
       "downloads": 3
     },
