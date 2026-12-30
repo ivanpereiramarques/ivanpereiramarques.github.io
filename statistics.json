@@ -1,25 +1,25 @@
 {
-  "updated": "2026-12-29T09:14:06.445Z",
+  "updated": "2026-12-30T09:09:12.541Z",
   "sourceUpdated": {
-    "QGIS": "2026-12-29T09:13:31.236Z",
-    "GitHub": "2026-12-29T09:13:31.768Z",
-    "Zenodo": "2026-12-29T09:14:06.445Z"
+    "QGIS": "2026-12-30T09:07:22.734Z",
+    "GitHub": "2026-12-30T09:07:23.280Z",
+    "Zenodo": "2026-12-30T09:09:12.541Z"
   },
   "projects": {
     "mapstats": {
-      "qgis": 113,
+      "qgis": 116,
       "github": 7,
       "views": 6,
       "downloads": 2
     },
     "geo-magic-wand": {
-      "qgis": 168,
+      "qgis": 170,
       "github": 8,
       "views": 8,
       "downloads": 4
     },
     "irregular-grid-planner": {
-      "qgis": 99,
+      "qgis": 101,
       "github": 6,
       "views": 8,
       "downloads": 3
@@ -48,6 +48,11 @@
       "github": 2,
       "views": 5,
       "downloads": 2
+    }
+  },
+  "stale": {
+    "spectral-lab": {
+      "Zenodo": "2026-12-29T09:14:06.445Z"
     }
   }
 }
