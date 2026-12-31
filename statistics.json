@@ -1,31 +1,31 @@
 {
-  "updated": "2026-12-30T09:09:12.541Z",
+  "updated": "2026-12-31T09:05:51.024Z",
   "sourceUpdated": {
-    "QGIS": "2026-12-30T09:07:22.734Z",
-    "GitHub": "2026-12-30T09:07:23.280Z",
-    "Zenodo": "2026-12-30T09:09:12.541Z"
+    "QGIS": "2026-12-31T09:05:46.713Z",
+    "GitHub": "2026-12-31T09:05:47.063Z",
+    "Zenodo": "2026-12-31T09:05:51.024Z"
   },
   "projects": {
     "mapstats": {
-      "qgis": 116,
-      "github": 7,
+      "qgis": 120,
+      "github": 8,
       "views": 6,
       "downloads": 2
     },
     "geo-magic-wand": {
-      "qgis": 170,
+      "qgis": 177,
       "github": 8,
       "views": 8,
       "downloads": 4
     },
     "irregular-grid-planner": {
-      "qgis": 101,
+      "qgis": 105,
       "github": 6,
       "views": 8,
       "downloads": 3
     },
     "brgeo-qgis": {
-      "views": 144,
+      "views": 145,
       "downloads": 97
     },
     "mineral-prospectivity": {
@@ -48,11 +48,6 @@
       "github": 2,
       "views": 5,
       "downloads": 2
-    }
-  },
-  "stale": {
-    "spectral-lab": {
-      "Zenodo": "2026-12-29T09:14:06.445Z"
     }
   }
 }
