@@ -1,13 +1,13 @@
 {
-  "updated": "2027-01-01T09:06:39.226Z",
+  "updated": "2027-01-02T08:58:48.813Z",
   "sourceUpdated": {
-    "QGIS": "2027-01-01T09:06:36.225Z",
-    "GitHub": "2027-01-01T09:06:36.634Z",
-    "Zenodo": "2027-01-01T09:06:39.226Z"
+    "QGIS": "2027-01-02T08:58:46.075Z",
+    "GitHub": "2027-01-02T08:58:46.610Z",
+    "Zenodo": "2027-01-02T08:58:48.813Z"
   },
   "projects": {
     "mapstats": {
-      "qgis": 124,
+      "qgis": 127,
       "github": 8,
       "views": 6,
       "downloads": 2
@@ -19,7 +19,7 @@
       "downloads": 4
     },
     "irregular-grid-planner": {
-      "qgis": 106,
+      "qgis": 107,
       "github": 6,
       "views": 8,
       "downloads": 3
